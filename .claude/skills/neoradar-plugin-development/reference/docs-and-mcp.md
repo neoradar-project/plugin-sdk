@@ -95,6 +95,7 @@ Plugin**. Each page explains one area and runs a live demo of it.
 | | Threads | which thread a click and a pool job run on | `Showcase/HostDemos.cs` |
 | | Feature host | the registered features | `Common/` |
 | Traffic | Flight plans | the selected aircraft's parsed route | `RouteInspector/` |
+| | Runways and procedures | the selected flight's runway and SID options, and giving one | `FlightAssignment/` |
 | | Controller data | controller-data writes and the per-aircraft limit | `TrackWrites/` |
 | | Airports | configured airports, runways, navaid lookup | `RunwayBoard/` |
 | | Squawk | a squawk provider | `SquawkDemo/` |

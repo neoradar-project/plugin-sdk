@@ -58,13 +58,13 @@ public sealed class ShowcaseGuideTests
     }
 
     [Fact]
-    public void ANetworkButton_SaysWhatItSends_AndOnlyTheControllerDataAirportAndSquawkPagesHaveThem()
+    public void ANetworkButton_SaysWhatItSends_AndOnlyTheRunwayControllerDataAirportAndSquawkPagesHaveThem()
     {
         DemoButton[] network = ShowcaseGuide.Pages.SelectMany(p => p.Buttons).Where(b => b.SendsToNetwork).ToArray();
 
         Assert.All(network, b => Assert.False(string.IsNullOrWhiteSpace(b.Sends)));
         Assert.Equal(
-            [ShowcaseGuide.ControllerData, ShowcaseGuide.Airports, ShowcaseGuide.Squawk],
+            [ShowcaseGuide.FlightAssignment, ShowcaseGuide.ControllerData, ShowcaseGuide.Airports, ShowcaseGuide.Squawk],
             ShowcaseGuide.Pages.Where(p => p.Buttons.Any(b => b.SendsToNetwork)).Select(p => p.Id));
     }
 

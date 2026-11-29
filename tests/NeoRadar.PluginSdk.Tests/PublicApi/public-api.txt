@@ -1,4 +1,4 @@
-sdk-version 0.1.1
+sdk-version 0.1.2
 NeoRadar.PluginSdk.Aircraft.Aircraft :: .ctor()
 NeoRadar.PluginSdk.Aircraft.Aircraft :: NeoRadar.PluginSdk.Aircraft.Position Position { get; init; }
 NeoRadar.PluginSdk.Aircraft.Aircraft :: NeoRadar.PluginSdk.Aircraft.TransponderMode TransponderMode { get; init; }
@@ -804,6 +804,10 @@ NeoRadar.PluginSdk.Flightplan.FlightplanVoiceTypeChangedEvent :: string Callsign
 NeoRadar.PluginSdk.Flightplan.FlightplanVoiceTypeChangedEvent :: void Deconstruct(out string Callsign, out NeoRadar.PluginSdk.Flightplan.VoiceType OldVoiceType, out NeoRadar.PluginSdk.Flightplan.VoiceType NewVoiceType)
 NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: NeoRadar.PluginSdk.Flightplan.Flightplan? GetByCallsign(string callsign)
 NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Flightplan.Flightplan> GetAll()
+NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Flightplan.ProcedureOption> GetProcedureOptions(string callsign, NeoRadar.PluginSdk.Flightplan.ProcedureType type, string runway)
+NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Flightplan.RunwayOption> GetRunwayOptions(string callsign, NeoRadar.PluginSdk.Airport.RunwayType type)
+NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: bool AssignProcedure(string callsign, NeoRadar.PluginSdk.Flightplan.ProcedureType type, string procedure, string runway)
+NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: bool AssignRunway(string callsign, NeoRadar.PluginSdk.Airport.RunwayType type, string runway)
 NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment :: .ctor(NeoRadar.PluginSdk.Flightplan.RouteWaypoint From, NeoRadar.PluginSdk.Flightplan.RouteWaypoint To, string Airway, int Heading = 0, int MinimumLevel = -1)
 NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment :: NeoRadar.PluginSdk.Flightplan.RouteWaypoint From { get; init; }
 NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment :: NeoRadar.PluginSdk.Flightplan.RouteWaypoint To { get; init; }
@@ -852,6 +856,19 @@ NeoRadar.PluginSdk.Flightplan.Position :: override string ToString()
 NeoRadar.PluginSdk.Flightplan.Position :: static bool op_Equality(NeoRadar.PluginSdk.Flightplan.Position? left, NeoRadar.PluginSdk.Flightplan.Position? right)
 NeoRadar.PluginSdk.Flightplan.Position :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.Position? left, NeoRadar.PluginSdk.Flightplan.Position? right)
 NeoRadar.PluginSdk.Flightplan.Position :: void Deconstruct(out double Latitude, out double Longitude)
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: .ctor(string Name, bool Assigned, bool Suggested)
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: bool Assigned { get; init; }
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: bool Equals(NeoRadar.PluginSdk.Flightplan.ProcedureOption? other)
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: bool Suggested { get; init; }
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: override int GetHashCode()
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: override string ToString()
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: static bool op_Equality(NeoRadar.PluginSdk.Flightplan.ProcedureOption? left, NeoRadar.PluginSdk.Flightplan.ProcedureOption? right)
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.ProcedureOption? left, NeoRadar.PluginSdk.Flightplan.ProcedureOption? right)
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: string Name { get; init; }
+NeoRadar.PluginSdk.Flightplan.ProcedureOption :: void Deconstruct(out string Name, out bool Assigned, out bool Suggested)
+NeoRadar.PluginSdk.Flightplan.ProcedureType :: Sid = 0
+NeoRadar.PluginSdk.Flightplan.ProcedureType :: Star = 1
 NeoRadar.PluginSdk.Flightplan.Route :: .ctor()
 NeoRadar.PluginSdk.Flightplan.Route :: NeoRadar.PluginSdk.Flightplan.Waypoint CurrentDirectWaypoint { get; init; }
 NeoRadar.PluginSdk.Flightplan.Route :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment> ExplicitSegments { get; init; }
@@ -887,6 +904,17 @@ NeoRadar.PluginSdk.Flightplan.RouteWaypoint :: protected override bool PrintMemb
 NeoRadar.PluginSdk.Flightplan.RouteWaypoint :: sealed override bool Equals(NeoRadar.PluginSdk.Flightplan.Waypoint? other)
 NeoRadar.PluginSdk.Flightplan.RouteWaypoint :: static bool op_Equality(NeoRadar.PluginSdk.Flightplan.RouteWaypoint? left, NeoRadar.PluginSdk.Flightplan.RouteWaypoint? right)
 NeoRadar.PluginSdk.Flightplan.RouteWaypoint :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.RouteWaypoint? left, NeoRadar.PluginSdk.Flightplan.RouteWaypoint? right)
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: .ctor(string Runway, bool Assigned, bool Active)
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: bool Active { get; init; }
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: bool Assigned { get; init; }
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: bool Equals(NeoRadar.PluginSdk.Flightplan.RunwayOption? other)
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: override int GetHashCode()
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: override string ToString()
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: static bool op_Equality(NeoRadar.PluginSdk.Flightplan.RunwayOption? left, NeoRadar.PluginSdk.Flightplan.RunwayOption? right)
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.RunwayOption? left, NeoRadar.PluginSdk.Flightplan.RunwayOption? right)
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: string Runway { get; init; }
+NeoRadar.PluginSdk.Flightplan.RunwayOption :: void Deconstruct(out string Runway, out bool Assigned, out bool Active)
 NeoRadar.PluginSdk.Flightplan.VoiceType :: Full = 0
 NeoRadar.PluginSdk.Flightplan.VoiceType :: Receive = 1
 NeoRadar.PluginSdk.Flightplan.VoiceType :: Text = 2
@@ -1929,6 +1957,7 @@ enum NeoRadar.PluginSdk.Feedback.FeedbackKind : int
 enum NeoRadar.PluginSdk.Flightplan.FlightRule : int
 enum NeoRadar.PluginSdk.Flightplan.ParsingErrorLevel : int
 enum NeoRadar.PluginSdk.Flightplan.ParsingErrorType : int
+enum NeoRadar.PluginSdk.Flightplan.ProcedureType : int
 enum NeoRadar.PluginSdk.Flightplan.VoiceType : int
 enum NeoRadar.PluginSdk.Flightplan.WaypointType : int
 enum NeoRadar.PluginSdk.Fsd.ConnectionState : int
@@ -2047,8 +2076,10 @@ sealed record NeoRadar.PluginSdk.Flightplan.FlightplanVoiceTypeChangedEvent : Sy
 sealed record NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment : System.IEquatable<NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment>
 sealed record NeoRadar.PluginSdk.Flightplan.ParsingError : System.IEquatable<NeoRadar.PluginSdk.Flightplan.ParsingError>
 sealed record NeoRadar.PluginSdk.Flightplan.Position : System.IEquatable<NeoRadar.PluginSdk.Flightplan.Position>
+sealed record NeoRadar.PluginSdk.Flightplan.ProcedureOption : System.IEquatable<NeoRadar.PluginSdk.Flightplan.ProcedureOption>
 sealed record NeoRadar.PluginSdk.Flightplan.Route : System.IEquatable<NeoRadar.PluginSdk.Flightplan.Route>
 sealed record NeoRadar.PluginSdk.Flightplan.RouteWaypoint : NeoRadar.PluginSdk.Flightplan.Waypoint, System.IEquatable<NeoRadar.PluginSdk.Flightplan.RouteWaypoint>, System.IEquatable<NeoRadar.PluginSdk.Flightplan.Waypoint>
+sealed record NeoRadar.PluginSdk.Flightplan.RunwayOption : System.IEquatable<NeoRadar.PluginSdk.Flightplan.RunwayOption>
 sealed record NeoRadar.PluginSdk.Focus.SelectedAircraftChangedEvent : System.IEquatable<NeoRadar.PluginSdk.Focus.SelectedAircraftChangedEvent>
 sealed record NeoRadar.PluginSdk.Fsd.ConnectionInfo : System.IEquatable<NeoRadar.PluginSdk.Fsd.ConnectionInfo>
 sealed record NeoRadar.PluginSdk.Fsd.FsdConnectedEvent : System.IEquatable<NeoRadar.PluginSdk.Fsd.FsdConnectedEvent>

@@ -113,7 +113,8 @@ Nothing reaches FSD or the server unless the controller acted. The sample's patt
 every `*Actions` method that sends checks it first and says so when it refuses, and the window
 disables those buttons while it is shut.
 
-Count as network-visible: every `ControllerData` write, airport and runway writes (the server
+Count as network-visible: every `ControllerData` write, a flight's runway or procedure
+assignment (a flight plan amendment), airport and runway writes (the server
 hears them), `SetActiveProvider`, and registering a squawk provider, because a provider ranked
 above the client's own is asked first by priority alone. Reads, chat posts to your own channel,
 toasts, sounds and drawing are local.

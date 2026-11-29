@@ -8,6 +8,7 @@ using NeoRadar.SamplePlugin.Commands;
 using NeoRadar.SamplePlugin.Common.Events;
 using NeoRadar.SamplePlugin.DemoWindow;
 using NeoRadar.SamplePlugin.EventLog;
+using NeoRadar.SamplePlugin.FlightAssignment;
 using NeoRadar.SamplePlugin.MiniMap;
 using NeoRadar.SamplePlugin.NonSeq;
 using NeoRadar.SamplePlugin.QuietHours;
@@ -64,6 +65,7 @@ internal static class FeatureRegistration
         .AddFeature<CommandsFeature>().AddShowcaseDemos<CommandsDemos>()
         .AddFeature<DemoWindowFeature>().AddShowcaseDemos<DemoWindowDemos>()
         .AddFeature<RouteInspectorFeature>().AddShowcaseDemos<RouteInspectorDemos>()
+        .AddFeature<FlightAssignmentFeature>().AddShowcaseDemos<FlightAssignmentDemos>()
         .AddFeature<TrackWritesFeature>().AddShowcaseDemos<TrackWritesDemos>()
         .AddFeature<WhoIsOnlineFeature>().AddShowcaseDemos<WhoIsOnlineDemos>()
         .AddFeature<RunwayBoardFeature>().AddShowcaseDemos<RunwayBoardDemos>()

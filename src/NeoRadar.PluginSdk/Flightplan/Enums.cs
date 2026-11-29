@@ -170,3 +170,19 @@ public enum ParsingErrorType
     /// </summary>
     AIRWAY_FIX_NOT_FOUND,
 }
+
+/// <summary>
+/// Specifies the kind of instrument procedure a flight is given.
+/// </summary>
+public enum ProcedureType
+{
+    /// <summary>
+    /// A standard instrument departure, flown from the flight's origin.
+    /// </summary>
+    Sid = 0,
+
+    /// <summary>
+    /// A standard arrival route, flown into the flight's destination.
+    /// </summary>
+    Star = 1
+}

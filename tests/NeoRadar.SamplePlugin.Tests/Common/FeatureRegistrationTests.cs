@@ -10,6 +10,7 @@ using NeoRadar.SamplePlugin.Common;
 using NeoRadar.SamplePlugin.Common.Events;
 using NeoRadar.SamplePlugin.DemoWindow;
 using NeoRadar.SamplePlugin.EventLog;
+using NeoRadar.SamplePlugin.FlightAssignment;
 using NeoRadar.SamplePlugin.MiniMap;
 using NeoRadar.SamplePlugin.NonSeq;
 using NeoRadar.SamplePlugin.QuietHours;
@@ -48,6 +49,7 @@ public sealed class FeatureRegistrationTests
         typeof(CommandsFeature),
         typeof(DemoWindowFeature),
         typeof(RouteInspectorFeature),
+        typeof(FlightAssignmentFeature),
         typeof(TrackWritesFeature),
         typeof(WhoIsOnlineFeature),
         typeof(RunwayBoardFeature),
