@@ -11,6 +11,7 @@ internal static class ShowcaseGuide
     public const string Threads = "threads";
     public const string FeatureHost = "features";
     public const string FlightPlans = "flightplans";
+    public const string FlightAssignment = "flightassignment";
     public const string ControllerData = "controllerdata";
     public const string Network = "network";
     public const string Commands = "commands";
@@ -89,6 +90,22 @@ internal static class ShowcaseGuide
                             "The NeoRadar server parses routes; without it the legs and errors stay empty. While a direct-to is applied the legs start at the direct point.",
                         ],
                         [new("InspectRoute", "Inspect the selected aircraft")]),
+                ],
+                "SDK reference"),
+            new(FlightAssignment, "Runways and procedures", "Giving the selected aircraft a runway or SID, from the options the client's own menus offer.",
+                [
+                    new("Options",
+                        [
+                            "A departure runway or SID is at the flight's origin and an arrival runway or STAR at its destination, whether or not you have that airport active. Active runways are marked; the assigned one comes first.",
+                            "The options are empty while you are not connected as ATC or another controller tracks the flight. SIDs and STARs come from the NeoRadar server, so without it there are none.",
+                        ],
+                        [new("ListAssignmentOptions", "List the selected aircraft's options")]),
+                    new("Assigning",
+                        ["Each assign takes the first option not already given. A runway replaces the flight's SID; the SID goes with its runway."],
+                        [
+                            new("AssignDepartureRunway", "Give it the next departure runway", "a flight plan amendment to FSD"),
+                            new("AssignSid", "Give it the next SID", "a flight plan amendment to FSD"),
+                        ]),
                 ],
                 "SDK reference"),
             new(ControllerData, "Controller data", "Writing the selected aircraft's controller data, as the controller would.",

@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
 using NeoRadar.PluginSdk.Airport;
+using NeoRadar.PluginSdk.Flightplan;
 using NeoRadar.PluginSdk.Window;
 using NeoRadar.SamplePlugin.Common;
 using NeoRadar.SamplePlugin.Showcase;
@@ -39,6 +40,8 @@ public sealed partial class ShowcaseDemosCharacterisationTests
         core.AircraftFake.All.Add(new PluginSdk.Aircraft.Aircraft { Callsign = "BAW1" });
         core.AircraftFake.All.Add(new PluginSdk.Aircraft.Aircraft { Callsign = "EZY2" });
         core.AirportFake.Configurations.Add(new AirportConfig("EGLL", ["27L"], ["27R"], AirportStatus.Active));
+        core.FlightplanFake.Runways.AddRange([new RunwayOption("27R", false, true), new RunwayOption("09L", false, false)]);
+        core.FlightplanFake.Procedures.Add(new ProcedureOption("MAXIT1F", false, true));
 
         using ServiceProvider provider = FeatureRegistrationTests.Compose(core);
         FeatureHost host = provider.GetRequiredService<FeatureHost>();

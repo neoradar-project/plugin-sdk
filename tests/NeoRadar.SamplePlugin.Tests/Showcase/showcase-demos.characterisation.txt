@@ -4,7 +4,7 @@ window: children readout-start 4
   | Client: Test 0.0.0
   | Data root: C:\NeoRadar
   | Active package: C:\Packages\Test
-  | Built against SDK 0.1.1
+  | Built against SDK 0.1.2
 ## demo-boundary-TimeOneHostCall
 window: children readout-boundary 1
   | Aircraft.GetAll returned 2 aircraft in N microseconds
@@ -13,8 +13,8 @@ window: children readout-threads 2
   | This click (UI thread): thread N
   | A pool job is due on the next timer tick...
 ## demo-features-ListFeatures
-window: children readout-features 22
-  | 21 features, in Initialize order:
+window: children readout-features 23
+  | 22 features, in Initialize order:
   |   ShowcaseFeature
   |   EventLogFeature
   |   ThemeFollowFeature
@@ -28,6 +28,7 @@ window: children readout-features 22
   |   CommandsFeature
   |   DemoWindowFeature
   |   RouteInspectorFeature
+  |   FlightAssignmentFeature
   |   TrackWritesFeature
   |   WhoIsOnlineFeature
   |   RunwayBoardFeature
@@ -39,6 +40,13 @@ window: children readout-features 22
 ## demo-flightplans-InspectRoute
 window: children readout-flightplans 1
   | BAW1: no flight plan filed
+## demo-flightassignment-ListAssignmentOptions
+window: children readout-flightassignment 3
+  | Departure runways: 27R (active) 09L
+  | Arrival runways: 27R (active) 09L
+  | SIDs off 27R: MAXIT1F (suggested)
+## demo-flightassignment-AssignDepartureRunway
+## demo-flightassignment-AssignSid
 ## demo-controllerdata-SetScratchpad
 ## demo-controllerdata-SetClearedLevel
 ## demo-controllerdata-BurstScratchpad
@@ -259,7 +267,7 @@ window: children readout-start 4
   | Client: Test 0.0.0
   | Data root: C:\NeoRadar
   | Active package: C:\Packages\Test
-  | Built against SDK 0.1.1
+  | Built against SDK 0.1.2
 ## demo-boundary-TimeOneHostCall
 window: children readout-boundary 1
   | Aircraft.GetAll returned 2 aircraft in N microseconds
@@ -268,8 +276,8 @@ window: children readout-threads 2
   | This click (UI thread): thread N
   | A pool job is due on the next timer tick...
 ## demo-features-ListFeatures
-window: children readout-features 22
-  | 21 features, in Initialize order:
+window: children readout-features 23
+  | 22 features, in Initialize order:
   |   ShowcaseFeature
   |   EventLogFeature
   |   ThemeFollowFeature
@@ -283,6 +291,7 @@ window: children readout-features 22
   |   CommandsFeature
   |   DemoWindowFeature
   |   RouteInspectorFeature
+  |   FlightAssignmentFeature
   |   TrackWritesFeature
   |   WhoIsOnlineFeature
   |   RunwayBoardFeature
@@ -294,6 +303,24 @@ window: children readout-features 22
 ## demo-flightplans-InspectRoute
 window: children readout-flightplans 1
   | BAW1: no flight plan filed
+## demo-flightassignment-ListAssignmentOptions
+window: children readout-flightassignment 3
+  | Departure runways: 27R (active) 09L
+  | Arrival runways: 27R (active) 09L
+  | SIDs off 27R: MAXIT1F (suggested)
+## demo-flightassignment-AssignDepartureRunway
+window: children readout-flightassignment 4
+  | Departure runways: 27R (active) 09L
+  | Arrival runways: 27R (active) 09L
+  | SIDs off 27R: MAXIT1F (suggested)
+  | AssignRunway BAW1 27R: applied
+## demo-flightassignment-AssignSid
+window: children readout-flightassignment 5
+  | Departure runways: 27R (active) 09L
+  | Arrival runways: 27R (active) 09L
+  | SIDs off 27R: MAXIT1F (suggested)
+  | AssignProcedure BAW1 MAXIT1F/27R: applied
+  | AssignRunway BAW1 27R: applied
 ## demo-controllerdata-SetScratchpad
 window: children readout-controllerdata 3
   | Sent 1, refused 0
