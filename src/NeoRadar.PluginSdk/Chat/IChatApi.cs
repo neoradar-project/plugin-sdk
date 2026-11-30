@@ -21,7 +21,7 @@ public interface IChatApi
     /// <summary>
     /// Registers a chat command.
     /// </summary>
-    /// <remarks>A name is refused when it is any built-in command name: audio, center, chat, clear, cpdlc, dev, find, inf, msg, rings, vis, wallop, wx.</remarks>
+    /// <remarks>A name is refused when it is any built-in command name: audio, center, chat, clear, cpdlc, dev, do, find, inf, msg, rings, vis, wallop, wx.</remarks>
     /// <returns>The command id, or an empty string if the name is invalid, reserved or already taken.</returns>
     string RegisterCommand(string name, CommandDefinition definition, ICommandProvider provider);
 

@@ -89,7 +89,7 @@ https://docs.neoradar.app/packages/overview.
 
 - `RegisterCommand(name, definition, provider)`; the controller types `.name`. Names compare
   without case against the built-ins and every other plugin. Built-in names are reserved:
-  `audio`, `center`, `chat`, `clear`, `cpdlc`, `dev`, `find`, `inf`, `msg`, `rings`, `vis`,
+  `audio`, `center`, `chat`, `clear`, `cpdlc`, `dev`, `do`, `find`, `inf`, `msg`, `rings`, `vis`,
   `wallop`, `wx`. Prefix yours with your plugin or vACC name.
 - Declare `AllowedValues` and `Pattern` on parameters; the client validates as the controller types,
   and a bad value never reaches `Execute`. An empty or invalid pattern refuses the registration.
