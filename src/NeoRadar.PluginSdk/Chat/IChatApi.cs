@@ -21,9 +21,16 @@ public interface IChatApi
     /// <summary>
     /// Registers a chat command.
     /// </summary>
-    /// <remarks>A name is refused when it is any built-in command name: audio, center, chat, clear, cpdlc, dev, do, find, inf, msg, rings, vis, wallop, wx.</remarks>
+    /// <remarks>A name is refused when it is, or its first word is, any built-in command name: audio, center, chat, clear, cpdlc, dev, do, find, inf, msg, rings, vis, wallop, wx.</remarks>
     /// <returns>The command id, or an empty string if the name is invalid, reserved or already taken.</returns>
     string RegisterCommand(string name, CommandDefinition definition, ICommandProvider provider);
+
+    /// <summary>
+    /// Creates a group that registers chat commands under a shared prefix.
+    /// </summary>
+    /// <remarks>The group does not reserve the prefix, so another plugin can register commands under it.</remarks>
+    /// <param name="prefix">The text typed before each command's name, without the dot.</param>
+    ICommandGroup CreateCommandGroup(string prefix) => new CommandGroup(this, prefix);
 
     /// <summary>
     /// Removes a chat command this plugin registered.

@@ -11,7 +11,7 @@ internal sealed class ChatSystemProbeCommand : ISampleCommand
 
     public ChatSystemProbeCommand(IChatApi chat) => _chat = chat;
 
-    public string Name => "sampleChatProbe";
+    public string Name => "system";
 
     public CommandDefinition Definition => new(
         Description: "Sends one orange message to SYSTEM.",

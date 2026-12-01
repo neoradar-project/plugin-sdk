@@ -90,7 +90,11 @@ https://docs.neoradar.app/packages/overview.
 - `RegisterCommand(name, definition, provider)`; the controller types `.name`. Names compare
   without case against the built-ins and every other plugin. Built-in names are reserved:
   `audio`, `center`, `chat`, `clear`, `cpdlc`, `dev`, `do`, `find`, `inf`, `msg`, `rings`, `vis`,
-  `wallop`, `wx`. Prefix yours with your plugin or vACC name.
+  `wallop`, `wx`, and so is any name whose first word is one of them. Prefix yours with your
+  plugin or vACC name.
+- `CreateCommandGroup("rampagent").Register("start", definition, provider)` registers
+  `.rampagent start`, so commands share one prefix. It returns the id, or an empty string when the
+  command is refused, a blank or padded prefix or name included. It does not reserve the prefix.
 - Declare `AllowedValues` and `Pattern` on parameters; the client validates as the controller types,
   and a bad value never reaches `Execute`. An empty or invalid pattern refuses the registration.
 - `Execute` runs on a client thread and is watched. Return a `CommandResult` at once; for slow work

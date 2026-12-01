@@ -12,10 +12,13 @@ namespace NeoRadar.SamplePlugin.Commands;
 /// <summary>Chat commands whose parameters the host checks before the plugin sees them.</summary>
 internal sealed class CommandsFeature : IFeature, ICommandProvider
 {
+    private const string ChatGroup = "sampleChat";
+
     private readonly IChatApi _chat;
     private readonly ILoggerApi _logger;
     private readonly IPluginEventBus _bus;
     private readonly ISampleCommand[] _commands;
+    private readonly ISampleCommand[] _chatCommands;
     private readonly Dictionary<string, ISampleCommand> _byId = new(StringComparer.Ordinal);
 
     public CommandsFeature(IChatApi chat, IAircraftApi aircraft, ILoggerApi logger, IPluginEventBus bus)
@@ -28,29 +31,33 @@ internal sealed class CommandsFeature : IFeature, ICommandProvider
             new PingCommand(),
             new EchoCommand(),
             new AircraftCountCommand(aircraft),
-            new ChatSystemProbeCommand(chat),
-            new ChatChannelProbeCommand(chat),
             new SwitchCommand(),
             new CallsignPatternCommand(),
+        ];
+        _chatCommands =
+        [
+            new ChatSystemProbeCommand(chat),
+            new ChatChannelProbeCommand(chat),
         ];
     }
 
     public void Initialize()
     {
+        List<string> lines = [];
         foreach (ISampleCommand command in _commands)
         {
             string id = _chat.RegisterCommand(command.Name, command.Definition, this);
-            if (id.Length == 0)
-            {
-                _logger.Warning($"Commands: .{command.Name} was refused (reserved, taken, or a parameter rule is invalid)");
-                continue;
-            }
-            _byId[id] = command;
+            Keep(id, command, command.Name, lines);
         }
 
-        List<string> lines = [$"{_byId.Count} of {_commands.Length} commands registered:"];
-        foreach (ISampleCommand command in _commands)
-            lines.Add($"  .{command.Name}: {command.Definition.Description}");
+        ICommandGroup chatGroup = _chat.CreateCommandGroup(ChatGroup);
+        foreach (ISampleCommand command in _chatCommands)
+        {
+            string id = chatGroup.Register(command.Name, command.Definition, this);
+            Keep(id, command, $"{ChatGroup} {command.Name}", lines);
+        }
+
+        lines.Insert(0, $"{_byId.Count} of {lines.Count} commands registered:");
         _bus.Publish(new CommandsListed(lines));
     }
 
@@ -72,8 +79,17 @@ internal sealed class CommandsFeature : IFeature, ICommandProvider
         }
         catch (Exception ex)
         {
-            _logger.Error($"Commands: .{command.Name} failed: {ex}");
+            _logger.Error($"Commands: {commandId} failed: {ex}");
             return new CommandResult(false, $"Error: {ex.Message}");
         }
+    }
+
+    private void Keep(string id, ISampleCommand command, string typedName, List<string> lines)
+    {
+        lines.Add($"  .{typedName}: {command.Definition.Description}");
+        if (id.Length == 0)
+            _logger.Warning($"Commands: .{typedName} was refused (reserved, taken, or a parameter rule is invalid)");
+        else
+            _byId[id] = command;
     }
 }
