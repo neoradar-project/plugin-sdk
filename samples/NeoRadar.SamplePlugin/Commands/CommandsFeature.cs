@@ -12,12 +12,14 @@ namespace NeoRadar.SamplePlugin.Commands;
 /// <summary>Chat commands whose parameters the host checks before the plugin sees them.</summary>
 internal sealed class CommandsFeature : IFeature, ICommandProvider
 {
+    private const string SampleGroup = "sample";
     private const string ChatGroup = "sampleChat";
 
     private readonly IChatApi _chat;
     private readonly ILoggerApi _logger;
     private readonly IPluginEventBus _bus;
     private readonly ISampleCommand[] _commands;
+    private readonly ISampleCommand[] _sampleCommands;
     private readonly ISampleCommand[] _chatCommands;
     private readonly Dictionary<string, ISampleCommand> _byId = new(StringComparer.Ordinal);
 
@@ -34,6 +36,7 @@ internal sealed class CommandsFeature : IFeature, ICommandProvider
             new SwitchCommand(),
             new CallsignPatternCommand(),
         ];
+        _sampleCommands = [new TestCommand()];
         _chatCommands =
         [
             new ChatSystemProbeCommand(chat),
@@ -50,12 +53,8 @@ internal sealed class CommandsFeature : IFeature, ICommandProvider
             Keep(id, command, command.Name, lines);
         }
 
-        ICommandGroup chatGroup = _chat.CreateCommandGroup(ChatGroup);
-        foreach (ISampleCommand command in _chatCommands)
-        {
-            string id = chatGroup.Register(command.Name, command.Definition, this);
-            Keep(id, command, $"{ChatGroup} {command.Name}", lines);
-        }
+        RegisterGroup(SampleGroup, _sampleCommands, lines);
+        RegisterGroup(ChatGroup, _chatCommands, lines);
 
         lines.Insert(0, $"{_byId.Count} of {lines.Count} commands registered:");
         _bus.Publish(new CommandsListed(lines));
@@ -81,6 +80,16 @@ internal sealed class CommandsFeature : IFeature, ICommandProvider
         {
             _logger.Error($"Commands: {commandId} failed: {ex}");
             return new CommandResult(false, $"Error: {ex.Message}");
+        }
+    }
+
+    private void RegisterGroup(string prefix, ISampleCommand[] commands, List<string> lines)
+    {
+        ICommandGroup group = _chat.CreateCommandGroup(prefix);
+        foreach (ISampleCommand command in commands)
+        {
+            string id = group.Register(command.Name, command.Definition, this);
+            Keep(id, command, $"{prefix} {command.Name}", lines);
         }
     }
 
