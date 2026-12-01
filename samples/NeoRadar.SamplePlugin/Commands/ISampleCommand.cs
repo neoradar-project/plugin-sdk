@@ -3,7 +3,7 @@ using NeoRadar.PluginSdk.Chat;
 
 namespace NeoRadar.SamplePlugin.Commands;
 
-/// <summary>One chat command: the name typed after the dot, what the host validates, and what it does.</summary>
+/// <summary>One chat command: its name (after the group's prefix, if it has one), what the host validates, and what it does.</summary>
 internal interface ISampleCommand
 {
     string Name { get; }

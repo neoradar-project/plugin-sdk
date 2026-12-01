@@ -10,7 +10,7 @@ internal sealed class ChatChannelProbeCommand : ISampleCommand
 
     public ChatChannelProbeCommand(IChatApi chat) => _chat = chat;
 
-    public string Name => "sampleChatChannelProbe";
+    public string Name => "channel";
 
     public CommandDefinition Definition => new(
         Description: "Sends one green message to a channel of its own.",
