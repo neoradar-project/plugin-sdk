@@ -93,6 +93,7 @@ public sealed class FeatureHostTests
             [],
             [],
             [],
+            [],
             []);
 
     private sealed class ProbeFeature(string name, List<string> calls, bool throws, bool allowDropdown = true)

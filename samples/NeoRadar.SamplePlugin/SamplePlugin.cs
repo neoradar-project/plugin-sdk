@@ -6,6 +6,7 @@ using NeoRadar.PluginSdk.Airport;
 using NeoRadar.PluginSdk.Chat;
 using NeoRadar.PluginSdk.Controller;
 using NeoRadar.PluginSdk.ControllerData;
+using NeoRadar.PluginSdk.Coordination;
 using NeoRadar.PluginSdk.Flightplan;
 using NeoRadar.PluginSdk.Focus;
 using NeoRadar.PluginSdk.Fsd;
@@ -171,4 +172,10 @@ public sealed class SamplePlugin : BasePlugin
     public override void OnTrajectoryUpdated(TrajectoryUpdatedEvent evt) => _features?.OnTrajectoryUpdated(evt);
 
     public override void OnMetarUpdated(MetarUpdatedEvent evt) => _features?.OnMetarUpdated(evt);
+
+    public override void OnCoordinationProposalReceived(CoordinationProposalReceivedEvent evt)
+        => _features?.OnCoordinationProposalReceived(evt);
+
+    public override void OnCoordinationProposalAnswered(CoordinationProposalAnsweredEvent evt)
+        => _features?.OnCoordinationProposalAnswered(evt);
 }

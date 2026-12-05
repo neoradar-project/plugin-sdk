@@ -229,4 +229,34 @@ public sealed class ReadModelDefaultsTests
         Assert.Equal(string.Empty, qnh.SourceIcao);
         Assert.Equal(0, qnh.QnhHpa);
     }
+
+    [Fact]
+    public void CoordinationProposal_DefaultsToAnOpenLevelProposalNamingNothing()
+    {
+        Coordination.CoordinationProposal proposal = new();
+
+        Assert.Equal(string.Empty, proposal.ProposalIdentifier);
+        Assert.Equal(Coordination.CoordinationProposalKind.Level, proposal.Kind);
+        Assert.Null(proposal.Side);
+        Assert.Equal(Coordination.CoordinationProposalStatus.Proposed, proposal.Status);
+        Assert.Equal(string.Empty, proposal.Fix);
+        Assert.Null(proposal.LevelFeet);
+        Assert.Equal(string.Empty, proposal.NextController);
+        Assert.Equal(string.Empty, proposal.CountersProposalIdentifier);
+        Assert.Equal(string.Empty, proposal.DecidedBy);
+    }
+
+    // The values cross the plugin ABI as integers.
+    [Fact]
+    public void CoordinationProposalEnums_ValuesArePinned()
+    {
+        Assert.Equal(0, (int)Coordination.CoordinationProposalKind.Level);
+        Assert.Equal(1, (int)Coordination.CoordinationProposalKind.Point);
+        Assert.Equal(2, (int)Coordination.CoordinationProposalKind.NextController);
+        Assert.Equal(0, (int)Coordination.CoordinationSide.Entry);
+        Assert.Equal(1, (int)Coordination.CoordinationSide.Exit);
+        Assert.Equal(0, (int)Coordination.CoordinationProposalStatus.Proposed);
+        Assert.Equal(1, (int)Coordination.CoordinationProposalStatus.Accepted);
+        Assert.Equal(2, (int)Coordination.CoordinationProposalStatus.Refused);
+    }
 }

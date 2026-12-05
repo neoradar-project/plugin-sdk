@@ -71,6 +71,23 @@ public sealed class BasePluginDefaultsTests
         Assert.Contains(nameof(BasePlugin.OnMenuItemClicked), names);
         Assert.Contains(nameof(BasePlugin.OnTrajectoryUpdated), names);
         Assert.Contains(nameof(BasePlugin.OnMetarUpdated), names);
+        Assert.Contains(nameof(BasePlugin.OnCoordinationProposalReceived), names);
+        Assert.Contains(nameof(BasePlugin.OnCoordinationProposalAnswered), names);
+    }
+
+    [Fact]
+    public void CoordinationProposalHandlers_DefaultToDoingNothing()
+    {
+        MinimalPlugin plugin = new();
+        Coordination.CoordinationProposal proposal = new() { ProposalIdentifier = "cop-1", Callsign = "BAW123" };
+        Coordination.CoordinationProposalReceivedEvent received = new(proposal);
+        Coordination.CoordinationProposalAnsweredEvent answered = new(proposal, Accepted: false, Counter: null);
+
+        plugin.OnCoordinationProposalReceived(received);
+        plugin.OnCoordinationProposalAnswered(answered);
+
+        Assert.Same(proposal, received.Proposal);
+        Assert.Null(answered.Counter);
     }
 
     [Fact]

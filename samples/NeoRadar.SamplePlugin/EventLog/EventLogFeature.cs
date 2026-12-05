@@ -5,6 +5,7 @@ using NeoRadar.PluginSdk.Airport;
 using NeoRadar.PluginSdk.Chat;
 using NeoRadar.PluginSdk.Controller;
 using NeoRadar.PluginSdk.ControllerData;
+using NeoRadar.PluginSdk.Coordination;
 using NeoRadar.PluginSdk.Flightplan;
 using NeoRadar.PluginSdk.Focus;
 using NeoRadar.PluginSdk.Fsd;
@@ -22,7 +23,7 @@ using NeoRadar.SamplePlugin.Common.Events;
 
 namespace NeoRadar.SamplePlugin.EventLog;
 
-/// <summary>Hears every one of the host's 55 events, counts each, and keeps a few lines of what just happened.</summary>
+/// <summary>Hears every one of the host's 57 events, counts each, and keeps a few lines of what just happened.</summary>
 internal sealed class EventLogFeature :
     IFeature,
     IEventLog,
@@ -41,7 +42,8 @@ internal sealed class EventLogFeature :
     ITimerHandler,
     IMenuEventHandler,
     ITrajectoryEventHandler,
-    IWeatherEventHandler
+    IWeatherEventHandler,
+    ICoordinationEventHandler
 {
     private readonly ILoggerApi _logger;
     private readonly IPluginEventBus _bus;
@@ -201,6 +203,14 @@ internal sealed class EventLogFeature :
 
     // Client threads.
     public void OnMetarUpdated(MetarUpdatedEvent evt) => Heard(nameof(OnMetarUpdated), evt.Icao);
+
+    // Client threads.
+    public void OnCoordinationProposalReceived(CoordinationProposalReceivedEvent evt)
+        => Heard(nameof(OnCoordinationProposalReceived), evt.Proposal?.Callsign ?? string.Empty);
+
+    // Client threads.
+    public void OnCoordinationProposalAnswered(CoordinationProposalAnsweredEvent evt)
+        => Heard(nameof(OnCoordinationProposalAnswered), evt.Proposal?.Callsign ?? string.Empty);
 
     private void Heard(string eventName, string detail)
     {

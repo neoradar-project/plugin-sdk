@@ -1,4 +1,4 @@
-sdk-version 0.1.4
+sdk-version 0.1.3
 NeoRadar.PluginSdk.Aircraft.Aircraft :: .ctor()
 NeoRadar.PluginSdk.Aircraft.Aircraft :: NeoRadar.PluginSdk.Aircraft.Position Position { get; init; }
 NeoRadar.PluginSdk.Aircraft.Aircraft :: NeoRadar.PluginSdk.Aircraft.TransponderMode TransponderMode { get; init; }
@@ -210,6 +210,8 @@ NeoRadar.PluginSdk.BasePlugin :: virtual void OnCapabilitiesUpdate(NeoRadar.Plug
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnControllerConnected(NeoRadar.PluginSdk.Controller.ControllerConnectedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnControllerDataUpdated(NeoRadar.PluginSdk.ControllerData.ControllerDataUpdatedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnControllerDisconnected(NeoRadar.PluginSdk.Controller.ControllerDisconnectedEvent evt)
+NeoRadar.PluginSdk.BasePlugin :: virtual void OnCoordinationProposalAnswered(NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent evt)
+NeoRadar.PluginSdk.BasePlugin :: virtual void OnCoordinationProposalReceived(NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnFlightStripAnnotationsChanged(NeoRadar.PluginSdk.ControllerData.FlightStripAnnotationsChangedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnFlightStripPushed(NeoRadar.PluginSdk.ControllerData.FlightStripPushedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnFlightplanRemoved(NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent evt)
@@ -735,6 +737,54 @@ NeoRadar.PluginSdk.Coordination.CoordinationLevelSource :: Agreed = 2
 NeoRadar.PluginSdk.Coordination.CoordinationLevelSource :: Computed = 0
 NeoRadar.PluginSdk.Coordination.CoordinationLevelSource :: Negotiated = 3
 NeoRadar.PluginSdk.Coordination.CoordinationLevelSource :: Planned = 1
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: .ctor()
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: NeoRadar.PluginSdk.Coordination.CoordinationProposalKind Kind { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: NeoRadar.PluginSdk.Coordination.CoordinationProposalStatus Status { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: NeoRadar.PluginSdk.Coordination.CoordinationSide? Side { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: System.DateTimeOffset ProposedAtUtc { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: bool Equals(NeoRadar.PluginSdk.Coordination.CoordinationProposal? other)
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: int? LevelFeet { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: override int GetHashCode()
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: override string ToString()
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: static bool op_Equality(NeoRadar.PluginSdk.Coordination.CoordinationProposal? left, NeoRadar.PluginSdk.Coordination.CoordinationProposal? right)
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: static bool op_Inequality(NeoRadar.PluginSdk.Coordination.CoordinationProposal? left, NeoRadar.PluginSdk.Coordination.CoordinationProposal? right)
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: string Callsign { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: string CountersProposalIdentifier { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: string DecidedBy { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: string Fix { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: string NextController { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: string ProposalIdentifier { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: string ProposedBy { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposal :: string RoutedTo { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: .ctor(NeoRadar.PluginSdk.Coordination.CoordinationProposal Proposal, bool Accepted, NeoRadar.PluginSdk.Coordination.CoordinationProposal? Counter)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: NeoRadar.PluginSdk.Coordination.CoordinationProposal Proposal { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: NeoRadar.PluginSdk.Coordination.CoordinationProposal? Counter { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: bool Accepted { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: bool Equals(NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent? other)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: override int GetHashCode()
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: override string ToString()
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: static bool op_Equality(NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent? left, NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent? right)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: static bool op_Inequality(NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent? left, NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent? right)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent :: void Deconstruct(out NeoRadar.PluginSdk.Coordination.CoordinationProposal Proposal, out bool Accepted, out NeoRadar.PluginSdk.Coordination.CoordinationProposal? Counter)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalKind :: Level = 0
+NeoRadar.PluginSdk.Coordination.CoordinationProposalKind :: NextController = 2
+NeoRadar.PluginSdk.Coordination.CoordinationProposalKind :: Point = 1
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: .ctor(NeoRadar.PluginSdk.Coordination.CoordinationProposal Proposal)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: NeoRadar.PluginSdk.Coordination.CoordinationProposal Proposal { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: bool Equals(NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent? other)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: override int GetHashCode()
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: override string ToString()
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: static bool op_Equality(NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent? left, NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent? right)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: static bool op_Inequality(NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent? left, NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent? right)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent :: void Deconstruct(out NeoRadar.PluginSdk.Coordination.CoordinationProposal Proposal)
+NeoRadar.PluginSdk.Coordination.CoordinationProposalStatus :: Accepted = 1
+NeoRadar.PluginSdk.Coordination.CoordinationProposalStatus :: Proposed = 0
+NeoRadar.PluginSdk.Coordination.CoordinationProposalStatus :: Refused = 2
+NeoRadar.PluginSdk.Coordination.CoordinationSide :: Entry = 0
+NeoRadar.PluginSdk.Coordination.CoordinationSide :: Exit = 1
 NeoRadar.PluginSdk.Coordination.CoordinationSummary :: .ctor()
 NeoRadar.PluginSdk.Coordination.CoordinationSummary :: NeoRadar.PluginSdk.Coordination.CoordinationBoundary? Entry { get; init; }
 NeoRadar.PluginSdk.Coordination.CoordinationSummary :: NeoRadar.PluginSdk.Coordination.CoordinationBoundary? Exit { get; init; }
@@ -751,6 +801,12 @@ NeoRadar.PluginSdk.Coordination.CoordinationSummary :: string CurrentSectorId { 
 NeoRadar.PluginSdk.Coordination.CoordinationSummary :: string FirExitPoint { get; init; }
 NeoRadar.PluginSdk.Coordination.CoordinationSummary :: string NextOwnerCallsign { get; init; }
 NeoRadar.PluginSdk.Coordination.ICoordinationApi :: NeoRadar.PluginSdk.Coordination.CoordinationSummary? GetSummary(string callsign)
+NeoRadar.PluginSdk.Coordination.ICoordinationApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Coordination.CoordinationProposal> GetProposals(string callsign)
+NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool ProposeLevel(string callsign, string peer, NeoRadar.PluginSdk.Coordination.CoordinationBoundary boundary, int levelFeet)
+NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool ProposeNextController(string callsign, string nextController)
+NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool ProposePoint(string callsign, string peer, NeoRadar.PluginSdk.Coordination.CoordinationBoundary boundary, string fix)
+NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool Respond(string proposalIdentifier, bool accept, int? counterLevelFeet = null, string? counterFix = null)
+NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool Withdraw(string proposalIdentifier)
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: NeoRadar.PluginSdk.Expressions.ExpressionScope Scope { get; init; }
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: NeoRadar.PluginSdk.Expressions.ExpressionValueType Type { get; }
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: bool Equals(NeoRadar.PluginSdk.Expressions.ExpressionDefinition? other)
@@ -2204,6 +2260,9 @@ enum NeoRadar.PluginSdk.ControllerData.AttentionState : int
 enum NeoRadar.PluginSdk.ControllerData.GroundStatus : int
 enum NeoRadar.PluginSdk.ControllerData.MonitoringFlags : int
 enum NeoRadar.PluginSdk.Coordination.CoordinationLevelSource : int
+enum NeoRadar.PluginSdk.Coordination.CoordinationProposalKind : int
+enum NeoRadar.PluginSdk.Coordination.CoordinationProposalStatus : int
+enum NeoRadar.PluginSdk.Coordination.CoordinationSide : int
 enum NeoRadar.PluginSdk.Expressions.ExpressionScope : int
 enum NeoRadar.PluginSdk.Expressions.ExpressionValueType : int
 enum NeoRadar.PluginSdk.Feedback.FeedbackKind : int
@@ -2333,6 +2392,9 @@ sealed record NeoRadar.PluginSdk.ControllerData.ControllerDataUpdatedEvent : Sys
 sealed record NeoRadar.PluginSdk.ControllerData.FlightStripAnnotationsChangedEvent : System.IEquatable<NeoRadar.PluginSdk.ControllerData.FlightStripAnnotationsChangedEvent>
 sealed record NeoRadar.PluginSdk.ControllerData.FlightStripPushedEvent : System.IEquatable<NeoRadar.PluginSdk.ControllerData.FlightStripPushedEvent>
 sealed record NeoRadar.PluginSdk.Coordination.CoordinationBoundary : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationBoundary>
+sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposal : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationProposal>
+sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent>
+sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent>
 sealed record NeoRadar.PluginSdk.Coordination.CoordinationSummary : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationSummary>
 sealed record NeoRadar.PluginSdk.Expressions.ExpressionDefinition : System.IEquatable<NeoRadar.PluginSdk.Expressions.ExpressionDefinition>
 sealed record NeoRadar.PluginSdk.Flightplan.AircraftDimensions : System.IEquatable<NeoRadar.PluginSdk.Flightplan.AircraftDimensions>

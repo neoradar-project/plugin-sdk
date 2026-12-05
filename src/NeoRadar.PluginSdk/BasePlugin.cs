@@ -324,4 +324,15 @@ public abstract class BasePlugin
     /// Called when the client receives a new METAR for an airport.
     /// </summary>
     public virtual void OnMetarUpdated(Weather.MetarUpdatedEvent evt) { }
+
+    // Coordination events
+    /// <summary>
+    /// Called when a coordination proposal arrives that awaits the user's answer, on a host thread.
+    /// </summary>
+    public virtual void OnCoordinationProposalReceived(Coordination.CoordinationProposalReceivedEvent evt) { }
+
+    /// <summary>
+    /// Called when the other controller accepts or refuses one of the user's coordination proposals, on a host thread.
+    /// </summary>
+    public virtual void OnCoordinationProposalAnswered(Coordination.CoordinationProposalAnsweredEvent evt) { }
 }

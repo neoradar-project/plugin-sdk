@@ -49,6 +49,7 @@ internal static class FeatureRegistration
         typeof(IMenuEventHandler),
         typeof(ITrajectoryEventHandler),
         typeof(IWeatherEventHandler),
+        typeof(ICoordinationEventHandler),
     ];
 
     /// <summary>One line per feature, with its Showcase demos, in Initialize order; Shutdown runs the list in reverse.</summary>

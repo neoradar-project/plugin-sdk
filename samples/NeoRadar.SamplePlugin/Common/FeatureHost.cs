@@ -5,6 +5,7 @@ using NeoRadar.PluginSdk.Airport;
 using NeoRadar.PluginSdk.Chat;
 using NeoRadar.PluginSdk.Controller;
 using NeoRadar.PluginSdk.ControllerData;
+using NeoRadar.PluginSdk.Coordination;
 using NeoRadar.PluginSdk.Flightplan;
 using NeoRadar.PluginSdk.Focus;
 using NeoRadar.PluginSdk.Fsd;
@@ -45,6 +46,7 @@ internal sealed class FeatureHost
     private readonly List<IMenuEventHandler> _menuHandlers;
     private readonly List<ITrajectoryEventHandler> _trajectoryHandlers;
     private readonly List<IWeatherEventHandler> _weatherHandlers;
+    private readonly List<ICoordinationEventHandler> _coordinationHandlers;
     private bool _initialized;
 
     public FeatureHost(
@@ -66,7 +68,8 @@ internal sealed class FeatureHost
         IEnumerable<ITimerHandler> timerHandlers,
         IEnumerable<IMenuEventHandler> menuHandlers,
         IEnumerable<ITrajectoryEventHandler> trajectoryHandlers,
-        IEnumerable<IWeatherEventHandler> weatherHandlers)
+        IEnumerable<IWeatherEventHandler> weatherHandlers,
+        IEnumerable<ICoordinationEventHandler> coordinationHandlers)
     {
         _logger = logger;
         _scheduler = scheduler;
@@ -87,6 +90,7 @@ internal sealed class FeatureHost
         _menuHandlers = new List<IMenuEventHandler>(menuHandlers);
         _trajectoryHandlers = new List<ITrajectoryEventHandler>(trajectoryHandlers);
         _weatherHandlers = new List<IWeatherEventHandler>(weatherHandlers);
+        _coordinationHandlers = new List<ICoordinationEventHandler>(coordinationHandlers);
     }
 
     public void Initialize()
@@ -286,6 +290,12 @@ internal sealed class FeatureHost
 
     public void OnMetarUpdated(MetarUpdatedEvent evt)
         => Dispatch(_weatherHandlers, nameof(OnMetarUpdated), h => h.OnMetarUpdated(evt));
+
+    public void OnCoordinationProposalReceived(CoordinationProposalReceivedEvent evt)
+        => Dispatch(_coordinationHandlers, nameof(OnCoordinationProposalReceived), h => h.OnCoordinationProposalReceived(evt));
+
+    public void OnCoordinationProposalAnswered(CoordinationProposalAnsweredEvent evt)
+        => Dispatch(_coordinationHandlers, nameof(OnCoordinationProposalAnswered), h => h.OnCoordinationProposalAnswered(evt));
 
     private void Dispatch<THandler>(List<THandler> handlers, string source, Action<THandler> work)
         where THandler : notnull

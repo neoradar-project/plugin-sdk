@@ -243,8 +243,19 @@ public sealed class SdkSurfaceTests
         => Assert.Equal(new[] { "IReadOnlyList`1 GetSequence(String)" }, Signatures(typeof(Sector.ISectorApi)));
 
     [Fact]
-    public void CoordinationApi_ExposesTheSummaryOnly()
-        => Assert.Equal(new[] { "CoordinationSummary GetSummary(String)" }, Signatures(typeof(Coordination.ICoordinationApi)));
+    public void CoordinationApi_ExposesTheSummary_TheProposals_AndTheWritesTheMenusOffer()
+        => Assert.Equal(
+            new[]
+            {
+                "Boolean ProposeLevel(String, String, CoordinationBoundary, Int32)",
+                "Boolean ProposeNextController(String, String)",
+                "Boolean ProposePoint(String, String, CoordinationBoundary, String)",
+                "Boolean Respond(String, Boolean, Nullable`1, String)",
+                "Boolean Withdraw(String)",
+                "CoordinationSummary GetSummary(String)",
+                "IReadOnlyList`1 GetProposals(String)",
+            },
+            Signatures(typeof(Coordination.ICoordinationApi)));
 
     [Fact]
     public void GeographyApi_ExposesSectorsPositionsAndFixes()
