@@ -220,11 +220,6 @@ public abstract record FramePlaceAt
     public sealed record UnderPart(string PartId) : FramePlaceAt;
 
     /// <summary>
-    /// Represents under the part that opened the pane, a contract's default only, which no design writes.
-    /// </summary>
-    public sealed record UnderOpener : FramePlaceAt;
-
-    /// <summary>
     /// Represents a corner of the working area of the screen the pane's radar window is on.
     /// </summary>
     public sealed record Corner(ScreenCorner Of) : FramePlaceAt;

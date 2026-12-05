@@ -190,19 +190,18 @@ internal static class WritePaneSubmission
         }
     }
 
-    // A place a design cannot write, under its opener, is sent without "at", so the client tells it.
     private static void Place(Utf8JsonWriter writer, FramePlace place)
     {
         writer.WriteStartObject();
-        string? at = place.At switch
+        string at = place.At switch
         {
             FramePlaceAt.Saved => SavedWord,
             FramePlaceAt.Pointer => PointerWord,
             FramePlaceAt.UnderPart under => UnderPrefix + under.PartId,
             FramePlaceAt.Corner corner => ScreenPrefix + WireWords.Spell(corner.Of),
-            _ => null,
+            _ => throw new ArgumentOutOfRangeException(nameof(place), place.At, "No such place."),
         };
-        if (at is not null) writer.WriteString("at", at);
+        writer.WriteString("at", at);
         if (place.OffsetX != default || place.OffsetY != default)
         {
             writer.WriteStartArray("offset");

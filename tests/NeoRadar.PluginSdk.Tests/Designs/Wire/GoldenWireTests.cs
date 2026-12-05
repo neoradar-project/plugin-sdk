@@ -80,13 +80,12 @@ public sealed class GoldenWireTests
             json);
     }
 
-    // A place under its opener has no spelling a design writes, so it goes without one and the client tells it.
     [Fact]
-    public void PlaceUnderOpener_WritesNoAt()
+    public void PlaceUnderAPart_WritesUnderAndItsId()
     {
-        PaneBuilder pane = new PaneBuilder(new PaneReference("list")).Place(new FramePlace(new FramePlaceAt.UnderOpener()));
+        PaneBuilder pane = new PaneBuilder(new PaneReference("list")).Place(new FramePlace(new FramePlaceAt.UnderPart("titleStrip")));
 
-        Assert.Equal("{\"reference\":\"list\",\"frame\":{\"place\":{}}}", Encoding.UTF8.GetString(pane.Record().Json.Span));
+        Assert.Equal("{\"reference\":\"list\",\"frame\":{\"place\":{\"at\":\"under:titleStrip\"}}}", Encoding.UTF8.GetString(pane.Record().Json.Span));
     }
 
     [Fact]

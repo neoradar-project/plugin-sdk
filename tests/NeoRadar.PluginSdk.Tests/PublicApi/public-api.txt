@@ -1093,16 +1093,6 @@ NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved :: protected override bool PrintMe
 NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.FramePlaceAt? other)
 NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved :: static bool op_Equality(NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved? left, NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved? right)
 NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved? left, NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved? right)
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: .ctor()
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: bool Equals(NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener? other)
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: override bool Equals(object? obj)
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: override int GetHashCode()
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: override string ToString()
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: protected override System.Type EqualityContract { get; }
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: protected override bool PrintMembers(System.Text.StringBuilder builder)
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.FramePlaceAt? other)
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: static bool op_Equality(NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener? left, NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener? right)
-NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener? left, NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener? right)
 NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderPart :: .ctor(string PartId)
 NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderPart :: bool Equals(NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderPart? other)
 NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderPart :: override bool Equals(object? obj)
@@ -3891,7 +3881,6 @@ sealed record NeoRadar.PluginSdk.Designs.FramePlace : System.IEquatable<NeoRadar
 sealed record NeoRadar.PluginSdk.Designs.FramePlaceAt.Corner : NeoRadar.PluginSdk.Designs.FramePlaceAt, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt.Corner>, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt>
 sealed record NeoRadar.PluginSdk.Designs.FramePlaceAt.Pointer : NeoRadar.PluginSdk.Designs.FramePlaceAt, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt.Pointer>, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt>
 sealed record NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved : NeoRadar.PluginSdk.Designs.FramePlaceAt, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved>, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt>
-sealed record NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener : NeoRadar.PluginSdk.Designs.FramePlaceAt, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderOpener>, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt>
 sealed record NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderPart : NeoRadar.PluginSdk.Designs.FramePlaceAt, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderPart>, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt>
 sealed record NeoRadar.PluginSdk.Designs.ImageSource.Asset : NeoRadar.PluginSdk.Designs.ImageSource, System.IEquatable<NeoRadar.PluginSdk.Designs.ImageSource.Asset>, System.IEquatable<NeoRadar.PluginSdk.Designs.ImageSource>
 sealed record NeoRadar.PluginSdk.Designs.ImageSource.Icon : NeoRadar.PluginSdk.Designs.ImageSource, System.IEquatable<NeoRadar.PluginSdk.Designs.ImageSource.Icon>, System.IEquatable<NeoRadar.PluginSdk.Designs.ImageSource>
