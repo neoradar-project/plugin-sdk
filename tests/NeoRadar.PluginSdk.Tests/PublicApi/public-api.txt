@@ -1,4 +1,4 @@
-sdk-version 0.1.3
+sdk-version 0.1.4
 NeoRadar.PluginSdk.Aircraft.Aircraft :: .ctor()
 NeoRadar.PluginSdk.Aircraft.Aircraft :: NeoRadar.PluginSdk.Aircraft.Position Position { get; init; }
 NeoRadar.PluginSdk.Aircraft.Aircraft :: NeoRadar.PluginSdk.Aircraft.TransponderMode TransponderMode { get; init; }
@@ -37,6 +37,7 @@ NeoRadar.PluginSdk.Aircraft.AircraftDisconnectedEvent :: string Callsign { get; 
 NeoRadar.PluginSdk.Aircraft.AircraftDisconnectedEvent :: void Deconstruct(out string Callsign)
 NeoRadar.PluginSdk.Aircraft.IAircraftApi :: NeoRadar.PluginSdk.Aircraft.Aircraft? GetByCallsign(string callsign)
 NeoRadar.PluginSdk.Aircraft.IAircraftApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Aircraft.Aircraft> GetAll()
+NeoRadar.PluginSdk.Aircraft.IAircraftApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Aircraft.Position> GetHistory(string callsign, int count)
 NeoRadar.PluginSdk.Aircraft.IAircraftApi :: double? GetDistanceFromOrigin(string callsign)
 NeoRadar.PluginSdk.Aircraft.IAircraftApi :: double? GetDistanceToDestination(string callsign)
 NeoRadar.PluginSdk.Aircraft.Position :: .ctor()
@@ -223,6 +224,7 @@ NeoRadar.PluginSdk.BasePlugin :: virtual void OnFsdDisconnected(NeoRadar.PluginS
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnFsdError(NeoRadar.PluginSdk.Fsd.FsdErrorEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnIsControllerATC(NeoRadar.PluginSdk.Controller.IsControllerATCEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnMenuItemClicked(NeoRadar.PluginSdk.Menu.MenuItemClickedEvent evt)
+NeoRadar.PluginSdk.BasePlugin :: virtual void OnMetarUpdated(NeoRadar.PluginSdk.Weather.MetarUpdatedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnPositionUpdate(NeoRadar.PluginSdk.Aircraft.PositionUpdateEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnPrivateMessageReceived(NeoRadar.PluginSdk.Chat.PrivateMessageReceivedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnRunwayStatusChanged(NeoRadar.PluginSdk.Airport.RunwayStatusChangedEvent evt)
@@ -233,6 +235,7 @@ NeoRadar.PluginSdk.BasePlugin :: virtual void OnSupervisorMessageReceived(NeoRad
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnTagAction(NeoRadar.PluginSdk.Tag.TagActionEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnTagDropdownAction(NeoRadar.PluginSdk.Tag.DropdownActionEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnTimer(NeoRadar.PluginSdk.Timer.TimerEvent evt)
+NeoRadar.PluginSdk.BasePlugin :: virtual void OnTrajectoryUpdated(NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnWindowEvent(NeoRadar.PluginSdk.Window.WindowEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void Shutdown()
 NeoRadar.PluginSdk.Chat.ATISInfoMessageReceivedEvent :: .ctor(string Callsign, string Icao, string AtisLetter)
@@ -405,6 +408,7 @@ NeoRadar.PluginSdk.Controller.CapabilitiesUpdateEvent :: void Deconstruct(out st
 NeoRadar.PluginSdk.Controller.Controller :: .ctor(string Callsign, string Name, string Cid, NeoRadar.PluginSdk.Controller.Rating Rating, NeoRadar.PluginSdk.Controller.FacilityType Facility, double Latitude, double Longitude, System.Collections.Generic.IReadOnlyList<int> Frequencies, System.Collections.Generic.IReadOnlyList<string> AtisLines, string AtisLetter, bool IsATC, bool IsATIS, string SectorFileName)
 NeoRadar.PluginSdk.Controller.Controller :: NeoRadar.PluginSdk.Controller.FacilityType Facility { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: NeoRadar.PluginSdk.Controller.Rating Rating { get; init; }
+NeoRadar.PluginSdk.Controller.Controller :: System.Collections.Generic.IReadOnlyDictionary<string, int> Capabilities { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: System.Collections.Generic.IReadOnlyList<int> Frequencies { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: System.Collections.Generic.IReadOnlyList<string> AtisLines { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: bool Equals(NeoRadar.PluginSdk.Controller.Controller? other)
@@ -412,6 +416,8 @@ NeoRadar.PluginSdk.Controller.Controller :: bool IsATC { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: bool IsATIS { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: double Latitude { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: double Longitude { get; init; }
+NeoRadar.PluginSdk.Controller.Controller :: int VisibilityRange { get; init; }
+NeoRadar.PluginSdk.Controller.Controller :: int? PrimaryFrequency { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: override bool Equals(object? obj)
 NeoRadar.PluginSdk.Controller.Controller :: override int GetHashCode()
 NeoRadar.PluginSdk.Controller.Controller :: override string ToString()
@@ -421,6 +427,7 @@ NeoRadar.PluginSdk.Controller.Controller :: string AtisLetter { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: string Callsign { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: string Cid { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: string Name { get; init; }
+NeoRadar.PluginSdk.Controller.Controller :: string PositionId { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: string SectorFileName { get; init; }
 NeoRadar.PluginSdk.Controller.Controller :: void Deconstruct(out string Callsign, out string Name, out string Cid, out NeoRadar.PluginSdk.Controller.Rating Rating, out NeoRadar.PluginSdk.Controller.FacilityType Facility, out double Latitude, out double Longitude, out System.Collections.Generic.IReadOnlyList<int> Frequencies, out System.Collections.Generic.IReadOnlyList<string> AtisLines, out string AtisLetter, out bool IsATC, out bool IsATIS, out string SectorFileName)
 NeoRadar.PluginSdk.Controller.ControllerConnectedEvent :: .ctor(string Callsign, string Name, string Cid, NeoRadar.PluginSdk.Controller.Rating Rating, NeoRadar.PluginSdk.Controller.FacilityType Facility)
@@ -453,6 +460,7 @@ NeoRadar.PluginSdk.Controller.FacilityType :: GND = 3
 NeoRadar.PluginSdk.Controller.FacilityType :: OBS = 0
 NeoRadar.PluginSdk.Controller.FacilityType :: TWR = 4
 NeoRadar.PluginSdk.Controller.IControllerApi :: NeoRadar.PluginSdk.Controller.Controller? GetByCallsign(string callsign)
+NeoRadar.PluginSdk.Controller.IControllerApi :: NeoRadar.PluginSdk.Controller.Controller? GetByPositionId(string positionId)
 NeoRadar.PluginSdk.Controller.IControllerApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Controller.Controller> GetAll()
 NeoRadar.PluginSdk.Controller.IsControllerATCEvent :: .ctor(string Callsign, bool IsATC)
 NeoRadar.PluginSdk.Controller.IsControllerATCEvent :: bool Equals(NeoRadar.PluginSdk.Controller.IsControllerATCEvent? other)
@@ -617,6 +625,7 @@ NeoRadar.PluginSdk.ControllerData.ControllerDataModel :: .ctor(string Callsign, 
 NeoRadar.PluginSdk.ControllerData.ControllerDataModel :: NeoRadar.PluginSdk.ControllerData.AssignedSpeedVariance AssignedSpeedVariance { get; init; }
 NeoRadar.PluginSdk.ControllerData.ControllerDataModel :: NeoRadar.PluginSdk.ControllerData.AttentionState AttentionState { get; init; }
 NeoRadar.PluginSdk.ControllerData.ControllerDataModel :: NeoRadar.PluginSdk.ControllerData.GroundStatus GroundStatus { get; init; }
+NeoRadar.PluginSdk.ControllerData.ControllerDataModel :: NeoRadar.PluginSdk.ControllerData.MonitoringFlags Monitoring { get; init; }
 NeoRadar.PluginSdk.ControllerData.ControllerDataModel :: bool ClearanceIssued { get; init; }
 NeoRadar.PluginSdk.ControllerData.ControllerDataModel :: bool Equals(NeoRadar.PluginSdk.ControllerData.ControllerDataModel? other)
 NeoRadar.PluginSdk.ControllerData.ControllerDataModel :: bool OwnedByMe { get; init; }
@@ -694,6 +703,54 @@ NeoRadar.PluginSdk.ControllerData.IControllerDataApi :: bool SetFlightStripAnnot
 NeoRadar.PluginSdk.ControllerData.IControllerDataApi :: bool SetGroundStatus(string callsign, NeoRadar.PluginSdk.ControllerData.GroundStatus groundStatus)
 NeoRadar.PluginSdk.ControllerData.IControllerDataApi :: bool SetNextController(string callsign, string nextControllerCallsign)
 NeoRadar.PluginSdk.ControllerData.IControllerDataApi :: bool SetScratchpad(string callsign, string scratchpad)
+NeoRadar.PluginSdk.ControllerData.MonitoringFlags :: Clam = 2
+NeoRadar.PluginSdk.ControllerData.MonitoringFlags :: LevelBust = 4
+NeoRadar.PluginSdk.ControllerData.MonitoringFlags :: None = 0
+NeoRadar.PluginSdk.ControllerData.MonitoringFlags :: OffPlanLateral = 16
+NeoRadar.PluginSdk.ControllerData.MonitoringFlags :: OffPlanLevel = 8
+NeoRadar.PluginSdk.ControllerData.MonitoringFlags :: OffPlanTiming = 32
+NeoRadar.PluginSdk.ControllerData.MonitoringFlags :: Ram = 1
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: .ctor()
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: NeoRadar.PluginSdk.Coordination.CoordinationLevelSource LevelSource { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: System.DateTimeOffset? TimeUtc { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: bool Equals(NeoRadar.PluginSdk.Coordination.CoordinationBoundary? other)
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: bool IsReceiverHeld { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: bool IsShown { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: bool IsVertical { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: double Latitude { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: double Longitude { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: int PredictedLevelFeet { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: int? AgreedLevelFeet { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: override int GetHashCode()
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: override string ToString()
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: static bool op_Equality(NeoRadar.PluginSdk.Coordination.CoordinationBoundary? left, NeoRadar.PluginSdk.Coordination.CoordinationBoundary? right)
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: static bool op_Inequality(NeoRadar.PluginSdk.Coordination.CoordinationBoundary? left, NeoRadar.PluginSdk.Coordination.CoordinationBoundary? right)
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: string Fix { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: string FromOwnerCallsign { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: string FromSectorId { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: string ToOwnerCallsign { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationBoundary :: string ToSectorId { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationLevelSource :: Agreed = 2
+NeoRadar.PluginSdk.Coordination.CoordinationLevelSource :: Computed = 0
+NeoRadar.PluginSdk.Coordination.CoordinationLevelSource :: Negotiated = 3
+NeoRadar.PluginSdk.Coordination.CoordinationLevelSource :: Planned = 1
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: .ctor()
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: NeoRadar.PluginSdk.Coordination.CoordinationBoundary? Entry { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: NeoRadar.PluginSdk.Coordination.CoordinationBoundary? Exit { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: System.Collections.Generic.IReadOnlyList<string> UpcomingControllers { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: System.DateTimeOffset? FirExitTimeUtc { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: bool Equals(NeoRadar.PluginSdk.Coordination.CoordinationSummary? other)
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: override int GetHashCode()
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: override string ToString()
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: static bool op_Equality(NeoRadar.PluginSdk.Coordination.CoordinationSummary? left, NeoRadar.PluginSdk.Coordination.CoordinationSummary? right)
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: static bool op_Inequality(NeoRadar.PluginSdk.Coordination.CoordinationSummary? left, NeoRadar.PluginSdk.Coordination.CoordinationSummary? right)
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: string CurrentOwnerCallsign { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: string CurrentSectorId { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: string FirExitPoint { get; init; }
+NeoRadar.PluginSdk.Coordination.CoordinationSummary :: string NextOwnerCallsign { get; init; }
+NeoRadar.PluginSdk.Coordination.ICoordinationApi :: NeoRadar.PluginSdk.Coordination.CoordinationSummary? GetSummary(string callsign)
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: NeoRadar.PluginSdk.Expressions.ExpressionScope Scope { get; init; }
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: NeoRadar.PluginSdk.Expressions.ExpressionValueType Type { get; }
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: bool Equals(NeoRadar.PluginSdk.Expressions.ExpressionDefinition? other)
@@ -725,16 +782,30 @@ NeoRadar.PluginSdk.Feedback.FeedbackKind :: Info = 0
 NeoRadar.PluginSdk.Feedback.FeedbackKind :: Success = 1
 NeoRadar.PluginSdk.Feedback.FeedbackKind :: Warning = 2
 NeoRadar.PluginSdk.Feedback.IFeedbackApi :: void Show(string text, NeoRadar.PluginSdk.Feedback.FeedbackKind kind = NeoRadar.PluginSdk.Feedback.FeedbackKind.Info, int durationMs = 2000)
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: .ctor()
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: bool Equals(NeoRadar.PluginSdk.Flightplan.AircraftDimensions? other)
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: double GearWidthMetres { get; init; }
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: double LengthMetres { get; init; }
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: double WingspanMetres { get; init; }
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: override int GetHashCode()
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: override string ToString()
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: static bool op_Equality(NeoRadar.PluginSdk.Flightplan.AircraftDimensions? left, NeoRadar.PluginSdk.Flightplan.AircraftDimensions? right)
+NeoRadar.PluginSdk.Flightplan.AircraftDimensions :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.AircraftDimensions? left, NeoRadar.PluginSdk.Flightplan.AircraftDimensions? right)
 NeoRadar.PluginSdk.Flightplan.FlightRule :: IFR = 0
 NeoRadar.PluginSdk.Flightplan.FlightRule :: VFR = 1
 NeoRadar.PluginSdk.Flightplan.Flightplan :: .ctor()
+NeoRadar.PluginSdk.Flightplan.Flightplan :: NeoRadar.PluginSdk.Flightplan.AircraftDimensions? Dimensions { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: NeoRadar.PluginSdk.Flightplan.Route Route { get; init; }
+NeoRadar.PluginSdk.Flightplan.Flightplan :: NeoRadar.PluginSdk.Flightplan.SurveillanceCapability SurveillanceCapability { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: NeoRadar.PluginSdk.Flightplan.VoiceType VoiceType { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: NeoRadar.PluginSdk.Flightplan.Waypoint? AlternateWaypoint { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: NeoRadar.PluginSdk.Flightplan.Waypoint? DestinationWaypoint { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: NeoRadar.PluginSdk.Flightplan.Waypoint? OriginWaypoint { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: bool Equals(NeoRadar.PluginSdk.Flightplan.Flightplan? other)
 NeoRadar.PluginSdk.Flightplan.Flightplan :: bool IsValid { get; init; }
+NeoRadar.PluginSdk.Flightplan.Flightplan :: bool? IsJet { get; init; }
+NeoRadar.PluginSdk.Flightplan.Flightplan :: bool? IsRvsm { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: int PlannedAltitude { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: int PlannedTas { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: override bool Equals(object? obj)
@@ -917,6 +988,12 @@ NeoRadar.PluginSdk.Flightplan.RunwayOption :: static bool op_Equality(NeoRadar.P
 NeoRadar.PluginSdk.Flightplan.RunwayOption :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.RunwayOption? left, NeoRadar.PluginSdk.Flightplan.RunwayOption? right)
 NeoRadar.PluginSdk.Flightplan.RunwayOption :: string Runway { get; init; }
 NeoRadar.PluginSdk.Flightplan.RunwayOption :: void Deconstruct(out string Runway, out bool Assigned, out bool Active)
+NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: ModeA = 1
+NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: ModeC = 2
+NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: ModeS = 3
+NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: ModeSAdsb = 4
+NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: None = 0
+NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: Unknown = 5
 NeoRadar.PluginSdk.Flightplan.VoiceType :: Full = 0
 NeoRadar.PluginSdk.Flightplan.VoiceType :: Receive = 1
 NeoRadar.PluginSdk.Flightplan.VoiceType :: Text = 2
@@ -1049,26 +1126,69 @@ NeoRadar.PluginSdk.Fsd.ServerType :: Live = 1
 NeoRadar.PluginSdk.Fsd.ServerType :: Sweatbox = 3
 NeoRadar.PluginSdk.Fsd.ServerType :: Test = 2
 NeoRadar.PluginSdk.Fsd.ServerType :: Unknown = 0
+NeoRadar.PluginSdk.Geography.IGeographyApi :: NeoRadar.PluginSdk.Flightplan.Position? FindFix(string identifier, double? nearLatitude = null, double? nearLongitude = null)
+NeoRadar.PluginSdk.Geography.IGeographyApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Geography.PositionInfo> GetPositions()
+NeoRadar.PluginSdk.Geography.IGeographyApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Geography.SectorInfo> GetSectors()
+NeoRadar.PluginSdk.Geography.PositionInfo :: .ctor()
+NeoRadar.PluginSdk.Geography.PositionInfo :: NeoRadar.PluginSdk.Controller.FacilityType Facility { get; init; }
+NeoRadar.PluginSdk.Geography.PositionInfo :: System.Collections.Generic.IReadOnlyList<string> SectorIds { get; init; }
+NeoRadar.PluginSdk.Geography.PositionInfo :: bool Equals(NeoRadar.PluginSdk.Geography.PositionInfo? other)
+NeoRadar.PluginSdk.Geography.PositionInfo :: int? FrequencyKhz { get; init; }
+NeoRadar.PluginSdk.Geography.PositionInfo :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Geography.PositionInfo :: override int GetHashCode()
+NeoRadar.PluginSdk.Geography.PositionInfo :: override string ToString()
+NeoRadar.PluginSdk.Geography.PositionInfo :: static bool op_Equality(NeoRadar.PluginSdk.Geography.PositionInfo? left, NeoRadar.PluginSdk.Geography.PositionInfo? right)
+NeoRadar.PluginSdk.Geography.PositionInfo :: static bool op_Inequality(NeoRadar.PluginSdk.Geography.PositionInfo? left, NeoRadar.PluginSdk.Geography.PositionInfo? right)
+NeoRadar.PluginSdk.Geography.PositionInfo :: string Callsign { get; init; }
+NeoRadar.PluginSdk.Geography.PositionInfo :: string Id { get; init; }
+NeoRadar.PluginSdk.Geography.SectorInfo :: .ctor()
+NeoRadar.PluginSdk.Geography.SectorInfo :: NeoRadar.PluginSdk.Controller.FacilityType Facility { get; init; }
+NeoRadar.PluginSdk.Geography.SectorInfo :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Geography.VolumeInfo> Volumes { get; init; }
+NeoRadar.PluginSdk.Geography.SectorInfo :: bool Equals(NeoRadar.PluginSdk.Geography.SectorInfo? other)
+NeoRadar.PluginSdk.Geography.SectorInfo :: int? FrequencyKhz { get; init; }
+NeoRadar.PluginSdk.Geography.SectorInfo :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Geography.SectorInfo :: override int GetHashCode()
+NeoRadar.PluginSdk.Geography.SectorInfo :: override string ToString()
+NeoRadar.PluginSdk.Geography.SectorInfo :: static bool op_Equality(NeoRadar.PluginSdk.Geography.SectorInfo? left, NeoRadar.PluginSdk.Geography.SectorInfo? right)
+NeoRadar.PluginSdk.Geography.SectorInfo :: static bool op_Inequality(NeoRadar.PluginSdk.Geography.SectorInfo? left, NeoRadar.PluginSdk.Geography.SectorInfo? right)
+NeoRadar.PluginSdk.Geography.SectorInfo :: string Id { get; init; }
+NeoRadar.PluginSdk.Geography.VolumeInfo :: .ctor()
+NeoRadar.PluginSdk.Geography.VolumeInfo :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Flightplan.Position> Boundary { get; init; }
+NeoRadar.PluginSdk.Geography.VolumeInfo :: System.Collections.Generic.IReadOnlyList<string> Owners { get; init; }
+NeoRadar.PluginSdk.Geography.VolumeInfo :: bool Equals(NeoRadar.PluginSdk.Geography.VolumeInfo? other)
+NeoRadar.PluginSdk.Geography.VolumeInfo :: int CeilingFeet { get; init; }
+NeoRadar.PluginSdk.Geography.VolumeInfo :: int FloorFeet { get; init; }
+NeoRadar.PluginSdk.Geography.VolumeInfo :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Geography.VolumeInfo :: override int GetHashCode()
+NeoRadar.PluginSdk.Geography.VolumeInfo :: override string ToString()
+NeoRadar.PluginSdk.Geography.VolumeInfo :: static bool op_Equality(NeoRadar.PluginSdk.Geography.VolumeInfo? left, NeoRadar.PluginSdk.Geography.VolumeInfo? right)
+NeoRadar.PluginSdk.Geography.VolumeInfo :: static bool op_Inequality(NeoRadar.PluginSdk.Geography.VolumeInfo? left, NeoRadar.PluginSdk.Geography.VolumeInfo? right)
+NeoRadar.PluginSdk.Geography.VolumeInfo :: string Id { get; init; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Aircraft.IAircraftApi Aircraft { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Airport.IAirportApi Airport { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Chat.IChatApi Chat { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Controller.IControllerApi Controller { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.ControllerData.IControllerDataApi ControllerData { get; }
+NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Coordination.ICoordinationApi Coordination { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Expressions.IExpressionApi Expressions { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Feedback.IFeedbackApi Feedback { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Flightplan.IFlightplanApi Flightplan { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Focus.IFocusApi Focus { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Fsd.IFsdApi Fsd { get; }
+NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Geography.IGeographyApi Geography { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Logger.ILoggerApi Logger { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Menu.IMenuApi Menu { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Navdata.INavdataApi Navdata { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Package.IPackageApi Package { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Rendering.IRenderingApi Rendering { get; }
+NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Sector.ISectorApi Sector { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Settings.ISettingsApi Settings { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Sound.ISoundApi Sound { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Squawk.ISquawkApi Squawk { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Tag.ITagApi Tag { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Theme.IThemeApi Theme { get; }
+NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Trajectory.ITrajectoryApi Trajectory { get; }
+NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Weather.IWeatherApi Weather { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Window.IWindowApi Window { get; }
 NeoRadar.PluginSdk.Logger.ILoggerApi :: void Debug(string message)
 NeoRadar.PluginSdk.Logger.ILoggerApi :: void Error(string message)
@@ -1506,6 +1626,18 @@ NeoRadar.PluginSdk.Rendering.ViewportInfo :: override string ToString()
 NeoRadar.PluginSdk.Rendering.ViewportInfo :: static bool op_Equality(NeoRadar.PluginSdk.Rendering.ViewportInfo? left, NeoRadar.PluginSdk.Rendering.ViewportInfo? right)
 NeoRadar.PluginSdk.Rendering.ViewportInfo :: static bool op_Inequality(NeoRadar.PluginSdk.Rendering.ViewportInfo? left, NeoRadar.PluginSdk.Rendering.ViewportInfo? right)
 NeoRadar.PluginSdk.Rendering.ViewportInfo :: void Deconstruct(out double CenterX, out double CenterY, out double Zoom, out double WidthPixels, out double HeightPixels, out double PixelsPerMeter)
+NeoRadar.PluginSdk.Sector.ISectorApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Sector.PredictedSector> GetSequence(string callsign)
+NeoRadar.PluginSdk.Sector.PredictedSector :: .ctor()
+NeoRadar.PluginSdk.Sector.PredictedSector :: System.DateTimeOffset? EntryUtc { get; init; }
+NeoRadar.PluginSdk.Sector.PredictedSector :: bool Equals(NeoRadar.PluginSdk.Sector.PredictedSector? other)
+NeoRadar.PluginSdk.Sector.PredictedSector :: int EntryLevelFeet { get; init; }
+NeoRadar.PluginSdk.Sector.PredictedSector :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Sector.PredictedSector :: override int GetHashCode()
+NeoRadar.PluginSdk.Sector.PredictedSector :: override string ToString()
+NeoRadar.PluginSdk.Sector.PredictedSector :: static bool op_Equality(NeoRadar.PluginSdk.Sector.PredictedSector? left, NeoRadar.PluginSdk.Sector.PredictedSector? right)
+NeoRadar.PluginSdk.Sector.PredictedSector :: static bool op_Inequality(NeoRadar.PluginSdk.Sector.PredictedSector? left, NeoRadar.PluginSdk.Sector.PredictedSector? right)
+NeoRadar.PluginSdk.Sector.PredictedSector :: string OwnerCallsign { get; init; }
+NeoRadar.PluginSdk.Sector.PredictedSector :: string SectorId { get; init; }
 NeoRadar.PluginSdk.Settings.ActiveProfileChangedEvent :: .ctor(string? ProfileName)
 NeoRadar.PluginSdk.Settings.ActiveProfileChangedEvent :: bool Equals(NeoRadar.PluginSdk.Settings.ActiveProfileChangedEvent? other)
 NeoRadar.PluginSdk.Settings.ActiveProfileChangedEvent :: override bool Equals(object? obj)
@@ -1722,6 +1854,123 @@ NeoRadar.PluginSdk.Timer.TimerEvent :: override string ToString()
 NeoRadar.PluginSdk.Timer.TimerEvent :: static bool op_Equality(NeoRadar.PluginSdk.Timer.TimerEvent? left, NeoRadar.PluginSdk.Timer.TimerEvent? right)
 NeoRadar.PluginSdk.Timer.TimerEvent :: static bool op_Inequality(NeoRadar.PluginSdk.Timer.TimerEvent? left, NeoRadar.PluginSdk.Timer.TimerEvent? right)
 NeoRadar.PluginSdk.Timer.TimerEvent :: void Deconstruct(out long Tick)
+NeoRadar.PluginSdk.Trajectory.FlightPhase :: Climb = 2
+NeoRadar.PluginSdk.Trajectory.FlightPhase :: Cruise = 3
+NeoRadar.PluginSdk.Trajectory.FlightPhase :: Descent = 4
+NeoRadar.PluginSdk.Trajectory.FlightPhase :: Ground = 1
+NeoRadar.PluginSdk.Trajectory.FlightPhase :: Unknown = 0
+NeoRadar.PluginSdk.Trajectory.ITrajectoryApi :: NeoRadar.PluginSdk.Trajectory.Trajectory? GetTrajectory(string callsign, NeoRadar.PluginSdk.Trajectory.TrajectoryProduct product)
+NeoRadar.PluginSdk.Trajectory.ITrajectoryApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Trajectory.RouteEta> GetRouteEtas(string callsign)
+NeoRadar.PluginSdk.Trajectory.ITrajectoryApi :: bool ReleaseInterest(string callsign)
+NeoRadar.PluginSdk.Trajectory.ITrajectoryApi :: bool RequestInterest(string callsign)
+NeoRadar.PluginSdk.Trajectory.PredictionConfidence :: Normal = 0
+NeoRadar.PluginSdk.Trajectory.PredictionConfidence :: Reduced = 1
+NeoRadar.PluginSdk.Trajectory.RouteEta :: .ctor()
+NeoRadar.PluginSdk.Trajectory.RouteEta :: System.DateTimeOffset? EtaUtc { get; init; }
+NeoRadar.PluginSdk.Trajectory.RouteEta :: bool Equals(NeoRadar.PluginSdk.Trajectory.RouteEta? other)
+NeoRadar.PluginSdk.Trajectory.RouteEta :: double Latitude { get; init; }
+NeoRadar.PluginSdk.Trajectory.RouteEta :: double Longitude { get; init; }
+NeoRadar.PluginSdk.Trajectory.RouteEta :: int? PlannedLevelFeet { get; init; }
+NeoRadar.PluginSdk.Trajectory.RouteEta :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Trajectory.RouteEta :: override int GetHashCode()
+NeoRadar.PluginSdk.Trajectory.RouteEta :: override string ToString()
+NeoRadar.PluginSdk.Trajectory.RouteEta :: static bool op_Equality(NeoRadar.PluginSdk.Trajectory.RouteEta? left, NeoRadar.PluginSdk.Trajectory.RouteEta? right)
+NeoRadar.PluginSdk.Trajectory.RouteEta :: static bool op_Inequality(NeoRadar.PluginSdk.Trajectory.RouteEta? left, NeoRadar.PluginSdk.Trajectory.RouteEta? right)
+NeoRadar.PluginSdk.Trajectory.RouteEta :: string Identifier { get; init; }
+NeoRadar.PluginSdk.Trajectory.Trajectory :: .ctor()
+NeoRadar.PluginSdk.Trajectory.Trajectory :: NeoRadar.PluginSdk.Trajectory.PredictionConfidence? Confidence { get; init; }
+NeoRadar.PluginSdk.Trajectory.Trajectory :: NeoRadar.PluginSdk.Trajectory.TrajectoryProduct Product { get; init; }
+NeoRadar.PluginSdk.Trajectory.Trajectory :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Trajectory.TrajectoryPoint> Points { get; init; }
+NeoRadar.PluginSdk.Trajectory.Trajectory :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Trajectory.VerticalFeature> VerticalFeatures { get; init; }
+NeoRadar.PluginSdk.Trajectory.Trajectory :: System.DateTimeOffset ComputedAtUtc { get; init; }
+NeoRadar.PluginSdk.Trajectory.Trajectory :: System.DateTimeOffset? T0Utc { get; init; }
+NeoRadar.PluginSdk.Trajectory.Trajectory :: bool Equals(NeoRadar.PluginSdk.Trajectory.Trajectory? other)
+NeoRadar.PluginSdk.Trajectory.Trajectory :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Trajectory.Trajectory :: override int GetHashCode()
+NeoRadar.PluginSdk.Trajectory.Trajectory :: override string ToString()
+NeoRadar.PluginSdk.Trajectory.Trajectory :: static bool op_Equality(NeoRadar.PluginSdk.Trajectory.Trajectory? left, NeoRadar.PluginSdk.Trajectory.Trajectory? right)
+NeoRadar.PluginSdk.Trajectory.Trajectory :: static bool op_Inequality(NeoRadar.PluginSdk.Trajectory.Trajectory? left, NeoRadar.PluginSdk.Trajectory.Trajectory? right)
+NeoRadar.PluginSdk.Trajectory.Trajectory :: string Callsign { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: .ctor()
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: NeoRadar.PluginSdk.Trajectory.FlightPhase Phase { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: NeoRadar.PluginSdk.Trajectory.TrajectoryPointKind? Kind { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: System.DateTimeOffset? TimeUtc { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: bool Equals(NeoRadar.PluginSdk.Trajectory.TrajectoryPoint? other)
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: double Latitude { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: double Longitude { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: int PressureAltitudeFeet { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: override int GetHashCode()
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: override string ToString()
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: static bool op_Equality(NeoRadar.PluginSdk.Trajectory.TrajectoryPoint? left, NeoRadar.PluginSdk.Trajectory.TrajectoryPoint? right)
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: static bool op_Inequality(NeoRadar.PluginSdk.Trajectory.TrajectoryPoint? left, NeoRadar.PluginSdk.Trajectory.TrajectoryPoint? right)
+NeoRadar.PluginSdk.Trajectory.TrajectoryPoint :: string? Identifier { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryPointKind :: ProfileBreak = 4
+NeoRadar.PluginSdk.Trajectory.TrajectoryPointKind :: Start = 0
+NeoRadar.PluginSdk.Trajectory.TrajectoryPointKind :: TopOfClimb = 2
+NeoRadar.PluginSdk.Trajectory.TrajectoryPointKind :: TopOfDescent = 3
+NeoRadar.PluginSdk.Trajectory.TrajectoryPointKind :: Waypoint = 1
+NeoRadar.PluginSdk.Trajectory.TrajectoryProduct :: Expected = 0
+NeoRadar.PluginSdk.Trajectory.TrajectoryProduct :: Filed = 2
+NeoRadar.PluginSdk.Trajectory.TrajectoryProduct :: Planned = 1
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: .ctor(string Callsign)
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: bool Equals(NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent? other)
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: override int GetHashCode()
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: override string ToString()
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: static bool op_Equality(NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent? left, NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent? right)
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: static bool op_Inequality(NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent? left, NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent? right)
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: string Callsign { get; init; }
+NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent :: void Deconstruct(out string Callsign)
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: .ctor()
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: NeoRadar.PluginSdk.Trajectory.VerticalFeatureKind Kind { get; init; }
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: System.DateTimeOffset TimeUtc { get; init; }
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: bool Equals(NeoRadar.PluginSdk.Trajectory.VerticalFeature? other)
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: double Latitude { get; init; }
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: double Longitude { get; init; }
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: int LevelFeet { get; init; }
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: override int GetHashCode()
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: override string ToString()
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: static bool op_Equality(NeoRadar.PluginSdk.Trajectory.VerticalFeature? left, NeoRadar.PluginSdk.Trajectory.VerticalFeature? right)
+NeoRadar.PluginSdk.Trajectory.VerticalFeature :: static bool op_Inequality(NeoRadar.PluginSdk.Trajectory.VerticalFeature? left, NeoRadar.PluginSdk.Trajectory.VerticalFeature? right)
+NeoRadar.PluginSdk.Trajectory.VerticalFeatureKind :: LevelChange = 3
+NeoRadar.PluginSdk.Trajectory.VerticalFeatureKind :: LevelOff = 2
+NeoRadar.PluginSdk.Trajectory.VerticalFeatureKind :: TopOfClimb = 0
+NeoRadar.PluginSdk.Trajectory.VerticalFeatureKind :: TopOfDescent = 1
+NeoRadar.PluginSdk.Weather.IWeatherApi :: NeoRadar.PluginSdk.Weather.Metar? GetMetar(string icao)
+NeoRadar.PluginSdk.Weather.IWeatherApi :: NeoRadar.PluginSdk.Weather.QnhReading? GetQnhAt(double latitude, double longitude)
+NeoRadar.PluginSdk.Weather.IWeatherApi :: int? GetTransitionAltitudeAt(double latitude, double longitude)
+NeoRadar.PluginSdk.Weather.IWeatherApi :: int? GetTransitionLevel(string icao)
+NeoRadar.PluginSdk.Weather.Metar :: .ctor()
+NeoRadar.PluginSdk.Weather.Metar :: System.DateTimeOffset RetrievedAtUtc { get; init; }
+NeoRadar.PluginSdk.Weather.Metar :: bool Equals(NeoRadar.PluginSdk.Weather.Metar? other)
+NeoRadar.PluginSdk.Weather.Metar :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Weather.Metar :: override int GetHashCode()
+NeoRadar.PluginSdk.Weather.Metar :: override string ToString()
+NeoRadar.PluginSdk.Weather.Metar :: static bool op_Equality(NeoRadar.PluginSdk.Weather.Metar? left, NeoRadar.PluginSdk.Weather.Metar? right)
+NeoRadar.PluginSdk.Weather.Metar :: static bool op_Inequality(NeoRadar.PluginSdk.Weather.Metar? left, NeoRadar.PluginSdk.Weather.Metar? right)
+NeoRadar.PluginSdk.Weather.Metar :: string Icao { get; init; }
+NeoRadar.PluginSdk.Weather.Metar :: string RawText { get; init; }
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: .ctor(string Icao)
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: bool Equals(NeoRadar.PluginSdk.Weather.MetarUpdatedEvent? other)
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: override int GetHashCode()
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: override string ToString()
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: static bool op_Equality(NeoRadar.PluginSdk.Weather.MetarUpdatedEvent? left, NeoRadar.PluginSdk.Weather.MetarUpdatedEvent? right)
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: static bool op_Inequality(NeoRadar.PluginSdk.Weather.MetarUpdatedEvent? left, NeoRadar.PluginSdk.Weather.MetarUpdatedEvent? right)
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: string Icao { get; init; }
+NeoRadar.PluginSdk.Weather.MetarUpdatedEvent :: void Deconstruct(out string Icao)
+NeoRadar.PluginSdk.Weather.QnhReading :: .ctor()
+NeoRadar.PluginSdk.Weather.QnhReading :: bool Equals(NeoRadar.PluginSdk.Weather.QnhReading? other)
+NeoRadar.PluginSdk.Weather.QnhReading :: double DistanceNm { get; init; }
+NeoRadar.PluginSdk.Weather.QnhReading :: double QnhHpa { get; init; }
+NeoRadar.PluginSdk.Weather.QnhReading :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Weather.QnhReading :: override int GetHashCode()
+NeoRadar.PluginSdk.Weather.QnhReading :: override string ToString()
+NeoRadar.PluginSdk.Weather.QnhReading :: static bool op_Equality(NeoRadar.PluginSdk.Weather.QnhReading? left, NeoRadar.PluginSdk.Weather.QnhReading? right)
+NeoRadar.PluginSdk.Weather.QnhReading :: static bool op_Inequality(NeoRadar.PluginSdk.Weather.QnhReading? left, NeoRadar.PluginSdk.Weather.QnhReading? right)
+NeoRadar.PluginSdk.Weather.QnhReading :: string SourceIcao { get; init; }
 NeoRadar.PluginSdk.Window.ButtonVariant :: Accent = 3
 NeoRadar.PluginSdk.Window.ButtonVariant :: Danger = 2
 NeoRadar.PluginSdk.Window.ButtonVariant :: Default = 0
@@ -1953,6 +2202,8 @@ enum NeoRadar.PluginSdk.Controller.Rating : int
 enum NeoRadar.PluginSdk.ControllerData.AssignedSpeedVariance : int
 enum NeoRadar.PluginSdk.ControllerData.AttentionState : int
 enum NeoRadar.PluginSdk.ControllerData.GroundStatus : int
+enum NeoRadar.PluginSdk.ControllerData.MonitoringFlags : int
+enum NeoRadar.PluginSdk.Coordination.CoordinationLevelSource : int
 enum NeoRadar.PluginSdk.Expressions.ExpressionScope : int
 enum NeoRadar.PluginSdk.Expressions.ExpressionValueType : int
 enum NeoRadar.PluginSdk.Feedback.FeedbackKind : int
@@ -1960,6 +2211,7 @@ enum NeoRadar.PluginSdk.Flightplan.FlightRule : int
 enum NeoRadar.PluginSdk.Flightplan.ParsingErrorLevel : int
 enum NeoRadar.PluginSdk.Flightplan.ParsingErrorType : int
 enum NeoRadar.PluginSdk.Flightplan.ProcedureType : int
+enum NeoRadar.PluginSdk.Flightplan.SurveillanceCapability : int
 enum NeoRadar.PluginSdk.Flightplan.VoiceType : int
 enum NeoRadar.PluginSdk.Flightplan.WaypointType : int
 enum NeoRadar.PluginSdk.Fsd.ConnectionState : int
@@ -1978,6 +2230,11 @@ enum NeoRadar.PluginSdk.Rendering.TextVerticalAlign : byte
 enum NeoRadar.PluginSdk.Tag.DropdownAlignmentType : int
 enum NeoRadar.PluginSdk.Tag.DropdownComponentType : int
 enum NeoRadar.PluginSdk.Tag.TagValueType : int
+enum NeoRadar.PluginSdk.Trajectory.FlightPhase : int
+enum NeoRadar.PluginSdk.Trajectory.PredictionConfidence : int
+enum NeoRadar.PluginSdk.Trajectory.TrajectoryPointKind : int
+enum NeoRadar.PluginSdk.Trajectory.TrajectoryProduct : int
+enum NeoRadar.PluginSdk.Trajectory.VerticalFeatureKind : int
 enum NeoRadar.PluginSdk.Window.ButtonVariant : byte
 enum NeoRadar.PluginSdk.Window.ElementRole : byte
 enum NeoRadar.PluginSdk.Window.ElementType : int
@@ -1992,11 +2249,13 @@ interface NeoRadar.PluginSdk.Chat.ICommandGroup
 interface NeoRadar.PluginSdk.Chat.ICommandProvider
 interface NeoRadar.PluginSdk.Controller.IControllerApi
 interface NeoRadar.PluginSdk.ControllerData.IControllerDataApi
+interface NeoRadar.PluginSdk.Coordination.ICoordinationApi
 interface NeoRadar.PluginSdk.Expressions.IExpressionApi
 interface NeoRadar.PluginSdk.Feedback.IFeedbackApi
 interface NeoRadar.PluginSdk.Flightplan.IFlightplanApi
 interface NeoRadar.PluginSdk.Focus.IFocusApi
 interface NeoRadar.PluginSdk.Fsd.IFsdApi
+interface NeoRadar.PluginSdk.Geography.IGeographyApi
 interface NeoRadar.PluginSdk.ICoreApi
 interface NeoRadar.PluginSdk.Logger.ILoggerApi
 interface NeoRadar.PluginSdk.Menu.IMenuApi
@@ -2006,6 +2265,7 @@ interface NeoRadar.PluginSdk.Rendering.IPluginGraphics
 interface NeoRadar.PluginSdk.Rendering.IPluginScreenRenderer
 interface NeoRadar.PluginSdk.Rendering.IRenderingApi
 interface NeoRadar.PluginSdk.Rendering.IRenderingInterface
+interface NeoRadar.PluginSdk.Sector.ISectorApi
 interface NeoRadar.PluginSdk.Settings.ISettingsApi
 interface NeoRadar.PluginSdk.Sound.ISoundApi
 interface NeoRadar.PluginSdk.Squawk.ISquawkApi
@@ -2013,6 +2273,8 @@ interface NeoRadar.PluginSdk.Squawk.ISquawkProvider
 interface NeoRadar.PluginSdk.Tag.ITagApi
 interface NeoRadar.PluginSdk.Tag.ITagInterface
 interface NeoRadar.PluginSdk.Theme.IThemeApi
+interface NeoRadar.PluginSdk.Trajectory.ITrajectoryApi
+interface NeoRadar.PluginSdk.Weather.IWeatherApi
 interface NeoRadar.PluginSdk.Window.IWindowApi
 interface NeoRadar.PluginSdk.Window.IWindowInterface
 readonly record struct NeoRadar.PluginSdk.Rendering.GraphicsObjectRef : System.IEquatable<NeoRadar.PluginSdk.Rendering.GraphicsObjectRef>
@@ -2070,7 +2332,10 @@ sealed record NeoRadar.PluginSdk.ControllerData.ControllerDataModel : System.IEq
 sealed record NeoRadar.PluginSdk.ControllerData.ControllerDataUpdatedEvent : System.IEquatable<NeoRadar.PluginSdk.ControllerData.ControllerDataUpdatedEvent>
 sealed record NeoRadar.PluginSdk.ControllerData.FlightStripAnnotationsChangedEvent : System.IEquatable<NeoRadar.PluginSdk.ControllerData.FlightStripAnnotationsChangedEvent>
 sealed record NeoRadar.PluginSdk.ControllerData.FlightStripPushedEvent : System.IEquatable<NeoRadar.PluginSdk.ControllerData.FlightStripPushedEvent>
+sealed record NeoRadar.PluginSdk.Coordination.CoordinationBoundary : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationBoundary>
+sealed record NeoRadar.PluginSdk.Coordination.CoordinationSummary : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationSummary>
 sealed record NeoRadar.PluginSdk.Expressions.ExpressionDefinition : System.IEquatable<NeoRadar.PluginSdk.Expressions.ExpressionDefinition>
+sealed record NeoRadar.PluginSdk.Flightplan.AircraftDimensions : System.IEquatable<NeoRadar.PluginSdk.Flightplan.AircraftDimensions>
 sealed record NeoRadar.PluginSdk.Flightplan.Flightplan : System.IEquatable<NeoRadar.PluginSdk.Flightplan.Flightplan>
 sealed record NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent : System.IEquatable<NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent>
 sealed record NeoRadar.PluginSdk.Flightplan.FlightplanRouteChangedEvent : System.IEquatable<NeoRadar.PluginSdk.Flightplan.FlightplanRouteChangedEvent>
@@ -2090,6 +2355,9 @@ sealed record NeoRadar.PluginSdk.Fsd.FsdConnectionModelUpdatedEvent : System.IEq
 sealed record NeoRadar.PluginSdk.Fsd.FsdConnectionStateChangeEvent : System.IEquatable<NeoRadar.PluginSdk.Fsd.FsdConnectionStateChangeEvent>
 sealed record NeoRadar.PluginSdk.Fsd.FsdDisconnectedEvent : System.IEquatable<NeoRadar.PluginSdk.Fsd.FsdDisconnectedEvent>
 sealed record NeoRadar.PluginSdk.Fsd.FsdErrorEvent : System.IEquatable<NeoRadar.PluginSdk.Fsd.FsdErrorEvent>
+sealed record NeoRadar.PluginSdk.Geography.PositionInfo : System.IEquatable<NeoRadar.PluginSdk.Geography.PositionInfo>
+sealed record NeoRadar.PluginSdk.Geography.SectorInfo : System.IEquatable<NeoRadar.PluginSdk.Geography.SectorInfo>
+sealed record NeoRadar.PluginSdk.Geography.VolumeInfo : System.IEquatable<NeoRadar.PluginSdk.Geography.VolumeInfo>
 sealed record NeoRadar.PluginSdk.Menu.MenuItemClickedEvent : System.IEquatable<NeoRadar.PluginSdk.Menu.MenuItemClickedEvent>
 sealed record NeoRadar.PluginSdk.Menu.MenuItemDefinition : System.IEquatable<NeoRadar.PluginSdk.Menu.MenuItemDefinition>
 sealed record NeoRadar.PluginSdk.Navdata.AirportInfo : System.IEquatable<NeoRadar.PluginSdk.Navdata.AirportInfo>
@@ -2102,6 +2370,7 @@ sealed record NeoRadar.PluginSdk.Rendering.PointerEvent : System.IEquatable<NeoR
 sealed record NeoRadar.PluginSdk.Rendering.PointerWheelEvent : System.IEquatable<NeoRadar.PluginSdk.Rendering.PointerWheelEvent>
 sealed record NeoRadar.PluginSdk.Rendering.ScreenDefinition : System.IEquatable<NeoRadar.PluginSdk.Rendering.ScreenDefinition>
 sealed record NeoRadar.PluginSdk.Rendering.ViewportInfo : System.IEquatable<NeoRadar.PluginSdk.Rendering.ViewportInfo>
+sealed record NeoRadar.PluginSdk.Sector.PredictedSector : System.IEquatable<NeoRadar.PluginSdk.Sector.PredictedSector>
 sealed record NeoRadar.PluginSdk.Settings.ActiveProfileChangedEvent : System.IEquatable<NeoRadar.PluginSdk.Settings.ActiveProfileChangedEvent>
 sealed record NeoRadar.PluginSdk.Squawk.SquawkAssignedEvent : System.IEquatable<NeoRadar.PluginSdk.Squawk.SquawkAssignedEvent>
 sealed record NeoRadar.PluginSdk.Tag.DropdownActionEvent : System.IEquatable<NeoRadar.PluginSdk.Tag.DropdownActionEvent>
@@ -2115,6 +2384,14 @@ sealed record NeoRadar.PluginSdk.Tag.TagItemDefinition : System.IEquatable<NeoRa
 sealed record NeoRadar.PluginSdk.Tag.TagShowDropdownEvent : System.IEquatable<NeoRadar.PluginSdk.Tag.TagShowDropdownEvent>
 sealed record NeoRadar.PluginSdk.Theme.ThemePalette : System.IEquatable<NeoRadar.PluginSdk.Theme.ThemePalette>
 sealed record NeoRadar.PluginSdk.Timer.TimerEvent : System.IEquatable<NeoRadar.PluginSdk.Timer.TimerEvent>
+sealed record NeoRadar.PluginSdk.Trajectory.RouteEta : System.IEquatable<NeoRadar.PluginSdk.Trajectory.RouteEta>
+sealed record NeoRadar.PluginSdk.Trajectory.Trajectory : System.IEquatable<NeoRadar.PluginSdk.Trajectory.Trajectory>
+sealed record NeoRadar.PluginSdk.Trajectory.TrajectoryPoint : System.IEquatable<NeoRadar.PluginSdk.Trajectory.TrajectoryPoint>
+sealed record NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent : System.IEquatable<NeoRadar.PluginSdk.Trajectory.TrajectoryUpdatedEvent>
+sealed record NeoRadar.PluginSdk.Trajectory.VerticalFeature : System.IEquatable<NeoRadar.PluginSdk.Trajectory.VerticalFeature>
+sealed record NeoRadar.PluginSdk.Weather.Metar : System.IEquatable<NeoRadar.PluginSdk.Weather.Metar>
+sealed record NeoRadar.PluginSdk.Weather.MetarUpdatedEvent : System.IEquatable<NeoRadar.PluginSdk.Weather.MetarUpdatedEvent>
+sealed record NeoRadar.PluginSdk.Weather.QnhReading : System.IEquatable<NeoRadar.PluginSdk.Weather.QnhReading>
 sealed record NeoRadar.PluginSdk.Window.ElementStyle : System.IEquatable<NeoRadar.PluginSdk.Window.ElementStyle>
 sealed record NeoRadar.PluginSdk.Window.TableColumn : System.IEquatable<NeoRadar.PluginSdk.Window.TableColumn>
 sealed record NeoRadar.PluginSdk.Window.TableDefinition : System.IEquatable<NeoRadar.PluginSdk.Window.TableDefinition>

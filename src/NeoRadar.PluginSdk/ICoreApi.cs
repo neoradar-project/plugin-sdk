@@ -112,4 +112,29 @@ public interface ICoreApi
     /// Gets the API for typed values the plugin exports to package conditions.
     /// </summary>
     Expressions.IExpressionApi Expressions { get; }
+
+    /// <summary>
+    /// Gets the API for the trajectories and route ETAs the NeoRadar server predicts.
+    /// </summary>
+    Trajectory.ITrajectoryApi Trajectory { get; }
+
+    /// <summary>
+    /// Gets the API for the sectors a flight is predicted to cross.
+    /// </summary>
+    Sector.ISectorApi Sector { get; }
+
+    /// <summary>
+    /// Gets the API for a flight's coordination between sectors.
+    /// </summary>
+    Coordination.ICoordinationApi Coordination { get; }
+
+    /// <summary>
+    /// Gets the API for the active package's sectors, positions and fixes.
+    /// </summary>
+    Geography.IGeographyApi Geography { get; }
+
+    /// <summary>
+    /// Gets the API for the weather the client holds.
+    /// </summary>
+    Weather.IWeatherApi Weather { get; }
 }

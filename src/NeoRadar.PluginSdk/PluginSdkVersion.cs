@@ -18,7 +18,7 @@ public static class PluginSdkVersion
     /// <summary>
     /// The patch version, bumped by an addition to the public surface.
     /// </summary>
-    public const int Patch = 3;
+    public const int Patch = 4;
 
     /// <summary>
     /// Gets the full version string, for example "0.1.0".

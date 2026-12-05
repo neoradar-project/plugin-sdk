@@ -4,21 +4,26 @@ using NeoRadar.PluginSdk.Airport;
 using NeoRadar.PluginSdk.Chat;
 using NeoRadar.PluginSdk.Controller;
 using NeoRadar.PluginSdk.ControllerData;
+using NeoRadar.PluginSdk.Coordination;
 using NeoRadar.PluginSdk.Expressions;
 using NeoRadar.PluginSdk.Feedback;
 using NeoRadar.PluginSdk.Flightplan;
 using NeoRadar.PluginSdk.Focus;
 using NeoRadar.PluginSdk.Fsd;
+using NeoRadar.PluginSdk.Geography;
 using NeoRadar.PluginSdk.Logger;
 using NeoRadar.PluginSdk.Menu;
 using NeoRadar.PluginSdk.Navdata;
 using NeoRadar.PluginSdk.Package;
 using NeoRadar.PluginSdk.Rendering;
+using NeoRadar.PluginSdk.Sector;
 using NeoRadar.PluginSdk.Settings;
 using NeoRadar.PluginSdk.Sound;
 using NeoRadar.PluginSdk.Squawk;
 using NeoRadar.PluginSdk.Tag;
 using NeoRadar.PluginSdk.Theme;
+using NeoRadar.PluginSdk.Trajectory;
+using NeoRadar.PluginSdk.Weather;
 using NeoRadar.PluginSdk.Window;
 
 namespace NeoRadar.SamplePlugin.Tests.Fakes;
@@ -46,6 +51,11 @@ internal sealed class FakeCoreApi : ICoreApi
     public FakeMenuApi MenuFake { get; } = new();
     public FakeThemeApi ThemeFake { get; } = new();
     public FakeExpressionApi ExpressionsFake { get; } = new();
+    public FakeTrajectoryApi TrajectoryFake { get; } = new();
+    public FakeSectorApi SectorFake { get; } = new();
+    public FakeCoordinationApi CoordinationFake { get; } = new();
+    public FakeGeographyApi GeographyFake { get; } = new();
+    public FakeWeatherApi WeatherFake { get; } = new();
 
     public IPackageApi Package => PackageFake;
     public IAircraftApi Aircraft => AircraftFake;
@@ -68,4 +78,9 @@ internal sealed class FakeCoreApi : ICoreApi
     public IMenuApi Menu => MenuFake;
     public IThemeApi Theme => ThemeFake;
     public IExpressionApi Expressions => ExpressionsFake;
+    public ITrajectoryApi Trajectory => TrajectoryFake;
+    public ISectorApi Sector => SectorFake;
+    public ICoordinationApi Coordination => CoordinationFake;
+    public IGeographyApi Geography => GeographyFake;
+    public IWeatherApi Weather => WeatherFake;
 }

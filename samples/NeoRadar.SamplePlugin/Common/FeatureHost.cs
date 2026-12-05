@@ -14,6 +14,8 @@ using NeoRadar.PluginSdk.Settings;
 using NeoRadar.PluginSdk.Squawk;
 using NeoRadar.PluginSdk.Tag;
 using NeoRadar.PluginSdk.Timer;
+using NeoRadar.PluginSdk.Trajectory;
+using NeoRadar.PluginSdk.Weather;
 using NeoRadar.PluginSdk.Window;
 using NeoRadar.SamplePlugin.Common.Events;
 using NeoRadar.SamplePlugin.Common.Scheduling;
@@ -41,6 +43,8 @@ internal sealed class FeatureHost
     private readonly List<IProfileEventHandler> _profileHandlers;
     private readonly List<ITimerHandler> _timerHandlers;
     private readonly List<IMenuEventHandler> _menuHandlers;
+    private readonly List<ITrajectoryEventHandler> _trajectoryHandlers;
+    private readonly List<IWeatherEventHandler> _weatherHandlers;
     private bool _initialized;
 
     public FeatureHost(
@@ -60,7 +64,9 @@ internal sealed class FeatureHost
         IEnumerable<IFocusEventHandler> focusHandlers,
         IEnumerable<IProfileEventHandler> profileHandlers,
         IEnumerable<ITimerHandler> timerHandlers,
-        IEnumerable<IMenuEventHandler> menuHandlers)
+        IEnumerable<IMenuEventHandler> menuHandlers,
+        IEnumerable<ITrajectoryEventHandler> trajectoryHandlers,
+        IEnumerable<IWeatherEventHandler> weatherHandlers)
     {
         _logger = logger;
         _scheduler = scheduler;
@@ -79,6 +85,8 @@ internal sealed class FeatureHost
         _profileHandlers = new List<IProfileEventHandler>(profileHandlers);
         _timerHandlers = new List<ITimerHandler>(timerHandlers);
         _menuHandlers = new List<IMenuEventHandler>(menuHandlers);
+        _trajectoryHandlers = new List<ITrajectoryEventHandler>(trajectoryHandlers);
+        _weatherHandlers = new List<IWeatherEventHandler>(weatherHandlers);
     }
 
     public void Initialize()
@@ -272,6 +280,12 @@ internal sealed class FeatureHost
 
     public void OnMenuItemClicked(MenuItemClickedEvent evt)
         => Dispatch(_menuHandlers, nameof(OnMenuItemClicked), h => h.OnMenuItemClicked(evt));
+
+    public void OnTrajectoryUpdated(TrajectoryUpdatedEvent evt)
+        => Dispatch(_trajectoryHandlers, nameof(OnTrajectoryUpdated), h => h.OnTrajectoryUpdated(evt));
+
+    public void OnMetarUpdated(MetarUpdatedEvent evt)
+        => Dispatch(_weatherHandlers, nameof(OnMetarUpdated), h => h.OnMetarUpdated(evt));
 
     private void Dispatch<THandler>(List<THandler> handlers, string source, Action<THandler> work)
         where THandler : notnull

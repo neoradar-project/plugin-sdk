@@ -138,4 +138,25 @@ public sealed record Controller(
     string AtisLetter,
     bool IsATC,
     bool IsATIS,
-    string SectorFileName);
+    string SectorFileName)
+{
+    /// <summary>
+    /// Gets the id of the package position the controller works, or empty when the package names none.
+    /// </summary>
+    public string PositionId { get; init; } = string.Empty;
+
+    /// <summary>
+    /// Gets the controller's first frequency in kHz, as <see cref="Frequencies"/> encodes it, or null when there is none.
+    /// </summary>
+    public int? PrimaryFrequency { get; init; }
+
+    /// <summary>
+    /// Gets the visibility range the controller reports, in nautical miles.
+    /// </summary>
+    public int VisibilityRange { get; init; }
+
+    /// <summary>
+    /// Gets the capabilities the controller's client reports, by name.
+    /// </summary>
+    public IReadOnlyDictionary<string, int> Capabilities { get; init; } = new Dictionary<string, int>();
+}

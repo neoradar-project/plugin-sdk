@@ -28,4 +28,12 @@ public interface IAircraftApi
     /// </summary>
     /// <returns>The distance in nautical miles, or null when the aircraft or its destination is unknown.</returns>
     double? GetDistanceToDestination(string callsign);
+
+    /// <summary>
+    /// Gets an aircraft's recent positions, newest first.
+    /// </summary>
+    /// <param name="callsign">The aircraft's callsign.</param>
+    /// <param name="count">The most positions to return; no more than 192 are ever returned.</param>
+    /// <returns>The positions, or empty when the aircraft is unknown or count is not positive.</returns>
+    IReadOnlyList<Position> GetHistory(string callsign, int count);
 }

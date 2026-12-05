@@ -14,6 +14,8 @@ using NeoRadar.PluginSdk.Settings;
 using NeoRadar.PluginSdk.Squawk;
 using NeoRadar.PluginSdk.Tag;
 using NeoRadar.PluginSdk.Timer;
+using NeoRadar.PluginSdk.Trajectory;
+using NeoRadar.PluginSdk.Weather;
 using NeoRadar.PluginSdk.Window;
 using NeoRadar.SamplePlugin.Common;
 
@@ -165,4 +167,8 @@ public sealed class SamplePlugin : BasePlugin
     public override void OnTimer(TimerEvent evt) => _features?.OnTimer(evt);
 
     public override void OnMenuItemClicked(MenuItemClickedEvent evt) => _features?.OnMenuItemClicked(evt);
+
+    public override void OnTrajectoryUpdated(TrajectoryUpdatedEvent evt) => _features?.OnTrajectoryUpdated(evt);
+
+    public override void OnMetarUpdated(MetarUpdatedEvent evt) => _features?.OnMetarUpdated(evt);
 }

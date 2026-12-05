@@ -24,4 +24,6 @@ internal sealed class FakeAircraftApi : IAircraftApi
     public double? GetDistanceFromOrigin(string callsign) => FromOrigin.TryGetValue(callsign, out double d) ? d : null;
 
     public double? GetDistanceToDestination(string callsign) => ToDestination.TryGetValue(callsign, out double d) ? d : null;
+
+    public IReadOnlyList<Position> GetHistory(string callsign, int count) => System.Array.Empty<Position>();
 }

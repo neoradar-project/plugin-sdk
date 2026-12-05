@@ -14,13 +14,15 @@ using NeoRadar.PluginSdk.Settings;
 using NeoRadar.PluginSdk.Squawk;
 using NeoRadar.PluginSdk.Tag;
 using NeoRadar.PluginSdk.Timer;
+using NeoRadar.PluginSdk.Trajectory;
+using NeoRadar.PluginSdk.Weather;
 using NeoRadar.PluginSdk.Window;
 using NeoRadar.SamplePlugin.Common;
 using NeoRadar.SamplePlugin.Common.Events;
 
 namespace NeoRadar.SamplePlugin.EventLog;
 
-/// <summary>Hears every one of the host's 53 events, counts each, and keeps a few lines of what just happened.</summary>
+/// <summary>Hears every one of the host's 55 events, counts each, and keeps a few lines of what just happened.</summary>
 internal sealed class EventLogFeature :
     IFeature,
     IEventLog,
@@ -37,7 +39,9 @@ internal sealed class EventLogFeature :
     IFocusEventHandler,
     IProfileEventHandler,
     ITimerHandler,
-    IMenuEventHandler
+    IMenuEventHandler,
+    ITrajectoryEventHandler,
+    IWeatherEventHandler
 {
     private readonly ILoggerApi _logger;
     private readonly IPluginEventBus _bus;
@@ -191,6 +195,12 @@ internal sealed class EventLogFeature :
 
     // Client threads.
     public void OnMenuItemClicked(MenuItemClickedEvent evt) => Heard(nameof(OnMenuItemClicked), evt.ItemId);
+
+    // Client threads.
+    public void OnTrajectoryUpdated(TrajectoryUpdatedEvent evt) => Heard(nameof(OnTrajectoryUpdated), evt.Callsign);
+
+    // Client threads.
+    public void OnMetarUpdated(MetarUpdatedEvent evt) => Heard(nameof(OnMetarUpdated), evt.Icao);
 
     private void Heard(string eventName, string detail)
     {

@@ -313,4 +313,46 @@ public sealed record Flightplan
     /// </summary>
     /// <remarks>A plan whose remarks carry no /V/, /R/ or /T/ reads <see cref="VoiceType.Full"/>, as VATSIM treats it.</remarks>
     public VoiceType VoiceType { get; init; } = VoiceType.Full;
+
+    /// <summary>
+    /// Gets a value indicating whether the filed equipment declares RVSM approval, or null when the equipment field cannot tell.
+    /// </summary>
+    /// <remarks>Approval is W in ICAO item 10a, or the FAA suffix H, W, Z or L.</remarks>
+    public bool? IsRvsm { get; init; }
+
+    /// <summary>
+    /// Gets the surveillance capability the filed transponder equipment declares.
+    /// </summary>
+    public SurveillanceCapability SurveillanceCapability { get; init; } = SurveillanceCapability.Unknown;
+
+    /// <summary>
+    /// Gets a value indicating whether the aircraft type is a jet, or null without the NeoRadar server's route expansion.
+    /// </summary>
+    public bool? IsJet { get; init; }
+
+    /// <summary>
+    /// Gets the aircraft type's dimensions, or null without the NeoRadar server's route expansion or when it sends none.
+    /// </summary>
+    public AircraftDimensions? Dimensions { get; init; }
+}
+
+/// <summary>
+/// Represents the physical size of an aircraft type.
+/// </summary>
+public sealed record AircraftDimensions
+{
+    /// <summary>
+    /// Gets the wingspan in metres.
+    /// </summary>
+    public double WingspanMetres { get; init; }
+
+    /// <summary>
+    /// Gets the overall length in metres.
+    /// </summary>
+    public double LengthMetres { get; init; }
+
+    /// <summary>
+    /// Gets the main gear's outer width in metres.
+    /// </summary>
+    public double GearWidthMetres { get; init; }
 }

@@ -10,4 +10,6 @@ internal sealed class FakeControllerApi : IControllerApi
     public IReadOnlyList<Controller> GetAll() => All.ToArray();
 
     public Controller? GetByCallsign(string callsign) => All.Find(c => c.Callsign == callsign);
+
+    public Controller? GetByPositionId(string positionId) => All.Find(c => c.PositionId == positionId);
 }

@@ -22,8 +22,8 @@ public sealed class PluginSdkVersionTests
     {
         Assert.Equal(0, PluginSdkVersion.Major);
         Assert.Equal(1, PluginSdkVersion.Minor);
-        Assert.Equal(3, PluginSdkVersion.Patch);
-        Assert.Equal("0.1.3", PluginSdkVersion.Current);
+        Assert.Equal(4, PluginSdkVersion.Patch);
+        Assert.Equal("0.1.4", PluginSdkVersion.Current);
     }
 
     [Fact]

@@ -69,6 +69,22 @@ public sealed class BasePluginDefaultsTests
         Assert.Contains(nameof(BasePlugin.OnActiveProfileChanged), names);
         Assert.Contains(nameof(BasePlugin.OnTimer), names);
         Assert.Contains(nameof(BasePlugin.OnMenuItemClicked), names);
+        Assert.Contains(nameof(BasePlugin.OnTrajectoryUpdated), names);
+        Assert.Contains(nameof(BasePlugin.OnMetarUpdated), names);
+    }
+
+    [Fact]
+    public void TrajectoryAndMetarHandlers_DefaultToDoingNothing()
+    {
+        MinimalPlugin plugin = new();
+        Trajectory.TrajectoryUpdatedEvent trajectory = new("BAW123");
+        Weather.MetarUpdatedEvent metar = new("EGLL");
+
+        plugin.OnTrajectoryUpdated(trajectory);
+        plugin.OnMetarUpdated(metar);
+
+        Assert.Equal("BAW123", trajectory.Callsign);
+        Assert.Equal("EGLL", metar.Icao);
     }
 
     // Every event payload must be constructible from defaults, because the sweep builds them by reflection.

@@ -74,11 +74,16 @@ public sealed class SdkSurfaceTests
             "Menu",
             "Theme",
             "Expressions",
+            "Trajectory",
+            "Sector",
+            "Coordination",
+            "Geography",
+            "Weather",
         };
 
         string[] actual = typeof(ICoreApi).GetProperties(Declared).Select(p => p.Name).ToArray();
 
-        Assert.Equal(21, expected.Length);
+        Assert.Equal(26, expected.Length);
         Assert.Equal(
             expected.OrderBy(n => n, StringComparer.Ordinal),
             actual.OrderBy(n => n, StringComparer.Ordinal));
@@ -209,6 +214,98 @@ public sealed class SdkSurfaceTests
             typeof(Menu.MenuItemClickedEvent),
             typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnMenuItemClicked))!.GetParameters()[0].ParameterType);
     }
+
+    [Fact]
+    public void BasePlugin_DeclaresTheTrajectoryAndMetarHandlers()
+    {
+        Assert.Equal(
+            typeof(Trajectory.TrajectoryUpdatedEvent),
+            typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnTrajectoryUpdated))!.GetParameters()[0].ParameterType);
+        Assert.Equal(
+            typeof(Weather.MetarUpdatedEvent),
+            typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnMetarUpdated))!.GetParameters()[0].ParameterType);
+    }
+
+    [Fact]
+    public void TrajectoryApi_ExposesTheTrajectoryEtasAndInterest()
+        => Assert.Equal(
+            new[]
+            {
+                "Boolean ReleaseInterest(String)",
+                "Boolean RequestInterest(String)",
+                "IReadOnlyList`1 GetRouteEtas(String)",
+                "Trajectory GetTrajectory(String, TrajectoryProduct)",
+            },
+            Signatures(typeof(Trajectory.ITrajectoryApi)));
+
+    [Fact]
+    public void SectorApi_ExposesTheSequenceOnly()
+        => Assert.Equal(new[] { "IReadOnlyList`1 GetSequence(String)" }, Signatures(typeof(Sector.ISectorApi)));
+
+    [Fact]
+    public void CoordinationApi_ExposesTheSummaryOnly()
+        => Assert.Equal(new[] { "CoordinationSummary GetSummary(String)" }, Signatures(typeof(Coordination.ICoordinationApi)));
+
+    [Fact]
+    public void GeographyApi_ExposesSectorsPositionsAndFixes()
+        => Assert.Equal(
+            new[]
+            {
+                "IReadOnlyList`1 GetPositions()",
+                "IReadOnlyList`1 GetSectors()",
+                "Position FindFix(String, Nullable`1, Nullable`1)",
+            },
+            Signatures(typeof(Geography.IGeographyApi)));
+
+    [Fact]
+    public void GeographyApi_FindFix_DefaultsTheReferenceToNone()
+    {
+        ParameterInfo[] parameters = typeof(Geography.IGeographyApi)
+            .GetMethod(nameof(Geography.IGeographyApi.FindFix))!
+            .GetParameters();
+
+        Assert.False(parameters[0].HasDefaultValue);
+        Assert.True(parameters[1].HasDefaultValue);
+        Assert.Null(parameters[1].DefaultValue);
+        Assert.True(parameters[2].HasDefaultValue);
+        Assert.Null(parameters[2].DefaultValue);
+    }
+
+    [Fact]
+    public void WeatherApi_ExposesMetarQnhAndTransition()
+        => Assert.Equal(
+            new[]
+            {
+                "Metar GetMetar(String)",
+                "Nullable`1 GetTransitionAltitudeAt(Double, Double)",
+                "Nullable`1 GetTransitionLevel(String)",
+                "QnhReading GetQnhAt(Double, Double)",
+            },
+            Signatures(typeof(Weather.IWeatherApi)));
+
+    [Fact]
+    public void AircraftApi_ExposesTheHistory()
+    {
+        MethodInfo method = typeof(Aircraft.IAircraftApi).GetMethod(nameof(Aircraft.IAircraftApi.GetHistory))!;
+
+        Assert.Equal(typeof(IReadOnlyList<Aircraft.Position>), method.ReturnType);
+        Assert.Equal(new[] { typeof(string), typeof(int) }, method.GetParameters().Select(p => p.ParameterType).ToArray());
+    }
+
+    [Fact]
+    public void ControllerApi_ExposesTheLookupByPosition()
+    {
+        MethodInfo method = typeof(Controller.IControllerApi).GetMethod(nameof(Controller.IControllerApi.GetByPositionId))!;
+
+        Assert.Equal(typeof(Controller.Controller), method.ReturnType);
+        Assert.Equal(new[] { typeof(string) }, method.GetParameters().Select(p => p.ParameterType).ToArray());
+    }
+
+    private static string[] Signatures(Type api)
+        => api.GetMethods(Declared)
+            .Select(m => $"{m.ReturnType.Name} {m.Name}({string.Join(", ", m.GetParameters().Select(p => p.ParameterType.Name))})")
+            .OrderBy(n => n, StringComparer.Ordinal)
+            .ToArray();
 
     // The values cross the ABI as one byte, so they are a wire contract with the client.
     [Fact]

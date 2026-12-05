@@ -312,4 +312,16 @@ public abstract class BasePlugin
     /// Called when a controller clicks one of the plugin's menu entries.
     /// </summary>
     public virtual void OnMenuItemClicked(Menu.MenuItemClickedEvent evt) { }
+
+    // Trajectory events
+    /// <summary>
+    /// Called when the NeoRadar server replaces a flight's predicted trajectory.
+    /// </summary>
+    public virtual void OnTrajectoryUpdated(Trajectory.TrajectoryUpdatedEvent evt) { }
+
+    // Weather events
+    /// <summary>
+    /// Called when the client receives a new METAR for an airport.
+    /// </summary>
+    public virtual void OnMetarUpdated(Weather.MetarUpdatedEvent evt) { }
 }

@@ -135,4 +135,53 @@ public sealed record ControllerDataModel(
     string FutureOwnerCallsign,
     AssignedSpeedVariance AssignedSpeedVariance,
     AttentionState AttentionState,
-    GroundStatus GroundStatus);
+    GroundStatus GroundStatus)
+{
+    /// <summary>
+    /// Gets the conformance alerts the client raises for the aircraft.
+    /// </summary>
+    /// <remarks>Each flag is clear when the alert that sets it is absent.</remarks>
+    public MonitoringFlags Monitoring { get; init; }
+}
+
+/// <summary>
+/// Specifies the conformance alerts raised for an aircraft.
+/// </summary>
+[System.Flags]
+public enum MonitoringFlags
+{
+    /// <summary>
+    /// No alert is raised.
+    /// </summary>
+    None = 0,
+
+    /// <summary>
+    /// The client's route adherence monitor raises a lateral deviation alert against the cleared route.
+    /// </summary>
+    Ram = 1,
+
+    /// <summary>
+    /// The aircraft's level deviates from its cleared level.
+    /// </summary>
+    Clam = 2,
+
+    /// <summary>
+    /// The aircraft has passed through its cleared level.
+    /// </summary>
+    LevelBust = 4,
+
+    /// <summary>
+    /// The aircraft's level departs from its planned level.
+    /// </summary>
+    OffPlanLevel = 8,
+
+    /// <summary>
+    /// The NeoRadar server judges the aircraft laterally off its planned route.
+    /// </summary>
+    OffPlanLateral = 16,
+
+    /// <summary>
+    /// The aircraft's timing departs from its planned times.
+    /// </summary>
+    OffPlanTiming = 32
+}

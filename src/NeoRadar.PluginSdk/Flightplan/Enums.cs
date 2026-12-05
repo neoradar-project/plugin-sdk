@@ -186,3 +186,40 @@ public enum ProcedureType
     /// </summary>
     Star = 1
 }
+
+/// <summary>
+/// Specifies the surveillance capability a flight plan's transponder equipment declares.
+/// </summary>
+/// <remarks>ICAO item 10b and the FAA suffix are each read in their own grammar.</remarks>
+public enum SurveillanceCapability
+{
+    /// <summary>
+    /// The plan declares no transponder.
+    /// </summary>
+    None = 0,
+
+    /// <summary>
+    /// A Mode A transponder, without pressure altitude.
+    /// </summary>
+    ModeA = 1,
+
+    /// <summary>
+    /// A Mode C transponder, reporting pressure altitude.
+    /// </summary>
+    ModeC = 2,
+
+    /// <summary>
+    /// A Mode S transponder.
+    /// </summary>
+    ModeS = 3,
+
+    /// <summary>
+    /// A Mode S transponder with ADS-B.
+    /// </summary>
+    ModeSAdsb = 4,
+
+    /// <summary>
+    /// The equipment field cannot tell, or files none that can be read.
+    /// </summary>
+    Unknown = 5
+}
