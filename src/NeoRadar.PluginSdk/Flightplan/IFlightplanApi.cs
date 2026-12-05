@@ -4,10 +4,13 @@ using NeoRadar.PluginSdk.Airport;
 namespace NeoRadar.PluginSdk.Flightplan;
 
 /// <summary>
-/// Provides read access to filed flight plans and assigns a flight's runways and procedures.
+/// Provides read access to filed flight plans, assigns a flight's runways and procedures, and amends and files plans.
 /// </summary>
 /// <remarks>Options are the client's own menus' for the origin (departure) or destination (arrival), empty when the user is
-/// not ATC or another controller tracks the flight. Each assign allows five calls, then one a second and per aircraft.</remarks>
+/// not ATC or another controller tracks the flight. Each assign allows five calls, then one a second and per aircraft.
+/// Amend and file share three calls, then one every five seconds, and one per aircraft every ten seconds; a call spends one
+/// only once it passes every check and goes to be sent. A refused call is written once in ten seconds to the plugin's log
+/// with its reason.</remarks>
 public interface IFlightplanApi
 {
     /// <summary>
@@ -50,4 +53,27 @@ public interface IFlightplanApi
     /// flight has no cleared level yet; one already set is never changed.</remarks>
     /// <returns>False if the call was throttled, the flight cannot be given a procedure, or the procedure is not one of its <see cref="GetProcedureOptions"/> for that runway.</returns>
     bool AssignProcedure(string callsign, ProcedureType type, string procedure, string runway);
+
+    /// <summary>
+    /// Changes the given fields of a flight's plan and sends the amended plan in one message.
+    /// </summary>
+    /// <remarks>Any controller may amend any flight's plan, as the client's flight plan dialog may.</remarks>
+    /// <param name="callsign">The aircraft's callsign.</param>
+    /// <param name="amendment">The fields to change; a null member keeps the plan's value.</param>
+    /// <returns>False with nothing sent if the call was throttled, the user is not connected as a controller, a field is not
+    /// one the dialog takes (the log names it), no field changes the plan, the flight has no plan, the call is made while
+    /// this plugin's own <see cref="BasePlugin.OnFlightplanUpdated"/> for the same flight is running, or the plan or the
+    /// session changed between the checks and the send.</returns>
+    bool Amend(string callsign, FlightplanAmendment amendment);
+
+    /// <summary>
+    /// Files a plan for a connected pilot who has none, sent as an amendment from the user's callsign.
+    /// </summary>
+    /// <param name="callsign">The pilot's callsign.</param>
+    /// <param name="filing">The plan to file.</param>
+    /// <returns>False with nothing sent if the call was throttled, the user is not connected as a controller, a field is not
+    /// one the dialog takes (the log names it), the flight already has a plan, the callsign is not a connected pilot, the
+    /// call is made while this plugin's own <see cref="BasePlugin.OnFlightplanUpdated"/> for the same flight is running, or
+    /// a plan arrived or the session changed between the checks and the send.</returns>
+    bool File(string callsign, FlightplanFiling filing);
 }

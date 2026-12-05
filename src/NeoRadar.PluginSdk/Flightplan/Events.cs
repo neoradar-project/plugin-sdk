@@ -17,7 +17,18 @@ public sealed record FlightplanUpdatedEvent(
     Route Route,
     string AcType,
     string Altitude,
-    string Rules);
+    string Rules)
+{
+    /// <summary>
+    /// Gets where the change came from.
+    /// </summary>
+    public FlightplanChangeSource ChangedBy { get; init; }
+
+    /// <summary>
+    /// Gets the sender's callsign for a network change, the plugin's name for a plugin's, and empty otherwise.
+    /// </summary>
+    public string ChangedByName { get; init; } = string.Empty;
+}
 
 /// <summary>
 /// Represents a flight plan being removed.

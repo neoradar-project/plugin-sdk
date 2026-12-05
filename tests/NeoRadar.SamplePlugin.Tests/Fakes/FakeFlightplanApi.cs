@@ -35,4 +35,20 @@ internal sealed class FakeFlightplanApi : IFlightplanApi
         ProceduresAssigned.Add((callsign, type, procedure, runway));
         return true;
     }
+
+    public List<(string Callsign, FlightplanAmendment Amendment)> Amended { get; } = new();
+
+    public List<(string Callsign, FlightplanFiling Filing)> Filed { get; } = new();
+
+    public bool Amend(string callsign, FlightplanAmendment amendment)
+    {
+        Amended.Add((callsign, amendment));
+        return true;
+    }
+
+    public bool File(string callsign, FlightplanFiling filing)
+    {
+        Filed.Add((callsign, filing));
+        return true;
+    }
 }

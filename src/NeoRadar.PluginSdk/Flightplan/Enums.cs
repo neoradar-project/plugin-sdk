@@ -223,3 +223,29 @@ public enum SurveillanceCapability
     /// </summary>
     Unknown = 5
 }
+
+/// <summary>
+/// Specifies where a change to a flight plan came from.
+/// </summary>
+public enum FlightplanChangeSource
+{
+    /// <summary>
+    /// A plan or amendment received from the network, filed by a pilot or sent by another controller.
+    /// </summary>
+    Network = 0,
+
+    /// <summary>
+    /// The NeoRadar server's route expansion or procedure suggestion.
+    /// </summary>
+    Server = 1,
+
+    /// <summary>
+    /// The user, from the client's own windows and menus.
+    /// </summary>
+    Controller = 2,
+
+    /// <summary>
+    /// A plugin, through <see cref="IFlightplanApi"/>.
+    /// </summary>
+    Plugin = 3
+}
