@@ -9,7 +9,8 @@ internal sealed class RecordedPart(string block, string? id)
 
     public string? Id { get; } = id;
 
-    public List<string> Styles { get; } = [];
+    // Each call's names, as one call is one member.
+    public List<string[]> Styles { get; } = [];
 
     public List<KeyValuePair<string, Condition>> States { get; } = [];
 

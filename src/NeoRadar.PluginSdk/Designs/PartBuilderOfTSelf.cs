@@ -34,7 +34,7 @@ public abstract class PartBuilder<TSelf> : PartBuilder
     /// </summary>
     public TSelf Style(params string[] names)
     {
-        Recorded.Styles.AddRange(names);
+        Recorded.Styles.Add([.. names]);
         return This;
     }
 

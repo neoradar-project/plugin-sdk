@@ -48,7 +48,7 @@ public sealed class StyleBuilder
     /// </summary>
     public StyleBuilder Style(params string[] names)
     {
-        Recorded.Styles.AddRange(names);
+        Recorded.Styles.Add([.. names]);
         return this;
     }
 

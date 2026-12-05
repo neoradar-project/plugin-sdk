@@ -242,7 +242,9 @@ public sealed class PaneBuilder
     /// </summary>
     public PaneBuilder Chrome(FrameChrome chrome) => SetFrame("chrome", chrome);
 
-    internal PaneRecording Record() => throw new NotImplementedException();
+    // The pane as the client's reader replays it, with each image's bytes by the asset path it is given under.
+    internal PaneRecording Record()
+        => new(WritePaneSubmission.Write(this), RecordedAssets.ToDictionary(asset => asset.Key, asset => asset.Value.Bytes, StringComparer.Ordinal));
 
     private PaneBuilder SetFrame(string name, object value)
     {
