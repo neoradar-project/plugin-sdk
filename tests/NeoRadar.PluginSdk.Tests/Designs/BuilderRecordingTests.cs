@@ -1,0 +1,76 @@
+using System.Collections.Generic;
+using System.Linq;
+using NeoRadar.PluginSdk.Designs;
+using Xunit;
+
+namespace NeoRadar.PluginSdk.Tests.Designs;
+
+// S1: the builders record every call in order and check nothing, so the client's builders give every finding.
+public sealed class BuilderRecordingTests
+{
+    [Fact]
+    public void TypedSetter_RecordsTheRowNameAndTheValueAsGiven()
+    {
+        TextBuilder text = new TextBuilder("title").Size(12).Weight("bold").Color("titleInk");
+
+        Assert.Equal(["size", "weight", "color"], text.Recorded.Values.Select(value => value.Key));
+        Assert.Equal(new PartValue<double>.Fixed(12), text.Recorded.Values[0].Value);
+        Assert.IsType<PartValue<TextWeight>.Dynamic>(text.Recorded.Values[1].Value);
+    }
+
+    [Fact]
+    public void FixedWordAndWrittenWord_StayApart()
+    {
+        TextBuilder text = new TextBuilder().Weight(TextWeight.Bold).Weight("bold");
+
+        Assert.IsType<PartValue<TextWeight>.Fixed>(text.Recorded.Values[0].Value);
+        Assert.IsType<PartValue<TextWeight>.Dynamic>(text.Recorded.Values[1].Value);
+    }
+
+    [Fact]
+    public void When_RecordsTheStateBlockApartFromThePartsOwnValues()
+    {
+        BoxBuilder box = new BoxBuilder("row")
+            .Fill("listBody")
+            .When(DesignVocabulary.States.Hover, hover => hover.Fill("rowHover").When(DesignVocabulary.States.Pressed, pressed => pressed.Opacity(0.5)));
+
+        Assert.Single(box.Recorded.Values);
+        KeyValuePair<RecordedTest, RecordedPart> hover = Assert.Single(box.Recorded.Blocks);
+        Assert.Equal(DesignVocabulary.States.Hover, hover.Key.BuiltIn);
+        Assert.Single(hover.Value.Values);
+        Assert.Equal(DesignVocabulary.States.Pressed, Assert.Single(hover.Value.Blocks).Key.BuiltIn);
+    }
+
+    // A structural call inside a state block is recorded so the client refuses it with its own finding.
+    [Fact]
+    public void StructuralCallInAStateBlock_IsRecordedForTheClientToRefuse()
+    {
+        BoxBuilder box = new BoxBuilder().When("sorted", sorted => sorted.Layout(BoxLayout.Row).Children(new TextBuilder()));
+
+        RecordedPart block = Assert.Single(box.Recorded.Blocks).Value;
+        Assert.Single(block.Fixed);
+        Assert.Single(block.Children);
+    }
+
+    [Fact]
+    public void Children_LeaveOutAnEmptySlot_AndKeepTheirOrder()
+    {
+        BoxBuilder box = new BoxBuilder().Children(new TextBuilder("a"), null, new ImageBuilder("b"));
+
+        Assert.Equal(["a", "b"], box.Recorded.Children.Select(child => child.Id));
+        Assert.Equal(["text", "image"], box.Recorded.Children.Select(child => child.Block));
+    }
+
+    // CDS-D36: the pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
+    [Fact]
+    public void Token_KeepsThePanesTableInCallOrder()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("list", "Sector"))
+            .Token("frame", "#000000")
+            .Token("gap", 4);
+
+        Assert.Equal(["frame", "gap"], pane.Tokens.Select(token => token.Key));
+        Assert.Equal(new TokenValue.Number(4), pane.Tokens[1].Value);
+        Assert.Equal("list", pane.Contract);
+    }
+}

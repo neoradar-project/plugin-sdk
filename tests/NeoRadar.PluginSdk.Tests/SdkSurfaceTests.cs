@@ -447,13 +447,13 @@ public sealed class SdkSurfaceTests
         Assert.Empty(members);
     }
 
-    // A built pane crosses to the host as a recording only the plugin runtime reads, never as bytes a plugin handles.
+    // A built pane crosses to the host as a recording only the plugin runtime reads; an image's bytes are a file, not the wire.
     [Fact]
     public void Designs_NoPublicMemberTakesOrReturnsWireBytes()
     {
         Type[] bytes = [typeof(byte[]), typeof(ReadOnlyMemory<byte>), typeof(Memory<byte>), typeof(ReadOnlySpan<byte>), typeof(Span<byte>)];
         string[] offenders = typeof(ICoreApi).Assembly.GetExportedTypes()
-            .Where(t => t.Namespace == "NeoRadar.PluginSdk.Designs")
+            .Where(t => t.Namespace == "NeoRadar.PluginSdk.Designs" && t != typeof(NeoRadar.PluginSdk.Designs.DesignAsset))
             .SelectMany(t => t.GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
             .Where(m => m switch
             {

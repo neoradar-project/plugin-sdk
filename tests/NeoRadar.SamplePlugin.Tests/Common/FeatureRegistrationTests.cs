@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NeoRadar.PluginSdk;
 using NeoRadar.SamplePlugin.Alerts;
 using NeoRadar.SamplePlugin.Aman;
+using NeoRadar.SamplePlugin.BuiltPane;
 using NeoRadar.SamplePlugin.Commands;
 using NeoRadar.SamplePlugin.Common;
 using NeoRadar.SamplePlugin.Common.Events;
@@ -39,6 +40,7 @@ public sealed class FeatureRegistrationTests
         typeof(ShowcaseFeature),
         typeof(EventLogFeature),
         typeof(ThemeFollowFeature),
+        typeof(BuiltPaneFeature),
         typeof(WarningZoneFeature),
         typeof(StatusBadgeFeature),
         typeof(AmanFeature),

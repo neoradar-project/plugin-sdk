@@ -55,8 +55,8 @@ a `v*` tag. Everything `public` here is a customer contract.
   reflection-driven serialisation, no dynamic code.
 - **No hosting internals.** The AOT-to-JIT function-pointer ABI between NeoRadar and
   `NeoRadar.PluginRuntime` lives in the client at `src/NeoRadar.PluginHosting/`, never here. This
-  assembly has no unsafe code and one friend assembly, `NeoRadar.PluginRuntime`, which reads a built
-  pane's recording through an internal member so that no public member carries wire bytes.
+  assembly has no unsafe code. Its friend assemblies are `NeoRadar.PluginRuntime`, which reads a built
+  pane's recording through an internal member so that no public member carries wire bytes, and its own tests.
 - **Models are `sealed record`s with `init` properties; events are `virtual` methods on
   `BasePlugin`.** Keep that shape: it is what plugin authors have written against.
 - **Public members carry XML docs** (`GenerateDocumentationFile`); `CS1591` is suppressed only so

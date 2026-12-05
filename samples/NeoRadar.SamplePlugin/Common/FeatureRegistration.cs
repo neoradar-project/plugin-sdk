@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.Extensions.DependencyInjection;
 using NeoRadar.SamplePlugin.Alerts;
 using NeoRadar.SamplePlugin.Aman;
+using NeoRadar.SamplePlugin.BuiltPane;
 using NeoRadar.SamplePlugin.Commands;
 using NeoRadar.SamplePlugin.Common.Events;
 using NeoRadar.SamplePlugin.DemoWindow;
@@ -58,6 +59,7 @@ internal static class FeatureRegistration
         .AddFeature<ShowcaseFeature>().AddShowcaseDemos<HostDemos>()
         .AddFeature<EventLogFeature>().AddShowcaseDemos<EventLogDemos>()
         .AddFeature<ThemeFollowFeature>()
+        .AddFeature<BuiltPaneFeature>()
         .AddFeature<WarningZoneFeature>()
         .AddFeature<StatusBadgeFeature>().AddShowcaseDemos<StatusBadgeDemos>()
         .AddFeature<AmanFeature>().AddShowcaseDemos<AmanDemos>()
