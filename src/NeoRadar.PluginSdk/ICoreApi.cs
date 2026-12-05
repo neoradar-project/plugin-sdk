@@ -137,4 +137,9 @@ public interface ICoreApi
     /// Gets the API for the weather the client holds.
     /// </summary>
     Weather.IWeatherApi Weather { get; }
+
+    /// <summary>
+    /// Gets the API for panes built on the client's design blocks, the themes that hold them and the contracts they read.
+    /// </summary>
+    Designs.IDesignsApi Designs { get; }
 }

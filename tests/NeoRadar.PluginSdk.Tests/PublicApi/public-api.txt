@@ -807,6 +807,57 @@ NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool ProposeNextController(s
 NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool ProposePoint(string callsign, string peer, NeoRadar.PluginSdk.Coordination.CoordinationBoundary boundary, string fix)
 NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool Respond(string proposalIdentifier, bool accept, int? counterLevelFeet = null, string? counterFix = null)
 NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool Withdraw(string proposalIdentifier)
+NeoRadar.PluginSdk.Designs.IDesignsApi :: bool ReportFailed(string contract)
+NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SetRows(string contract, string source, System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyDictionary<string, string>> rows)
+NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SetValue(string contract, string key, string value)
+NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SubmitPane(NeoRadar.PluginSdk.Designs.PaneBuilder pane)
+NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SubmitReplacement(string themeId, NeoRadar.PluginSdk.Designs.PaneBuilder pane)
+NeoRadar.PluginSdk.Designs.IDesignsApi :: string RegisterContract(NeoRadar.PluginSdk.Designs.PaneContractDefinition contract)
+NeoRadar.PluginSdk.Designs.IDesignsApi :: string RegisterTheme(NeoRadar.PluginSdk.Designs.PluginThemeDefinition theme)
+NeoRadar.PluginSdk.Designs.PaneBuilder :: .ctor(NeoRadar.PluginSdk.Designs.PaneReference reference, string? contract = null)
+NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneReference Reference { get; }
+NeoRadar.PluginSdk.Designs.PaneBuilder :: string Contract { get; }
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: .ctor(string Name, System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Designs.PaneContractKey> Keys, System.Collections.Generic.IReadOnlyList<string> Sources)
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Designs.PaneContractKey> Keys { get; init; }
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: System.Collections.Generic.IReadOnlyList<string> Sources { get; init; }
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: bool Equals(NeoRadar.PluginSdk.Designs.PaneContractDefinition? other)
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: override string ToString()
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: static bool op_Equality(NeoRadar.PluginSdk.Designs.PaneContractDefinition? left, NeoRadar.PluginSdk.Designs.PaneContractDefinition? right)
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.PaneContractDefinition? left, NeoRadar.PluginSdk.Designs.PaneContractDefinition? right)
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: string Name { get; init; }
+NeoRadar.PluginSdk.Designs.PaneContractDefinition :: void Deconstruct(out string Name, out System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Designs.PaneContractKey> Keys, out System.Collections.Generic.IReadOnlyList<string> Sources)
+NeoRadar.PluginSdk.Designs.PaneContractKey :: .ctor(string Name, string? Source = null)
+NeoRadar.PluginSdk.Designs.PaneContractKey :: bool Equals(NeoRadar.PluginSdk.Designs.PaneContractKey? other)
+NeoRadar.PluginSdk.Designs.PaneContractKey :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.PaneContractKey :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.PaneContractKey :: override string ToString()
+NeoRadar.PluginSdk.Designs.PaneContractKey :: static bool op_Equality(NeoRadar.PluginSdk.Designs.PaneContractKey? left, NeoRadar.PluginSdk.Designs.PaneContractKey? right)
+NeoRadar.PluginSdk.Designs.PaneContractKey :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.PaneContractKey? left, NeoRadar.PluginSdk.Designs.PaneContractKey? right)
+NeoRadar.PluginSdk.Designs.PaneContractKey :: string Name { get; init; }
+NeoRadar.PluginSdk.Designs.PaneContractKey :: string? Source { get; init; }
+NeoRadar.PluginSdk.Designs.PaneContractKey :: void Deconstruct(out string Name, out string? Source)
+NeoRadar.PluginSdk.Designs.PaneReference :: .ctor(string Contract, string? Instance = null)
+NeoRadar.PluginSdk.Designs.PaneReference :: bool Equals(NeoRadar.PluginSdk.Designs.PaneReference other)
+NeoRadar.PluginSdk.Designs.PaneReference :: override bool Equals(object obj)
+NeoRadar.PluginSdk.Designs.PaneReference :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.PaneReference :: override string ToString()
+NeoRadar.PluginSdk.Designs.PaneReference :: static bool op_Equality(NeoRadar.PluginSdk.Designs.PaneReference left, NeoRadar.PluginSdk.Designs.PaneReference right)
+NeoRadar.PluginSdk.Designs.PaneReference :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.PaneReference left, NeoRadar.PluginSdk.Designs.PaneReference right)
+NeoRadar.PluginSdk.Designs.PaneReference :: string Contract { get; init; }
+NeoRadar.PluginSdk.Designs.PaneReference :: string? Instance { get; init; }
+NeoRadar.PluginSdk.Designs.PaneReference :: void Deconstruct(out string Contract, out string? Instance)
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: .ctor(string Name, System.Collections.Generic.IReadOnlyDictionary<string, NeoRadar.PluginSdk.Rendering.RgbaColor> Colours)
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: System.Collections.Generic.IReadOnlyDictionary<string, NeoRadar.PluginSdk.Rendering.RgbaColor> Colours { get; init; }
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: bool Equals(NeoRadar.PluginSdk.Designs.PluginThemeDefinition? other)
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: override string ToString()
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: static bool op_Equality(NeoRadar.PluginSdk.Designs.PluginThemeDefinition? left, NeoRadar.PluginSdk.Designs.PluginThemeDefinition? right)
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.PluginThemeDefinition? left, NeoRadar.PluginSdk.Designs.PluginThemeDefinition? right)
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: string Name { get; init; }
+NeoRadar.PluginSdk.Designs.PluginThemeDefinition :: void Deconstruct(out string Name, out System.Collections.Generic.IReadOnlyDictionary<string, NeoRadar.PluginSdk.Rendering.RgbaColor> Colours)
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: NeoRadar.PluginSdk.Expressions.ExpressionScope Scope { get; init; }
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: NeoRadar.PluginSdk.Expressions.ExpressionValueType Type { get; }
 NeoRadar.PluginSdk.Expressions.ExpressionDefinition :: bool Equals(NeoRadar.PluginSdk.Expressions.ExpressionDefinition? other)
@@ -1226,6 +1277,7 @@ NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Chat.IChatApi Chat { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Controller.IControllerApi Controller { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.ControllerData.IControllerDataApi ControllerData { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Coordination.ICoordinationApi Coordination { get; }
+NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Designs.IDesignsApi Designs { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Expressions.IExpressionApi Expressions { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Feedback.IFeedbackApi Feedback { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Flightplan.IFlightplanApi Flightplan { get; }
@@ -2309,6 +2361,7 @@ interface NeoRadar.PluginSdk.Chat.ICommandProvider
 interface NeoRadar.PluginSdk.Controller.IControllerApi
 interface NeoRadar.PluginSdk.ControllerData.IControllerDataApi
 interface NeoRadar.PluginSdk.Coordination.ICoordinationApi
+interface NeoRadar.PluginSdk.Designs.IDesignsApi
 interface NeoRadar.PluginSdk.Expressions.IExpressionApi
 interface NeoRadar.PluginSdk.Feedback.IFeedbackApi
 interface NeoRadar.PluginSdk.Flightplan.IFlightplanApi
@@ -2336,6 +2389,7 @@ interface NeoRadar.PluginSdk.Trajectory.ITrajectoryApi
 interface NeoRadar.PluginSdk.Weather.IWeatherApi
 interface NeoRadar.PluginSdk.Window.IWindowApi
 interface NeoRadar.PluginSdk.Window.IWindowInterface
+readonly record struct NeoRadar.PluginSdk.Designs.PaneReference : System.IEquatable<NeoRadar.PluginSdk.Designs.PaneReference>
 readonly record struct NeoRadar.PluginSdk.Rendering.GraphicsObjectRef : System.IEquatable<NeoRadar.PluginSdk.Rendering.GraphicsObjectRef>
 readonly record struct NeoRadar.PluginSdk.Rendering.Rect : System.IEquatable<NeoRadar.PluginSdk.Rendering.Rect>
 readonly record struct NeoRadar.PluginSdk.Rendering.RgbaColor : System.IEquatable<NeoRadar.PluginSdk.Rendering.RgbaColor>
@@ -2344,6 +2398,7 @@ readonly record struct NeoRadar.PluginSdk.Rendering.Transform2D : System.IEquata
 readonly record struct NeoRadar.PluginSdk.Theme.ThemeColour : System.IEquatable<NeoRadar.PluginSdk.Theme.ThemeColour>
 readonly record struct NeoRadar.PluginSdk.Window.WindowHandle : System.IEquatable<NeoRadar.PluginSdk.Window.WindowHandle>
 record NeoRadar.PluginSdk.Flightplan.Waypoint : System.IEquatable<NeoRadar.PluginSdk.Flightplan.Waypoint>
+sealed class NeoRadar.PluginSdk.Designs.PaneBuilder
 sealed record NeoRadar.PluginSdk.Aircraft.Aircraft : System.IEquatable<NeoRadar.PluginSdk.Aircraft.Aircraft>
 sealed record NeoRadar.PluginSdk.Aircraft.AircraftConnectedEvent : System.IEquatable<NeoRadar.PluginSdk.Aircraft.AircraftConnectedEvent>
 sealed record NeoRadar.PluginSdk.Aircraft.AircraftDisconnectedEvent : System.IEquatable<NeoRadar.PluginSdk.Aircraft.AircraftDisconnectedEvent>
@@ -2396,6 +2451,9 @@ sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposal : System.IEqu
 sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent>
 sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent>
 sealed record NeoRadar.PluginSdk.Coordination.CoordinationSummary : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationSummary>
+sealed record NeoRadar.PluginSdk.Designs.PaneContractDefinition : System.IEquatable<NeoRadar.PluginSdk.Designs.PaneContractDefinition>
+sealed record NeoRadar.PluginSdk.Designs.PaneContractKey : System.IEquatable<NeoRadar.PluginSdk.Designs.PaneContractKey>
+sealed record NeoRadar.PluginSdk.Designs.PluginThemeDefinition : System.IEquatable<NeoRadar.PluginSdk.Designs.PluginThemeDefinition>
 sealed record NeoRadar.PluginSdk.Expressions.ExpressionDefinition : System.IEquatable<NeoRadar.PluginSdk.Expressions.ExpressionDefinition>
 sealed record NeoRadar.PluginSdk.Flightplan.AircraftDimensions : System.IEquatable<NeoRadar.PluginSdk.Flightplan.AircraftDimensions>
 sealed record NeoRadar.PluginSdk.Flightplan.Flightplan : System.IEquatable<NeoRadar.PluginSdk.Flightplan.Flightplan>

@@ -5,6 +5,7 @@ using NeoRadar.PluginSdk.Chat;
 using NeoRadar.PluginSdk.Controller;
 using NeoRadar.PluginSdk.ControllerData;
 using NeoRadar.PluginSdk.Coordination;
+using NeoRadar.PluginSdk.Designs;
 using NeoRadar.PluginSdk.Expressions;
 using NeoRadar.PluginSdk.Feedback;
 using NeoRadar.PluginSdk.Flightplan;
@@ -56,6 +57,7 @@ internal sealed class FakeCoreApi : ICoreApi
     public FakeCoordinationApi CoordinationFake { get; } = new();
     public FakeGeographyApi GeographyFake { get; } = new();
     public FakeWeatherApi WeatherFake { get; } = new();
+    public FakeDesignsApi DesignsFake { get; } = new();
 
     public IPackageApi Package => PackageFake;
     public IAircraftApi Aircraft => AircraftFake;
@@ -83,4 +85,5 @@ internal sealed class FakeCoreApi : ICoreApi
     public ICoordinationApi Coordination => CoordinationFake;
     public IGeographyApi Geography => GeographyFake;
     public IWeatherApi Weather => WeatherFake;
+    public IDesignsApi Designs => DesignsFake;
 }
