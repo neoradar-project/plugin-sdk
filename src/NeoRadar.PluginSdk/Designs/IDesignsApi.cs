@@ -26,13 +26,17 @@ public interface IDesignsApi
     /// <summary>
     /// Registers a pane contract the plugin fills, normally once in <c>Initialize</c>.
     /// </summary>
-    /// <returns>The contract's name, or an empty string if a name is not a name, a key names an undeclared source, or another contract has the name.</returns>
+    /// <remarks>Every pane reference, replacement and design names the contract by the full name this returns.</remarks>
+    /// <returns>
+    /// The full name <c>{Manifest.Name}.{Name}</c>, or an empty string if a name is not a name, a key names an undeclared
+    /// source, or the full name is already registered.
+    /// </returns>
     string RegisterContract(PaneContractDefinition contract);
 
     /// <summary>
     /// Sets the built pane over a contract the plugin registered, replacing one submitted before for the same reference.
     /// </summary>
-    /// <returns>False for a contract the plugin did not register.</returns>
+    /// <returns>False for a contract the plugin did not register, named by its full name.</returns>
     bool SubmitPane(PaneBuilder pane);
 
     /// <summary>

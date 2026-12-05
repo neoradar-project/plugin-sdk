@@ -5,7 +5,7 @@ namespace NeoRadar.PluginSdk.Designs;
 /// <summary>
 /// Represents a pane contract a plugin registers, whose keys and source rows the plugin fills and its built panes read.
 /// </summary>
-/// <param name="Name">A letter, then letters, digits, '_' or '-', 64 at most, which no other contract has.</param>
+/// <param name="Name">The short name: a letter, then letters, digits, '_' or '-', 64 at most, never '.' or ':'; the host prefixes the plugin's name and a dot.</param>
 /// <param name="Keys">The keys a pane over the contract reads, each in the pane's scope or a source's rows.</param>
 /// <param name="Sources">The names of the sources a <c>repeat</c> in the pane draws a part for each row of.</param>
 public sealed record PaneContractDefinition(

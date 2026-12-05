@@ -35,35 +35,36 @@ internal sealed class FakeDesignsApi : IDesignsApi
 
     public string RegisterContract(PaneContractDefinition contract)
     {
+        if (contract.Name.Contains('.') || contract.Name.Contains(':')) return string.Empty;
         if (Contracts.Exists(c => c.Name == contract.Name)) return string.Empty;
         Contracts.Add(contract);
-        return contract.Name;
+        return "Sample." + contract.Name;
     }
 
     public bool SubmitPane(PaneBuilder pane)
     {
-        if (!Contracts.Exists(c => c.Name == pane.Contract)) return false;
+        if (!Contracts.Exists(c => "Sample." + c.Name == pane.Contract)) return false;
         Panes[pane.Reference] = pane;
         return true;
     }
 
     public bool SetValue(string contract, string key, string value)
     {
-        if (!Contracts.Exists(c => c.Name == contract)) return false;
+        if (!Contracts.Exists(c => "Sample." + c.Name == contract)) return false;
         Values[(contract, key)] = value ?? string.Empty;
         return true;
     }
 
     public bool SetRows(string contract, string source, IReadOnlyList<IReadOnlyDictionary<string, string>> rows)
     {
-        if (!Contracts.Exists(c => c.Name == contract)) return false;
+        if (!Contracts.Exists(c => "Sample." + c.Name == contract)) return false;
         Rows[(contract, source)] = rows;
         return true;
     }
 
     public bool ReportFailed(string contract)
     {
-        if (!Contracts.Exists(c => c.Name == contract)) return false;
+        if (!Contracts.Exists(c => "Sample." + c.Name == contract)) return false;
         Failed.Add(contract);
         return true;
     }
