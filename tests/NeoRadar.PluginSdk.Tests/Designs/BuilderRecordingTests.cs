@@ -5,7 +5,7 @@ using Xunit;
 
 namespace NeoRadar.PluginSdk.Tests.Designs;
 
-// S1: the builders record every call in order and check nothing, so the client's builders give every finding.
+// The builders record every call in order and check nothing, so the client's builders give every finding.
 public sealed class BuilderRecordingTests
 {
     [Fact]
@@ -61,7 +61,7 @@ public sealed class BuilderRecordingTests
         Assert.Equal(["text", "image"], box.Recorded.Children.Select(child => child.Block));
     }
 
-    // CDS-D36: the pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
+    // The pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
     [Fact]
     public void Token_KeepsThePanesTableInCallOrder()
     {

@@ -22,7 +22,7 @@ public sealed class BuiltPaneFeatureTests
         Assert.Equal(new PaneReference("list", BuiltPaneFeature.ReplacedList), replaced);
     }
 
-    // CDS-D282: the pane, its values and its rows name the contract by the full name the host returned.
+    // The pane, its values and its rows name the contract by the full name the host returned.
     [Fact]
     public void Initialize_BuildsThePaneOverItsOwnContract_AndFillsIt()
     {
