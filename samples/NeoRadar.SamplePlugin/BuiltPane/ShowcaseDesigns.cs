@@ -29,7 +29,7 @@ internal static class ShowcaseDesigns
                     new RepeatBuilder("headers")
                         .Source("columns")
                         .Direction(RepeatDirection.Row)
-                        .Template(new TextBuilder("header").Style("listText").Color("FG2").Content("&columnName")),
+                        .Template(new TextBuilder("header").Style("listText").Color("FG2").Width("&columnWidth").Content("&columnTitle")),
                     new RepeatBuilder("rows")
                         .Direction(RepeatDirection.Column)
                         .Template(new BoxBuilder("row")
@@ -40,7 +40,7 @@ internal static class ShowcaseDesigns
                             .Children(new RepeatBuilder("cells")
                                 .Source("columns")
                                 .Direction(RepeatDirection.Row)
-                                .Template(new TextBuilder("cell").Style("listText").TagItem("&columnName"))))));
+                                .Template(new TextBuilder("cell").Style("listText").Width("&columnWidth").TagItem("&columnName"))))));
 
     /// <summary>A pane over the plugin's own contract: its heading, then a line per row of its source.</summary>
     public static PaneBuilder Notes(PaneReference reference)

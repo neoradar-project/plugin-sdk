@@ -53,6 +53,25 @@ public sealed class BuiltPaneFeatureTests
         Assert.Contains(new KeyValuePair<string, object>("open", FrameOpen.Start), written);
     }
 
+    // Without the contract's column width every header and cell sizes to its own text, so the headers run together.
+    [Fact]
+    public void ReplacementList_HeadersRanTogether_HeadersAndCellsTakeTheColumnWidth()
+    {
+        FakeDesignsApi designs = new();
+
+        new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
+
+        string written = Written(Assert.Single(designs.Replacements.Values));
+        Assert.Contains("\"&columnTitle\"", written);
+        Assert.Equal(2, written.Split("\"&columnWidth\"").Length - 1);
+    }
+
+    private static string Written(PaneBuilder pane)
+    {
+        MethodInfo write = typeof(PaneBuilder).Assembly.GetType("NeoRadar.PluginSdk.Designs.WritePaneSubmission")!.GetMethod("Write")!;
+        return System.Text.Encoding.UTF8.GetString((byte[])write.Invoke(null, [pane])!);
+    }
+
     [Fact]
     public void Initialize_ThemeRefused_WarnsAndSubmitsNoReplacement()
     {
