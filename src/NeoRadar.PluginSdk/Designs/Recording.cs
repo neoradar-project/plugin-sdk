@@ -38,7 +38,13 @@ internal sealed record RecordedTest(DesignState? BuiltIn, string? AuthorState, s
 
 internal sealed record RecordedList(IReadOnlyList<object> Items);
 
-internal sealed record RecordedGap(PartValue<Length> Rows, PartValue<Length> Columns);
+internal sealed record RecordedGap(PartValue<Length> Rows, PartValue<Length> Columns)
+{
+    // Given as one value, which the client checks once and, refused, leaves unset.
+    public bool IsOne { get; private init; }
+
+    public static RecordedGap Of(PartValue<Length> both) => new(both, both) { IsOne = true };
+}
 
 internal sealed record RecordedAnchor(string To, PartValue<AnchorEdge> Edge, PartValue<Length> Offset);
 

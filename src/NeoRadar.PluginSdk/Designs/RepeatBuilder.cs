@@ -60,7 +60,7 @@ public sealed class RepeatBuilder : PartBuilder<RepeatBuilder>
     /// <summary>
     /// Sets the gap between rows.
     /// </summary>
-    public RepeatBuilder Gap(PartValue<Length> gap) => Record("gap", new RecordedGap(gap, gap));
+    public RepeatBuilder Gap(PartValue<Length> gap) => Record("gap", RecordedGap.Of(gap));
 
     /// <summary>
     /// Sets the gap between rows as a design writes it.

@@ -41,12 +41,12 @@ public sealed class BoxBuilder : PartBuilder<BoxBuilder>
     /// <summary>
     /// Sets the same gap between rows and between columns.
     /// </summary>
-    public BoxBuilder Gap(Length both) => Gap(both, both);
+    public BoxBuilder Gap(Length both) => Gap((PartValue<Length>)both);
 
     /// <summary>
     /// Sets the same gap between rows and between columns.
     /// </summary>
-    public BoxBuilder Gap(PartValue<Length> both) => Gap(both, both);
+    public BoxBuilder Gap(PartValue<Length> both) => Record("gap", RecordedGap.Of(both));
 
     /// <summary>
     /// Sets the same gap between rows and between columns as a design writes it.

@@ -151,12 +151,12 @@ public sealed class StyleBuilder
     /// <summary>
     /// Sets the same gap between rows and between columns.
     /// </summary>
-    public StyleBuilder Gap(Length both) => Gap(both, both);
+    public StyleBuilder Gap(Length both) => Gap((PartValue<Length>)both);
 
     /// <summary>
     /// Sets the same gap between rows and between columns.
     /// </summary>
-    public StyleBuilder Gap(PartValue<Length> both) => Gap(both, both);
+    public StyleBuilder Gap(PartValue<Length> both) => Record("gap", RecordedGap.Of(both));
 
     /// <summary>
     /// Sets the gap between rows and the gap between columns.

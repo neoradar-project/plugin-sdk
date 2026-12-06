@@ -360,6 +360,9 @@ internal static class WritePaneSubmission
                     Value(writer, item);
                 writer.WriteEndArray();
                 break;
+            case RecordedGap { IsOne: true } gap:
+                Single(writer, gap.Rows);
+                break;
             case RecordedGap gap:
                 writer.WriteStartArray();
                 Single(writer, gap.Rows);

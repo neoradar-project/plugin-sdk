@@ -91,6 +91,23 @@ public sealed class BuilderRecordingTests
         Assert.Contains("{\"text\":\"a\",\"slot\":\"9bad\"}", json);
     }
 
+    // A gap of one value is written as one, so the client checks it once and, refused, leaves it unset rather than 0.
+    [Fact]
+    public void Gap_OfOneValue_IsWrittenAsOne_AndOfTwoAsAPair()
+    {
+        BoxBuilder root = new BoxBuilder("root").Gap(4).Children(
+            new BoxBuilder("a").Gap(PartValue<Length>.Of("rowGap")),
+            new BoxBuilder("b").Gap(new Length(2), new Length(6)),
+            new RepeatBuilder("c").Gap(3));
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Styles(new StyleBuilder("s").Gap(5)).Root(root).Record().Json.Span);
+
+        Assert.Contains("\"gap\":4", json);
+        Assert.Contains("\"gap\":\"rowGap\"", json);
+        Assert.Contains("\"gap\":[2,6]", json);
+        Assert.Contains("\"gap\":3", json);
+        Assert.Contains("\"gap\":5", json);
+    }
+
     // The pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
     [Fact]
     public void Token_KeepsThePanesTableInCallOrder()
