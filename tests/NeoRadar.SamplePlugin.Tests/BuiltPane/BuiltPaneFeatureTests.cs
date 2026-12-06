@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using NeoRadar.PluginSdk.Designs;
 using NeoRadar.SamplePlugin.BuiltPane;
 using NeoRadar.SamplePlugin.Tests.Fakes;
@@ -35,6 +37,20 @@ public sealed class BuiltPaneFeatureTests
         Assert.Equal("Sample.notes", Assert.Single(designs.Panes.Keys).Contract);
         Assert.Equal("Showcase notes", designs.Values[("Sample.notes", "heading")]);
         Assert.Equal(2, designs.Rows[("Sample.notes", "lines")].Count);
+    }
+
+    // Nothing in a package runs togglePane for a plugin's own contract, so a pane that waits for one is never seen.
+    [Fact]
+    public void NotesPane_NeverOpened_OpensWhenItAppears()
+    {
+        FakeDesignsApi designs = new();
+
+        new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
+
+        PaneBuilder notes = Assert.Single(designs.Panes.Values);
+        PropertyInfo frame = typeof(PaneBuilder).GetProperty("Frame", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        List<KeyValuePair<string, object>> written = (List<KeyValuePair<string, object>>)frame.GetValue(notes)!;
+        Assert.Contains(new KeyValuePair<string, object>("open", FrameOpen.Start), written);
     }
 
     [Fact]

@@ -47,6 +47,7 @@ internal static class ShowcaseDesigns
         => new PaneBuilder(reference)
             .Kind(FrameKind.Float)
             .Layer(FrameLayer.Tool)
+            .Open(FrameOpen.Start)
             .Width(new PartSize.Fit())
             .Height(new PartSize.Fit())
             .Drag("heading")
