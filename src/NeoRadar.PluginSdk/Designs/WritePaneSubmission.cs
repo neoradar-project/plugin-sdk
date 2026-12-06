@@ -34,6 +34,9 @@ internal static class WritePaneSubmission
     private const int DefaultHatchAngle = 45;
     private const string SlotMember = "slot";
 
+    // A bar part's own style name, for its findings alone: the part's "style" member names the styles it applies.
+    private const string BarPartNameMember = "name";
+
     // Past this many parts deep the client refuses the pane whole; a part held inside itself stops here too.
     private const int DeepestPart = 64;
 
@@ -552,6 +555,7 @@ internal static class WritePaneSubmission
         if (part is null) return;
 
         writer.WriteStartObject(name);
+        if (part.Id is not null) writer.WriteString(BarPartNameMember, part.Id);
         Members(writer, part);
         Optional(writer, "minLength", minLength);
         writer.WriteEndObject();
