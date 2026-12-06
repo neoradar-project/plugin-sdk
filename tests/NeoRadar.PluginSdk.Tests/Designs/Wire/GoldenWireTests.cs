@@ -42,7 +42,7 @@ public sealed class GoldenWireTests
         Assert.Equal(image, recorded.Assets["assets/close.png"].ToArray());
     }
 
-    // A paint's fit and sampling have no default: the client's reader takes all three, at contain and nearest as at any other.
+    // The client takes a fit or sampling left out as none and nearest, so a paint's own are always written, contain and nearest included.
     [Fact]
     public void ImagePaint_AtContainAndNearest_IsNotDropped()
     {
