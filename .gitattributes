@@ -1,1 +1,2 @@
 .claude/hooks/*.sh text eol=lf
+tests/NeoRadar.PluginSdk.Tests/Designs/Wire/*.json text eol=lf

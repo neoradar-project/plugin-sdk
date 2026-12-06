@@ -13,11 +13,12 @@ window: children readout-threads 2
   | This click (UI thread): thread N
   | A pool job is due on the next timer tick...
 ## demo-features-ListFeatures
-window: children readout-features 23
-  | 22 features, in Initialize order:
+window: children readout-features 24
+  | 23 features, in Initialize order:
   |   ShowcaseFeature
   |   EventLogFeature
   |   ThemeFollowFeature
+  |   BuiltPaneFeature
   |   WarningZoneFeature
   |   StatusBadgeFeature
   |   AmanFeature
@@ -276,11 +277,12 @@ window: children readout-threads 2
   | This click (UI thread): thread N
   | A pool job is due on the next timer tick...
 ## demo-features-ListFeatures
-window: children readout-features 23
-  | 22 features, in Initialize order:
+window: children readout-features 24
+  | 23 features, in Initialize order:
   |   ShowcaseFeature
   |   EventLogFeature
   |   ThemeFollowFeature
+  |   BuiltPaneFeature
   |   WarningZoneFeature
   |   StatusBadgeFeature
   |   AmanFeature

@@ -79,11 +79,12 @@ public sealed class SdkSurfaceTests
             "Coordination",
             "Geography",
             "Weather",
+            "Designs",
         };
 
         string[] actual = typeof(ICoreApi).GetProperties(Declared).Select(p => p.Name).ToArray();
 
-        Assert.Equal(26, expected.Length);
+        Assert.Equal(27, expected.Length);
         Assert.Equal(
             expected.OrderBy(n => n, StringComparer.Ordinal),
             actual.OrderBy(n => n, StringComparer.Ordinal));
@@ -444,5 +445,27 @@ public sealed class SdkSurfaceTests
             .Where(n => n.StartsWith("Draw", StringComparison.Ordinal));
 
         Assert.Empty(members);
+    }
+
+    // A built pane crosses to the host as a recording only the plugin runtime reads; an image's bytes are a file, not the wire.
+    [Fact]
+    public void Designs_NoPublicMemberTakesOrReturnsWireBytes()
+    {
+        Type[] bytes = [typeof(byte[]), typeof(ReadOnlyMemory<byte>), typeof(Memory<byte>), typeof(ReadOnlySpan<byte>), typeof(Span<byte>)];
+        string[] offenders = typeof(ICoreApi).Assembly.GetExportedTypes()
+            .Where(t => t.Namespace == "NeoRadar.PluginSdk.Designs" && t != typeof(NeoRadar.PluginSdk.Designs.DesignAsset))
+            .SelectMany(t => t.GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
+            .Where(m => m switch
+            {
+                MethodBase method => method.GetParameters().Any(p => bytes.Contains(p.ParameterType))
+                    || (method is MethodInfo info && bytes.Contains(info.ReturnType)),
+                PropertyInfo property => bytes.Contains(property.PropertyType),
+                FieldInfo field => bytes.Contains(field.FieldType),
+                _ => false,
+            })
+            .Select(m => $"{m.DeclaringType!.Name}.{m.Name}")
+            .ToArray();
+
+        Assert.Empty(offenders);
     }
 }

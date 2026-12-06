@@ -34,6 +34,7 @@ internal static class Composition
         services.AddSingleton(core.Menu);
         services.AddSingleton(core.Theme);
         services.AddSingleton(core.Expressions);
+        services.AddSingleton(core.Designs);
 
         services.AddSingleton(_ => HostSurfaces.FromHost(core));
         services.AddSingleton<IPluginEventBus, PluginEventBus>();
