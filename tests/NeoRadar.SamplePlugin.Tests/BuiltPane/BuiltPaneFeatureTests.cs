@@ -66,6 +66,37 @@ public sealed class BuiltPaneFeatureTests
         Assert.Equal(2, written.Split("\"&columnWidth\"").Length - 1);
     }
 
+    // The worked example shows every list behaviour today's list window has, so an author copies a whole list.
+    [Theory]
+    [InlineData("pane:sort:&columnName")]
+    [InlineData("pane:clearSort")]
+    [InlineData("pane:setSize:unlimited")]
+    [InlineData("pane:setSize:max:10")]
+    [InlineData("pane:toggleCollapse")]
+    [InlineData("pane:togglePin")]
+    [InlineData("pane:close")]
+    [InlineData("pane:selectRow")]
+    public void ReplacementList_RunsEachListAction(string action)
+    {
+        FakeDesignsApi designs = new();
+
+        new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
+
+        Assert.Contains($"\"{action}\"", Written(Assert.Single(designs.Replacements.Values)));
+    }
+
+    [Fact]
+    public void ReplacementList_StylesTheSelectedRow_AndScrollsItsRows()
+    {
+        FakeDesignsApi designs = new();
+
+        new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
+
+        string written = Written(Assert.Single(designs.Replacements.Values));
+        Assert.Contains("\"selected\"", written);
+        Assert.Contains("\"scroll\"", written);
+    }
+
     private static string Written(PaneBuilder pane)
     {
         MethodInfo write = typeof(PaneBuilder).Assembly.GetType("NeoRadar.PluginSdk.Designs.WritePaneSubmission")!.GetMethod("Write")!;
