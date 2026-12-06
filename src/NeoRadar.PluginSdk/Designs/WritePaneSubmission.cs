@@ -34,8 +34,8 @@ internal static class WritePaneSubmission
     private const int DefaultHatchAngle = 45;
     private const string SlotMember = "slot";
 
-    // A bar part's own style name, for its findings alone: the part's "style" member names the styles it applies.
-    private const string BarPartNameMember = "name";
+    // A bar part's own style name, for its findings alone; "style" names the styles it applies and "name" is its accessible name.
+    private const string BarPartNameMember = "styleName";
 
     // Past this many parts deep the client refuses the pane whole; a part held inside itself stops here too.
     private const int DeepestPart = 64;

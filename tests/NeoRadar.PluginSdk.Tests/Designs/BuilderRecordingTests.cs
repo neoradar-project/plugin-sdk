@@ -124,11 +124,11 @@ public sealed class BuilderRecordingTests
     [Fact]
     public void Bar_WritesEachPartsStyleName_AndNoneForAThumbMadeForItsMinimumLength()
     {
-        ScrollBuilder named = new ScrollBuilder("a").Bar(track: new StyleBuilder("rail").Style("x").Opacity(0.5), arrows: new StyleBuilder("9bad"));
+        ScrollBuilder named = new ScrollBuilder("a").Bar(track: new StyleBuilder("rail").Style("x").Name("Track").Opacity(0.5), arrows: new StyleBuilder("9bad"));
         ScrollBuilder unnamed = new ScrollBuilder("b").Bar(thumbMinLength: new PartValue<Length>.Fixed(new Length(20)));
         string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(named, unnamed)).Record().Json.Span);
 
-        Assert.Contains("\"bar\":{\"track\":{\"name\":\"rail\",\"style\":[\"x\"],\"opacity\":0.5},\"arrows\":{\"name\":\"9bad\"}}", json);
+        Assert.Contains("\"bar\":{\"track\":{\"styleName\":\"rail\",\"style\":[\"x\"],\"name\":\"Track\",\"opacity\":0.5},\"arrows\":{\"styleName\":\"9bad\"}}", json);
         Assert.Contains("\"bar\":{\"thumb\":{\"minLength\":20}}", json);
     }
 
