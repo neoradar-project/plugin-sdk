@@ -13,7 +13,7 @@ public sealed class RecordNeverThrowsTests
         PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
             .Opacity(double.PositiveInfinity)
             .Token("gap", double.NaN)
-            .Root(new BoxBuilder("b").Width(40).Opacity(double.NaN).Padding(new Edges(1, double.NaN, 1, 1)));
+            .Root(new BoxBuilder("b").Width(40).Opacity(double.NaN).Padding(new Edges(double.NaN, double.NaN, double.NaN, double.NaN)));
 
         string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
 
@@ -35,6 +35,23 @@ public sealed class RecordNeverThrowsTests
 
         Assert.Equal(
             "{\"reference\":\"list\",\"root\":{\"box\":\"b\",\"margin\":{\"=\":\"Infinity\"},\"corners\":{\"=\":\"-Infinity\"}}}",
+            json);
+    }
+
+    [Fact]
+    public void FourSidesWithSomeNotFinite_AreWrittenFourWithEachItsOwnMarker()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
+            .ResizeBorder(new Edges(1, double.PositiveInfinity, 1, 1))
+            .Root(new BoxBuilder("b")
+                .Margin(new Edges(1, double.PositiveInfinity, 1, double.NaN))
+                .Corners(new Corners(double.NegativeInfinity, 2, 2, 2)));
+
+        string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
+
+        Assert.Equal(
+            "{\"reference\":\"list\",\"frame\":{\"resizeBorder\":[1,\"Infinity\",1,1]},"
+            + "\"root\":{\"box\":\"b\",\"margin\":[1,{\"=\":\"Infinity\"},1,{\"=\":\"NaN\"}],\"corners\":[{\"=\":\"-Infinity\"},2,2,2]}}",
             json);
     }
 

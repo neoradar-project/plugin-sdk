@@ -957,28 +957,27 @@ internal static class WritePaneSubmission
     private static bool IsFinite(RgbaColor colour)
         => float.IsFinite(colour.R) && float.IsFinite(colour.G) && float.IsFinite(colour.B) && float.IsFinite(colour.A);
 
-    // One number where all four are equal, else all four; four of one infinity are that infinity, any other not finite NaN.
+    // One number where all four are equal, else all four; each that is not finite is its own marker, which the client refuses.
     private static void Numbers(Utf8JsonWriter writer, bool plain, double first, double second, double third, double fourth)
     {
-        bool allEqual = first.Equals(second) && second.Equals(third) && third.Equals(fourth);
-        if (!double.IsFinite(first) || !double.IsFinite(second) || !double.IsFinite(third) || !double.IsFinite(fourth))
+        if (first.Equals(second) && second.Equals(third) && third.Equals(fourth))
         {
-            Refused(writer, Number(allEqual ? first : double.NaN), plain);
-            return;
-        }
-
-        if (allEqual)
-        {
-            writer.WriteNumberValue(first);
+            OneNumber(writer, plain, first);
             return;
         }
 
         writer.WriteStartArray();
-        writer.WriteNumberValue(first);
-        writer.WriteNumberValue(second);
-        writer.WriteNumberValue(third);
-        writer.WriteNumberValue(fourth);
+        OneNumber(writer, plain, first);
+        OneNumber(writer, plain, second);
+        OneNumber(writer, plain, third);
+        OneNumber(writer, plain, fourth);
         writer.WriteEndArray();
+    }
+
+    private static void OneNumber(Utf8JsonWriter writer, bool plain, double number)
+    {
+        if (double.IsFinite(number)) writer.WriteNumberValue(number);
+        else Refused(writer, Number(number), plain);
     }
 
     private static string Number(double value) => value.ToString(CultureInfo.InvariantCulture);
