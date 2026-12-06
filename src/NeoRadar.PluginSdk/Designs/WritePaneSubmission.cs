@@ -32,6 +32,7 @@ internal static class WritePaneSubmission
     private const string DevicePixelSuffix = "px";
     private const string ZeroAdvanceSuffix = "ch";
     private const int DefaultHatchAngle = 45;
+    private const string SlotMember = "slot";
 
     // Past this many parts deep the client refuses the pane whole; a part held inside itself stops here too.
     private const int DeepestPart = 64;
@@ -235,6 +236,8 @@ internal static class WritePaneSubmission
         {
             if (part.Id is null) writer.WriteNull(part.Block);
             else writer.WriteString(part.Block, part.Id);
+            foreach (string slot in part.Slots)
+                writer.WriteString(SlotMember, slot);
         }
 
         Members(writer, part, depth);

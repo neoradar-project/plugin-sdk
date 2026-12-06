@@ -14,5 +14,10 @@ public sealed class SlotBuilder(string? name = null)
     /// <summary>
     /// Returns the part that fills the slot: the one given, else the default content, else none.
     /// </summary>
-    public PartBuilder? Fill(PartBuilder? given, PartBuilder? defaultContent = null) => given ?? defaultContent;
+    public PartBuilder? Fill(PartBuilder? given, PartBuilder? defaultContent = null)
+    {
+        PartBuilder? fills = given ?? defaultContent;
+        fills?.Recorded.Slots.Add(Name);
+        return fills;
+    }
 }

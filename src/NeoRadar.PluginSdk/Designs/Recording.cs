@@ -9,6 +9,9 @@ internal sealed class RecordedPart(string block, string? id)
 
     public string? Id { get; } = id;
 
+    // The name of each slot the part was made to fill, for the client to check as it checks a slot's name in process.
+    public List<string> Slots { get; } = [];
+
     // Each call's names, as one call is one member.
     public List<string[]> Styles { get; } = [];
 

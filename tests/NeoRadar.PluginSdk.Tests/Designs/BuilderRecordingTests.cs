@@ -77,6 +77,20 @@ public sealed class BuilderRecordingTests
         Assert.Equal(["text", "image"], box.Recorded.Children.Select(child => child.Block));
     }
 
+    // The client checks a slot's name as it does in process, so the part that fills it carries the name, written or not.
+    [Fact]
+    public void Fill_RecordsTheSlotsName_OnThePartThatFillsIt_AndTheWireCarriesIt()
+    {
+        BoxBuilder fallback = new("b");
+        PartBuilder? given = new SlotBuilder("9bad").Fill(new TextBuilder("a"), fallback);
+        PartBuilder? byDefault = new SlotBuilder().Fill(null, fallback);
+
+        Assert.Equal(["9bad"], given!.Recorded.Slots);
+        Assert.Equal(["content"], byDefault!.Recorded.Slots);
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(given)).Record().Json.Span);
+        Assert.Contains("{\"text\":\"a\",\"slot\":\"9bad\"}", json);
+    }
+
     // The pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
     [Fact]
     public void Token_KeepsThePanesTableInCallOrder()
