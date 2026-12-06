@@ -51,6 +51,17 @@ public sealed class RecordNeverThrowsTests
     }
 
     [Fact]
+    public void LengthOfAUnitThatIsNone_IsWrittenWithItsValueAndTheUnitsNumber()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
+            .Root(new BoxBuilder("b").Width(new PartSize.Exact(new Length(4, (LengthUnit)99))));
+
+        string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
+
+        Assert.Equal("{\"reference\":\"list\",\"root\":{\"box\":\"b\",\"width\":{\"=\":\"4 LengthUnit 99\"}}}", json);
+    }
+
+    [Fact]
     public void UndefinedWord_IsWrittenAsTextTheClientRefuses_NotThrown()
     {
         PaneBuilder pane = new PaneBuilder(new PaneReference("list"))

@@ -855,7 +855,7 @@ internal static class WritePaneSubmission
                 Marked(writer, Number(length.Value) + ZeroAdvanceSuffix, plain);
                 return;
             case Length length:
-                Refused(writer, Undefined(length.Unit), plain);
+                Refused(writer, Number(length.Value) + " " + Undefined(length.Unit), plain);
                 return;
             case PartSize.Exact exact:
                 Fixed(writer, exact.Length, plain);
