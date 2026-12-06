@@ -207,7 +207,7 @@ internal static class WritePaneSubmission
             FramePlaceAt.Saved => SavedWord,
             FramePlaceAt.Pointer => PointerWord,
             FramePlaceAt.UnderPart under => UnderPrefix + under.PartId,
-            FramePlaceAt.Corner corner => ScreenPrefix + WireWords.Spell(corner.Of),
+            FramePlaceAt.Corner corner => ScreenPrefix + (WireWords.Spell(corner.Of) ?? Convert.ToInt64(corner.Of, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture)),
             _ => throw new ArgumentOutOfRangeException(nameof(place), place.At, "No such place."),
         };
         writer.WriteString("at", at);

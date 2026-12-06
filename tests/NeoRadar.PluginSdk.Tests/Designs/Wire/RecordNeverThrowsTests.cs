@@ -39,6 +39,18 @@ public sealed class RecordNeverThrowsTests
     }
 
     [Fact]
+    public void CornerOfTheScreenThatIsNone_IsWrittenAsItsNumber_ForTheClientToRefuse()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
+            .Place(new FramePlace(new FramePlaceAt.Corner((ScreenCorner)99)))
+            .Root(new BoxBuilder("b"));
+
+        string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
+
+        Assert.Equal("{\"reference\":\"list\",\"frame\":{\"place\":{\"at\":\"screen:99\"}},\"root\":{\"box\":\"b\"}}", json);
+    }
+
+    [Fact]
     public void UndefinedWord_IsWrittenAsTextTheClientRefuses_NotThrown()
     {
         PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
