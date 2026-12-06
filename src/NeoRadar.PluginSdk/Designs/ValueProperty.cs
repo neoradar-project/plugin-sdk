@@ -7,10 +7,17 @@ namespace NeoRadar.PluginSdk.Designs;
 public sealed class ValueProperty<T>
     where T : notnull
 {
-    internal ValueProperty(string name) => Name = name;
+    internal ValueProperty(string name, string? block = null)
+    {
+        Name = name;
+        Block = block;
+    }
 
     /// <summary>
     /// Gets the property's name as a design writes it.
     /// </summary>
     public string Name { get; }
+
+    // The one block the row belongs to; null for a row every block takes.
+    internal string? Block { get; }
 }

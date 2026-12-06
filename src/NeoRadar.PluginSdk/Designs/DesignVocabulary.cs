@@ -177,92 +177,92 @@ public static class DesignVocabulary
         /// <summary>
         /// Gets the <c>content</c> property.
         /// </summary>
-        public static ValueProperty<string> Content { get; } = new("content");
+        public static ValueProperty<string> Content { get; } = new("content", "text");
 
         /// <summary>
         /// Gets the <c>placeholder</c> property.
         /// </summary>
-        public static ValueProperty<string> Placeholder { get; } = new("placeholder");
+        public static ValueProperty<string> Placeholder { get; } = new("placeholder", "text");
 
         /// <summary>
         /// Gets the <c>color</c> property.
         /// </summary>
-        public static ValueProperty<RgbaColor> Color { get; } = new("color");
+        public static ValueProperty<RgbaColor> Color { get; } = new("color", "text");
 
         /// <summary>
         /// Gets the <c>font</c> property.
         /// </summary>
-        public static ValueProperty<string> Font { get; } = new("font");
+        public static ValueProperty<string> Font { get; } = new("font", "text");
 
         /// <summary>
         /// Gets the <c>size</c> property.
         /// </summary>
-        public static ValueProperty<double> Size { get; } = new("size");
+        public static ValueProperty<double> Size { get; } = new("size", "text");
 
         /// <summary>
         /// Gets the <c>weight</c> property.
         /// </summary>
-        public static ValueProperty<TextWeight> Weight { get; } = new("weight");
+        public static ValueProperty<TextWeight> Weight { get; } = new("weight", "text");
 
         /// <summary>
         /// Gets the <c>case</c> property.
         /// </summary>
-        public static ValueProperty<TextCase> Case { get; } = new("case");
+        public static ValueProperty<TextCase> Case { get; } = new("case", "text");
 
         /// <summary>
         /// Gets the <c>spacing</c> property.
         /// </summary>
-        public static ValueProperty<TextSpacing> Spacing { get; } = new("spacing");
+        public static ValueProperty<TextSpacing> Spacing { get; } = new("spacing", "text");
 
         /// <summary>
         /// Gets the <c>lineHeight</c> property.
         /// </summary>
-        public static ValueProperty<TextLineHeight> LineHeight { get; } = new("lineHeight");
+        public static ValueProperty<TextLineHeight> LineHeight { get; } = new("lineHeight", "text");
 
         /// <summary>
         /// Gets the <c>textAlign</c> property.
         /// </summary>
-        public static ValueProperty<TextAlign> TextAlign { get; } = new("textAlign");
+        public static ValueProperty<TextAlign> TextAlign { get; } = new("textAlign", "text");
 
         /// <summary>
         /// Gets the <c>baseline</c> property.
         /// </summary>
-        public static ValueProperty<TextBaseline> Baseline { get; } = new("baseline");
+        public static ValueProperty<TextBaseline> Baseline { get; } = new("baseline", "text");
 
         /// <summary>
         /// Gets the <c>alignBy</c> property.
         /// </summary>
-        public static ValueProperty<TextAlignBy> AlignBy { get; } = new("alignBy");
+        public static ValueProperty<TextAlignBy> AlignBy { get; } = new("alignBy", "text");
 
         /// <summary>
         /// Gets the <c>snap</c> property.
         /// </summary>
-        public static ValueProperty<TextSnap> Snap { get; } = new("snap");
+        public static ValueProperty<TextSnap> Snap { get; } = new("snap", "text");
 
         /// <summary>
         /// Gets the <c>wrap</c> property.
         /// </summary>
-        public static ValueProperty<TextWrap> Wrap { get; } = new("wrap");
+        public static ValueProperty<TextWrap> Wrap { get; } = new("wrap", "text");
 
         /// <summary>
         /// Gets the <c>trim</c> property.
         /// </summary>
-        public static ValueProperty<TextTrim> Trim { get; } = new("trim");
+        public static ValueProperty<TextTrim> Trim { get; } = new("trim", "text");
 
         /// <summary>
         /// Gets the <c>maxLines</c> property.
         /// </summary>
-        public static ValueProperty<int> MaxLines { get; } = new("maxLines");
+        public static ValueProperty<int> MaxLines { get; } = new("maxLines", "text");
 
         /// <summary>
         /// Gets the <c>smoothing</c> property.
         /// </summary>
-        public static ValueProperty<TextSmoothing> Smoothing { get; } = new("smoothing");
+        public static ValueProperty<TextSmoothing> Smoothing { get; } = new("smoothing", "text");
 
         /// <summary>
         /// Gets the <c>selectable</c> property.
         /// </summary>
-        public static ValueProperty<bool> Selectable { get; } = new("selectable");
+        public static ValueProperty<bool> Selectable { get; } = new("selectable", "text");
     }
 
     /// <summary>
@@ -273,27 +273,27 @@ public static class DesignVocabulary
         /// <summary>
         /// Gets the <c>source</c> property.
         /// </summary>
-        public static ValueProperty<ImageSource> Source { get; } = new("source");
+        public static ValueProperty<ImageSource> Source { get; } = new("source", "image");
 
         /// <summary>
         /// Gets the <c>color</c> property.
         /// </summary>
-        public static ValueProperty<RgbaColor> Color { get; } = new("color");
+        public static ValueProperty<RgbaColor> Color { get; } = new("color", "image");
 
         /// <summary>
         /// Gets the <c>fit</c> property.
         /// </summary>
-        public static ValueProperty<ImageFit> Fit { get; } = new("fit");
+        public static ValueProperty<ImageFit> Fit { get; } = new("fit", "image");
 
         /// <summary>
         /// Gets the <c>sampling</c> property.
         /// </summary>
-        public static ValueProperty<ImageSampling> Sampling { get; } = new("sampling");
+        public static ValueProperty<ImageSampling> Sampling { get; } = new("sampling", "image");
 
         /// <summary>
         /// Gets the <c>edges</c> property.
         /// </summary>
-        public static ValueProperty<EdgeSmoothing> Edges { get; } = new("edges");
+        public static ValueProperty<EdgeSmoothing> Edges { get; } = new("edges", "image");
     }
 
     /// <summary>
@@ -304,32 +304,32 @@ public static class DesignVocabulary
         /// <summary>
         /// Gets the <c>figure</c> property.
         /// </summary>
-        public static ValueProperty<ShapeFigure> Figure { get; } = new("figure");
+        public static ValueProperty<ShapeFigure> Figure { get; } = new("figure", "shape");
 
         /// <summary>
         /// Gets the <c>stroke</c> property.
         /// </summary>
-        public static ValueProperty<RgbaColor> Stroke { get; } = new("stroke");
+        public static ValueProperty<RgbaColor> Stroke { get; } = new("stroke", "shape");
 
         /// <summary>
         /// Gets the <c>strokeWidth</c> property.
         /// </summary>
-        public static ValueProperty<Length> StrokeWidth { get; } = new("strokeWidth");
+        public static ValueProperty<Length> StrokeWidth { get; } = new("strokeWidth", "shape");
 
         /// <summary>
         /// Gets the <c>cap</c> property.
         /// </summary>
-        public static ValueProperty<StrokeCap> Cap { get; } = new("cap");
+        public static ValueProperty<StrokeCap> Cap { get; } = new("cap", "shape");
 
         /// <summary>
         /// Gets the <c>join</c> property.
         /// </summary>
-        public static ValueProperty<StrokeJoin> Join { get; } = new("join");
+        public static ValueProperty<StrokeJoin> Join { get; } = new("join", "shape");
 
         /// <summary>
         /// Gets the <c>edges</c> property.
         /// </summary>
-        public static ValueProperty<EdgeSmoothing> Edges { get; } = new("edges");
+        public static ValueProperty<EdgeSmoothing> Edges { get; } = new("edges", "shape");
     }
 
     /// <summary>
@@ -340,12 +340,12 @@ public static class DesignVocabulary
         /// <summary>
         /// Gets the <c>direction</c> property.
         /// </summary>
-        public static ValueProperty<RepeatDirection> Direction { get; } = new("direction");
+        public static ValueProperty<RepeatDirection> Direction { get; } = new("direction", "repeat");
 
         /// <summary>
         /// Gets the <c>groupBy</c> property.
         /// </summary>
-        public static ValueProperty<string> GroupBy { get; } = new("groupBy");
+        public static ValueProperty<string> GroupBy { get; } = new("groupBy", "repeat");
     }
 
     /// <summary>
@@ -356,12 +356,12 @@ public static class DesignVocabulary
         /// <summary>
         /// Gets the <c>axis</c> property.
         /// </summary>
-        public static ValueProperty<ScrollAxis> Axis { get; } = new("axis");
+        public static ValueProperty<ScrollAxis> Axis { get; } = new("axis", "scroll");
 
         /// <summary>
         /// Gets the <c>wheelStep</c> property.
         /// </summary>
-        public static ValueProperty<Length> WheelStep { get; } = new("wheelStep");
+        public static ValueProperty<Length> WheelStep { get; } = new("wheelStep", "scroll");
     }
 
     /// <summary>
@@ -372,17 +372,17 @@ public static class DesignVocabulary
         /// <summary>
         /// Gets the <c>field</c> property.
         /// </summary>
-        public static ValueProperty<string> Field { get; } = new("field");
+        public static ValueProperty<string> Field { get; } = new("field", "input");
 
         /// <summary>
         /// Gets the <c>commit</c> property.
         /// </summary>
-        public static ValueProperty<InputCommit> Commit { get; } = new("commit");
+        public static ValueProperty<InputCommit> Commit { get; } = new("commit", "input");
 
         /// <summary>
         /// Gets the <c>placeholder</c> property.
         /// </summary>
-        public static ValueProperty<string> Placeholder { get; } = new("placeholder");
+        public static ValueProperty<string> Placeholder { get; } = new("placeholder", "input");
     }
 
     /// <summary>

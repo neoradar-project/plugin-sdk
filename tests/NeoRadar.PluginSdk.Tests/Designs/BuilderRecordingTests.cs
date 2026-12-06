@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using NeoRadar.PluginSdk.Designs;
+using NeoRadar.PluginSdk.Rendering;
 using Xunit;
 
 namespace NeoRadar.PluginSdk.Tests.Designs;
@@ -16,6 +17,21 @@ public sealed class BuilderRecordingTests
         Assert.Equal(["size", "weight", "color"], text.Recorded.Values.Select(value => value.Key));
         Assert.Equal(new PartValue<double>.Fixed(12), text.Recorded.Values[0].Value);
         Assert.IsType<PartValue<TextWeight>.Dynamic>(text.Recorded.Values[1].Value);
+    }
+
+    [Fact]
+    public void Set_ARowOfAnotherBlock_IsRecordedWithThatBlock_AndItsOwnAndCommonRowsByNameAlone()
+    {
+        TextBuilder text = new TextBuilder("t")
+            .Set(DesignVocabulary.Image.Color, PartValue<RgbaColor>.Of("accent"))
+            .Set(DesignVocabulary.Text.Color, PartValue<RgbaColor>.Of("accent"))
+            .Set(DesignVocabulary.Common.Width, PartValue<PartSize>.Of("fit"));
+        ImageBuilder image = new ImageBuilder("i").Set(DesignVocabulary.Text.Color, PartValue<RgbaColor>.Of("accent"));
+        StyleBuilder style = new StyleBuilder("s").Set(DesignVocabulary.Image.Color, PartValue<RgbaColor>.Of("accent"));
+
+        Assert.Equal(["image.color", "color", "width"], text.Recorded.Values.Select(value => value.Key));
+        Assert.Equal("text.color", Assert.Single(image.Recorded.Values).Key);
+        Assert.Equal("color", Assert.Single(style.Recorded.Values).Key);
     }
 
     [Fact]

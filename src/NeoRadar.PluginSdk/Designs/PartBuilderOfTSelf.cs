@@ -23,9 +23,14 @@ public abstract class PartBuilder<TSelf> : PartBuilder
     public TSelf Set<T>(ValueProperty<T> property, WrittenValue<T>? value)
         where T : notnull
     {
-        if (value is not null) Recorded.Values.Add(new(property.Name, value));
+        if (value is not null) Recorded.Values.Add(new(MemberOf(property), value));
         return This;
     }
+
+    // A row of another block carries that block, so the client refuses it as it does a call made in process.
+    private string MemberOf<T>(ValueProperty<T> property)
+        where T : notnull
+        => property.Block is string block && block != Recorded.Block ? $"{block}.{property.Name}" : property.Name;
 
     /// <summary>
     /// Applies named styles, in the order given, before the part's own values.
