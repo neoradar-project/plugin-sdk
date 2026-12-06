@@ -24,6 +24,21 @@ public sealed class RecordNeverThrowsTests
     }
 
     [Fact]
+    public void FourSidesOfOneInfinity_AreWrittenAsThatInfinity_NotAsNaN()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
+            .Root(new BoxBuilder("b")
+                .Margin(new Edges(double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity))
+                .Corners(new Corners(double.NegativeInfinity, double.NegativeInfinity, double.NegativeInfinity, double.NegativeInfinity)));
+
+        string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
+
+        Assert.Equal(
+            "{\"reference\":\"list\",\"root\":{\"box\":\"b\",\"margin\":{\"=\":\"Infinity\"},\"corners\":{\"=\":\"-Infinity\"}}}",
+            json);
+    }
+
+    [Fact]
     public void UndefinedWord_IsWrittenAsTextTheClientRefuses_NotThrown()
     {
         PaneBuilder pane = new PaneBuilder(new PaneReference("list"))

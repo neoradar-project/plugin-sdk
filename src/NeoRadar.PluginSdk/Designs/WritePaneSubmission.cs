@@ -953,16 +953,17 @@ internal static class WritePaneSubmission
     private static bool IsFinite(RgbaColor colour)
         => float.IsFinite(colour.R) && float.IsFinite(colour.G) && float.IsFinite(colour.B) && float.IsFinite(colour.A);
 
-    // One number where all four are equal, else all four; one not finite refuses the whole value.
+    // One number where all four are equal, else all four; four of one infinity are that infinity, any other not finite NaN.
     private static void Numbers(Utf8JsonWriter writer, bool plain, double first, double second, double third, double fourth)
     {
+        bool allEqual = first.Equals(second) && second.Equals(third) && third.Equals(fourth);
         if (!double.IsFinite(first) || !double.IsFinite(second) || !double.IsFinite(third) || !double.IsFinite(fourth))
         {
-            Refused(writer, Number(double.NaN), plain);
+            Refused(writer, Number(allEqual ? first : double.NaN), plain);
             return;
         }
 
-        if (first == second && second == third && third == fourth)
+        if (allEqual)
         {
             writer.WriteNumberValue(first);
             return;
