@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
 
@@ -14,12 +11,12 @@ public sealed class InputBuilder : PartBuilder<InputBuilder>
     /// Creates a builder for a part with an id, or none.
     /// </summary>
     public InputBuilder(string? id = null)
-        : base("input", id, isStateBlock: false)
+        : base("input", id)
     {
     }
 
     private InputBuilder()
-        : base("input", null, isStateBlock: true)
+        : base("input", null)
     {
     }
 
@@ -31,7 +28,6 @@ public sealed class InputBuilder : PartBuilder<InputBuilder>
         Recorded.Children.AddRange(children.OfType<PartBuilder>().Select(child => child.Recorded));
         return this;
     }
-
 
     private protected override InputBuilder NewStateBlock() => new();
 

@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using NeoRadar.PluginSdk.Rendering;
-
 namespace NeoRadar.PluginSdk.Designs;
 
 /// <summary>
@@ -14,12 +9,12 @@ public sealed class ScrollBuilder : PartBuilder<ScrollBuilder>
     /// Creates a builder for a part with an id, or none.
     /// </summary>
     public ScrollBuilder(string? id = null)
-        : base("scroll", id, isStateBlock: false)
+        : base("scroll", id)
     {
     }
 
     private ScrollBuilder()
-        : base("scroll", null, isStateBlock: true)
+        : base("scroll", null)
     {
     }
 
@@ -41,7 +36,6 @@ public sealed class ScrollBuilder : PartBuilder<ScrollBuilder>
         PartValue<Length>? thumbMinLength = null,
         StyleBuilder? arrows = null)
         => Record("bar", new RecordedScrollBar(width, outside, autoHide, track?.Recorded, thumb?.Recorded, thumbMinLength, arrows?.Recorded));
-
 
     private protected override ScrollBuilder NewStateBlock() => new();
 

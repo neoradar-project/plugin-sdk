@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
 
@@ -14,12 +11,12 @@ public sealed class BoxBuilder : PartBuilder<BoxBuilder>
     /// Creates a builder for a part with an id, or none.
     /// </summary>
     public BoxBuilder(string? id = null)
-        : base("box", id, isStateBlock: false)
+        : base("box", id)
     {
     }
 
     private BoxBuilder()
-        : base("box", null, isStateBlock: true)
+        : base("box", null)
     {
     }
 
@@ -100,7 +97,6 @@ public sealed class BoxBuilder : PartBuilder<BoxBuilder>
         Recorded.Fixed.Add(new("overflow", new RecordedOverflow(button, popupStyle)));
         return this;
     }
-
 
     private protected override BoxBuilder NewStateBlock() => new();
 }

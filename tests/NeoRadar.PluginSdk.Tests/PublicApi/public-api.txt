@@ -807,6 +807,27 @@ NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool ProposeNextController(s
 NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool ProposePoint(string callsign, string peer, NeoRadar.PluginSdk.Coordination.CoordinationBoundary boundary, string fix)
 NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool Respond(string proposalIdentifier, bool accept, int? counterLevelFeet = null, string? counterFix = null)
 NeoRadar.PluginSdk.Coordination.ICoordinationApi :: bool Withdraw(string proposalIdentifier)
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: .ctor(NeoRadar.PluginSdk.Designs.AltitudeFormatBand? BelowTransition, NeoRadar.PluginSdk.Designs.AltitudeFormatBand? AboveTransition)
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: NeoRadar.PluginSdk.Designs.AltitudeFormatBand? AboveTransition { get; init; }
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: NeoRadar.PluginSdk.Designs.AltitudeFormatBand? BelowTransition { get; init; }
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: bool Equals(NeoRadar.PluginSdk.Designs.AltitudeFormat? other)
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: override string ToString()
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: static bool op_Equality(NeoRadar.PluginSdk.Designs.AltitudeFormat? left, NeoRadar.PluginSdk.Designs.AltitudeFormat? right)
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.AltitudeFormat? left, NeoRadar.PluginSdk.Designs.AltitudeFormat? right)
+NeoRadar.PluginSdk.Designs.AltitudeFormat :: void Deconstruct(out NeoRadar.PluginSdk.Designs.AltitudeFormatBand? BelowTransition, out NeoRadar.PluginSdk.Designs.AltitudeFormatBand? AboveTransition)
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: .ctor(string? Prefix, string? Suffix, int? Digits)
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: bool Equals(NeoRadar.PluginSdk.Designs.AltitudeFormatBand? other)
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: int? Digits { get; init; }
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: override string ToString()
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: static bool op_Equality(NeoRadar.PluginSdk.Designs.AltitudeFormatBand? left, NeoRadar.PluginSdk.Designs.AltitudeFormatBand? right)
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.AltitudeFormatBand? left, NeoRadar.PluginSdk.Designs.AltitudeFormatBand? right)
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: string? Prefix { get; init; }
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: string? Suffix { get; init; }
+NeoRadar.PluginSdk.Designs.AltitudeFormatBand :: void Deconstruct(out string? Prefix, out string? Suffix, out int? Digits)
 NeoRadar.PluginSdk.Designs.AnchorEdge :: Baseline = 4
 NeoRadar.PluginSdk.Designs.AnchorEdge :: Bottom = 3
 NeoRadar.PluginSdk.Designs.AnchorEdge :: Left = 0
@@ -869,7 +890,8 @@ NeoRadar.PluginSdk.Designs.DesignEvent :: protected virtual bool PrintMembers(Sy
 NeoRadar.PluginSdk.Designs.DesignEvent :: static bool op_Equality(NeoRadar.PluginSdk.Designs.DesignEvent? left, NeoRadar.PluginSdk.Designs.DesignEvent? right)
 NeoRadar.PluginSdk.Designs.DesignEvent :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.DesignEvent? left, NeoRadar.PluginSdk.Designs.DesignEvent? right)
 NeoRadar.PluginSdk.Designs.DesignEvent :: virtual bool Equals(NeoRadar.PluginSdk.Designs.DesignEvent? other)
-NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: .ctor(string Key)
+NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: .ctor(NeoRadar.PluginSdk.Designs.DesignKey Key)
+NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: NeoRadar.PluginSdk.Designs.DesignKey Key { get; init; }
 NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: bool Equals(NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress? other)
 NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: override bool Equals(object? obj)
 NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: override int GetHashCode()
@@ -879,8 +901,7 @@ NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: protected override bool Print
 NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.DesignEvent? other)
 NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: static bool op_Equality(NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress? left, NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress? right)
 NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress? left, NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress? right)
-NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: string Key { get; init; }
-NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: void Deconstruct(out string Key)
+NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress :: void Deconstruct(out NeoRadar.PluginSdk.Designs.DesignKey Key)
 NeoRadar.PluginSdk.Designs.DesignEvent.Named :: .ctor(string Name)
 NeoRadar.PluginSdk.Designs.DesignEvent.Named :: bool Equals(NeoRadar.PluginSdk.Designs.DesignEvent.Named? other)
 NeoRadar.PluginSdk.Designs.DesignEvent.Named :: override bool Equals(object? obj)
@@ -893,6 +914,177 @@ NeoRadar.PluginSdk.Designs.DesignEvent.Named :: static bool op_Equality(NeoRadar
 NeoRadar.PluginSdk.Designs.DesignEvent.Named :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.DesignEvent.Named? left, NeoRadar.PluginSdk.Designs.DesignEvent.Named? right)
 NeoRadar.PluginSdk.Designs.DesignEvent.Named :: string Name { get; init; }
 NeoRadar.PluginSdk.Designs.DesignEvent.Named :: void Deconstruct(out string Name)
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc0 = 26
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc1 = 27
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc102 = 100
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc2 = 28
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc3 = 29
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc4 = 30
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc5 = 31
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc6 = 32
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc7 = 33
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc8 = 34
+NeoRadar.PluginSdk.Designs.DesignKey :: Vc9 = 35
+NeoRadar.PluginSdk.Designs.DesignKey :: VcA = 38
+NeoRadar.PluginSdk.Designs.DesignKey :: VcAccept = 12
+NeoRadar.PluginSdk.Designs.DesignKey :: VcAlphanumeric = 111
+NeoRadar.PluginSdk.Designs.DesignKey :: VcApp1 = 141
+NeoRadar.PluginSdk.Designs.DesignKey :: VcApp2 = 142
+NeoRadar.PluginSdk.Designs.DesignKey :: VcApp3 = 143
+NeoRadar.PluginSdk.Designs.DesignKey :: VcApp4 = 144
+NeoRadar.PluginSdk.Designs.DesignKey :: VcAppBrowser = 140
+NeoRadar.PluginSdk.Designs.DesignKey :: VcAppCalculator = 137
+NeoRadar.PluginSdk.Designs.DesignKey :: VcAppMail = 157
+NeoRadar.PluginSdk.Designs.DesignKey :: VcB = 39
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBackQuote = 104
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBackslash = 66
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBackspace = 1
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBrowserBack = 156
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBrowserFavorites = 152
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBrowserForward = 155
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBrowserHome = 148
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBrowserRefresh = 153
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBrowserSearch = 151
+NeoRadar.PluginSdk.Designs.DesignKey :: VcBrowserStop = 154
+NeoRadar.PluginSdk.Designs.DesignKey :: VcC = 40
+NeoRadar.PluginSdk.Designs.DesignKey :: VcCancel = 105
+NeoRadar.PluginSdk.Designs.DesignKey :: VcCapsLock = 6
+NeoRadar.PluginSdk.Designs.DesignKey :: VcChangeInputSource = 123
+NeoRadar.PluginSdk.Designs.DesignKey :: VcCloseBracket = 65
+NeoRadar.PluginSdk.Designs.DesignKey :: VcComma = 22
+NeoRadar.PluginSdk.Designs.DesignKey :: VcContextMenu = 121
+NeoRadar.PluginSdk.Designs.DesignKey :: VcConvert = 10
+NeoRadar.PluginSdk.Designs.DesignKey :: VcD = 41
+NeoRadar.PluginSdk.Designs.DesignKey :: VcDelete = 97
+NeoRadar.PluginSdk.Designs.DesignKey :: VcDown = 21
+NeoRadar.PluginSdk.Designs.DesignKey :: VcE = 42
+NeoRadar.PluginSdk.Designs.DesignKey :: VcEnd = 16
+NeoRadar.PluginSdk.Designs.DesignKey :: VcEnter = 3
+NeoRadar.PluginSdk.Designs.DesignKey :: VcEquals = 37
+NeoRadar.PluginSdk.Designs.DesignKey :: VcEscape = 9
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF = 43
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF1 = 83
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF10 = 92
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF11 = 93
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF12 = 94
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF13 = 159
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF14 = 160
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF15 = 161
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF16 = 162
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF17 = 163
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF18 = 164
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF19 = 165
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF2 = 84
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF20 = 166
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF21 = 167
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF22 = 168
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF23 = 169
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF24 = 170
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF3 = 85
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF4 = 86
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF5 = 87
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF6 = 88
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF7 = 89
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF8 = 90
+NeoRadar.PluginSdk.Designs.DesignKey :: VcF9 = 91
+NeoRadar.PluginSdk.Designs.DesignKey :: VcFinal = 108
+NeoRadar.PluginSdk.Designs.DesignKey :: VcFunction = 122
+NeoRadar.PluginSdk.Designs.DesignKey :: VcG = 44
+NeoRadar.PluginSdk.Designs.DesignKey :: VcH = 45
+NeoRadar.PluginSdk.Designs.DesignKey :: VcHangul = 110
+NeoRadar.PluginSdk.Designs.DesignKey :: VcHanja = 107
+NeoRadar.PluginSdk.Designs.DesignKey :: VcHelp = 103
+NeoRadar.PluginSdk.Designs.DesignKey :: VcHiragana = 113
+NeoRadar.PluginSdk.Designs.DesignKey :: VcHome = 17
+NeoRadar.PluginSdk.Designs.DesignKey :: VcI = 46
+NeoRadar.PluginSdk.Designs.DesignKey :: VcImeOff = 117
+NeoRadar.PluginSdk.Designs.DesignKey :: VcImeOn = 118
+NeoRadar.PluginSdk.Designs.DesignKey :: VcInsert = 102
+NeoRadar.PluginSdk.Designs.DesignKey :: VcJ = 47
+NeoRadar.PluginSdk.Designs.DesignKey :: VcJpComma = 124
+NeoRadar.PluginSdk.Designs.DesignKey :: VcJunja = 109
+NeoRadar.PluginSdk.Designs.DesignKey :: VcK = 48
+NeoRadar.PluginSdk.Designs.DesignKey :: VcKana = 7
+NeoRadar.PluginSdk.Designs.DesignKey :: VcKanji = 8
+NeoRadar.PluginSdk.Designs.DesignKey :: VcKatakana = 112
+NeoRadar.PluginSdk.Designs.DesignKey :: VcKatakanaHiragana = 115
+NeoRadar.PluginSdk.Designs.DesignKey :: VcL = 49
+NeoRadar.PluginSdk.Designs.DesignKey :: VcLeft = 18
+NeoRadar.PluginSdk.Designs.DesignKey :: VcLeftAlt = 128
+NeoRadar.PluginSdk.Designs.DesignKey :: VcLeftControl = 127
+NeoRadar.PluginSdk.Designs.DesignKey :: VcLeftMeta = 129
+NeoRadar.PluginSdk.Designs.DesignKey :: VcLeftShift = 126
+NeoRadar.PluginSdk.Designs.DesignKey :: VcM = 50
+NeoRadar.PluginSdk.Designs.DesignKey :: VcMediaEject = 145
+NeoRadar.PluginSdk.Designs.DesignKey :: VcMediaNext = 135
+NeoRadar.PluginSdk.Designs.DesignKey :: VcMediaPlay = 138
+NeoRadar.PluginSdk.Designs.DesignKey :: VcMediaPrevious = 134
+NeoRadar.PluginSdk.Designs.DesignKey :: VcMediaSelect = 158
+NeoRadar.PluginSdk.Designs.DesignKey :: VcMediaStop = 139
+NeoRadar.PluginSdk.Designs.DesignKey :: VcMinus = 23
+NeoRadar.PluginSdk.Designs.DesignKey :: VcMisc = 125
+NeoRadar.PluginSdk.Designs.DesignKey :: VcModeChange = 116
+NeoRadar.PluginSdk.Designs.DesignKey :: VcN = 51
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNonConvert = 11
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumLock = 98
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad0 = 67
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad1 = 68
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad2 = 69
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad3 = 70
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad4 = 71
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad5 = 72
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad6 = 73
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad7 = 74
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad8 = 75
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPad9 = 76
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadAdd = 78
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadClear = 4
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadDecimal = 81
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadDivide = 82
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadEnter = 96
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadEquals = 95
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadMultiply = 77
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadSeparator = 79
+NeoRadar.PluginSdk.Designs.DesignKey :: VcNumPadSubtract = 80
+NeoRadar.PluginSdk.Designs.DesignKey :: VcO = 52
+NeoRadar.PluginSdk.Designs.DesignKey :: VcOpenBracket = 64
+NeoRadar.PluginSdk.Designs.DesignKey :: VcP = 53
+NeoRadar.PluginSdk.Designs.DesignKey :: VcPageDown = 15
+NeoRadar.PluginSdk.Designs.DesignKey :: VcPageUp = 14
+NeoRadar.PluginSdk.Designs.DesignKey :: VcPause = 5
+NeoRadar.PluginSdk.Designs.DesignKey :: VcPeriod = 24
+NeoRadar.PluginSdk.Designs.DesignKey :: VcPower = 149
+NeoRadar.PluginSdk.Designs.DesignKey :: VcPrintScreen = 101
+NeoRadar.PluginSdk.Designs.DesignKey :: VcProcess = 114
+NeoRadar.PluginSdk.Designs.DesignKey :: VcQ = 54
+NeoRadar.PluginSdk.Designs.DesignKey :: VcQuote = 106
+NeoRadar.PluginSdk.Designs.DesignKey :: VcR = 55
+NeoRadar.PluginSdk.Designs.DesignKey :: VcRight = 20
+NeoRadar.PluginSdk.Designs.DesignKey :: VcRightAlt = 132
+NeoRadar.PluginSdk.Designs.DesignKey :: VcRightControl = 131
+NeoRadar.PluginSdk.Designs.DesignKey :: VcRightMeta = 133
+NeoRadar.PluginSdk.Designs.DesignKey :: VcRightShift = 130
+NeoRadar.PluginSdk.Designs.DesignKey :: VcS = 56
+NeoRadar.PluginSdk.Designs.DesignKey :: VcScrollLock = 99
+NeoRadar.PluginSdk.Designs.DesignKey :: VcSemicolon = 36
+NeoRadar.PluginSdk.Designs.DesignKey :: VcSlash = 25
+NeoRadar.PluginSdk.Designs.DesignKey :: VcSleep = 150
+NeoRadar.PluginSdk.Designs.DesignKey :: VcSpace = 13
+NeoRadar.PluginSdk.Designs.DesignKey :: VcT = 57
+NeoRadar.PluginSdk.Designs.DesignKey :: VcTab = 2
+NeoRadar.PluginSdk.Designs.DesignKey :: VcU = 58
+NeoRadar.PluginSdk.Designs.DesignKey :: VcUndefined = 0
+NeoRadar.PluginSdk.Designs.DesignKey :: VcUnderscore = 119
+NeoRadar.PluginSdk.Designs.DesignKey :: VcUp = 19
+NeoRadar.PluginSdk.Designs.DesignKey :: VcV = 59
+NeoRadar.PluginSdk.Designs.DesignKey :: VcVolumeDown = 147
+NeoRadar.PluginSdk.Designs.DesignKey :: VcVolumeMute = 136
+NeoRadar.PluginSdk.Designs.DesignKey :: VcVolumeUp = 146
+NeoRadar.PluginSdk.Designs.DesignKey :: VcW = 60
+NeoRadar.PluginSdk.Designs.DesignKey :: VcX = 61
+NeoRadar.PluginSdk.Designs.DesignKey :: VcY = 62
+NeoRadar.PluginSdk.Designs.DesignKey :: VcYen = 120
+NeoRadar.PluginSdk.Designs.DesignKey :: VcZ = 63
 NeoRadar.PluginSdk.Designs.DesignState :: .ctor(string Name, int Tier)
 NeoRadar.PluginSdk.Designs.DesignState :: bool Equals(NeoRadar.PluginSdk.Designs.DesignState? other)
 NeoRadar.PluginSdk.Designs.DesignState :: int Tier { get; init; }
@@ -1810,6 +2002,26 @@ NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuild
 NeoRadar.PluginSdk.Designs.StyleBuilder :: string StyleName { get; }
 NeoRadar.PluginSdk.Designs.TagItem :: .ctor()
 NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.Condition? ApplyWhen { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.Edges? Padding { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemFormat? Format { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? BackgroundBlinkColor { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? BackgroundColor { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? BlinkColor { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? Color { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? FontFamily { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? FontSize { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? FontWeight { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? LineHeight { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? PadWithZeroLeft { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? PadWithZeroRight { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? Placeholder { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? Prefix { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? ShowPlusMinus { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? Suffix { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? TextSharpness { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? TextWeight { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? Truncate { get; init; }
+NeoRadar.PluginSdk.Designs.TagItem :: NeoRadar.PluginSdk.Designs.TagItemValue? Value { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: System.Collections.Generic.IReadOnlyDictionary<string, string>? Mapping { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: bool Equals(NeoRadar.PluginSdk.Designs.TagItem? other)
 NeoRadar.PluginSdk.Designs.TagItem :: bool SeparatorBefore { get; init; }
@@ -1819,33 +2031,113 @@ NeoRadar.PluginSdk.Designs.TagItem :: override string ToString()
 NeoRadar.PluginSdk.Designs.TagItem :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItem? left, NeoRadar.PluginSdk.Designs.TagItem? right)
 NeoRadar.PluginSdk.Designs.TagItem :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItem? left, NeoRadar.PluginSdk.Designs.TagItem? right)
 NeoRadar.PluginSdk.Designs.TagItem :: string ItemName { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? BackgroundBlinkColor { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? BackgroundColor { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? BlinkColor { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? Color { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: string? DoubleClick { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? FontFamily { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? FontSize { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? FontWeight { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? Format { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: string? LeftClick { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: string? LeftDrag { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? LineHeight { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: string? MiddleClick { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? PadWithZeroLeft { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? PadWithZeroRight { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? Padding { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? Placeholder { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? Prefix { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: string? RightClick { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? ShowPlusMinus { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? Suffix { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: string? TextAlign { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? TextSharpness { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? TextWeight { get; init; }
 NeoRadar.PluginSdk.Designs.TagItem :: string? ToggleGroup { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? Truncate { get; init; }
-NeoRadar.PluginSdk.Designs.TagItem :: string? Value { get; init; }
+NeoRadar.PluginSdk.Designs.TagItemFormat :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemFormat :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemFormat :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemFormat :: protected .ctor(NeoRadar.PluginSdk.Designs.TagItemFormat original)
+NeoRadar.PluginSdk.Designs.TagItemFormat :: protected virtual System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemFormat :: protected virtual bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemFormat :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemFormat? left, NeoRadar.PluginSdk.Designs.TagItemFormat? right)
+NeoRadar.PluginSdk.Designs.TagItemFormat :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemFormat? left, NeoRadar.PluginSdk.Designs.TagItemFormat? right)
+NeoRadar.PluginSdk.Designs.TagItemFormat :: virtual bool Equals(NeoRadar.PluginSdk.Designs.TagItemFormat? other)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: .ctor()
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: bool Equals(NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude? other)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: protected override System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: protected override bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.TagItemFormat? other)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude? left, NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude? right)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude? left, NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude? right)
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: .ctor()
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: bool Equals(NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel? other)
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: protected override System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: protected override bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.TagItemFormat? other)
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel? left, NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel? right)
+NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel? left, NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel? right)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: .ctor(NeoRadar.PluginSdk.Designs.AltitudeFormat Format)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: NeoRadar.PluginSdk.Designs.AltitudeFormat Format { get; init; }
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: bool Equals(NeoRadar.PluginSdk.Designs.TagItemFormat.Inline? other)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: protected override System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: protected override bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.TagItemFormat? other)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemFormat.Inline? left, NeoRadar.PluginSdk.Designs.TagItemFormat.Inline? right)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemFormat.Inline? left, NeoRadar.PluginSdk.Designs.TagItemFormat.Inline? right)
+NeoRadar.PluginSdk.Designs.TagItemFormat.Inline :: void Deconstruct(out NeoRadar.PluginSdk.Designs.AltitudeFormat Format)
+NeoRadar.PluginSdk.Designs.TagItemValue :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemValue :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemValue :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemValue :: protected .ctor(NeoRadar.PluginSdk.Designs.TagItemValue original)
+NeoRadar.PluginSdk.Designs.TagItemValue :: protected virtual System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemValue :: protected virtual bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemValue :: static NeoRadar.PluginSdk.Designs.TagItemValue op_Implicit(double number)
+NeoRadar.PluginSdk.Designs.TagItemValue :: static NeoRadar.PluginSdk.Designs.TagItemValue op_Implicit(string written)
+NeoRadar.PluginSdk.Designs.TagItemValue :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemValue? left, NeoRadar.PluginSdk.Designs.TagItemValue? right)
+NeoRadar.PluginSdk.Designs.TagItemValue :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemValue? left, NeoRadar.PluginSdk.Designs.TagItemValue? right)
+NeoRadar.PluginSdk.Designs.TagItemValue :: virtual bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: .ctor(System.Collections.Generic.IReadOnlyList<string?> Entries)
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: System.Collections.Generic.IReadOnlyList<string?> Entries { get; init; }
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue.InTurn? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: protected override System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: protected override bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemValue.InTurn? left, NeoRadar.PluginSdk.Designs.TagItemValue.InTurn? right)
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemValue.InTurn? left, NeoRadar.PluginSdk.Designs.TagItemValue.InTurn? right)
+NeoRadar.PluginSdk.Designs.TagItemValue.InTurn :: void Deconstruct(out System.Collections.Generic.IReadOnlyList<string?> Entries)
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: .ctor(double Value)
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue.Number? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: double Value { get; init; }
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: protected override System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: protected override bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemValue.Number? left, NeoRadar.PluginSdk.Designs.TagItemValue.Number? right)
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemValue.Number? left, NeoRadar.PluginSdk.Designs.TagItemValue.Number? right)
+NeoRadar.PluginSdk.Designs.TagItemValue.Number :: void Deconstruct(out double Value)
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: .ctor(System.Collections.Generic.IReadOnlyList<double> Values)
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: System.Collections.Generic.IReadOnlyList<double> Values { get; init; }
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue.Numbers? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: protected override System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: protected override bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemValue.Numbers? left, NeoRadar.PluginSdk.Designs.TagItemValue.Numbers? right)
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemValue.Numbers? left, NeoRadar.PluginSdk.Designs.TagItemValue.Numbers? right)
+NeoRadar.PluginSdk.Designs.TagItemValue.Numbers :: void Deconstruct(out System.Collections.Generic.IReadOnlyList<double> Values)
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: .ctor(string Written)
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue.Text? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: override string ToString()
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: protected override System.Type EqualityContract { get; }
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: protected override bool PrintMembers(System.Text.StringBuilder builder)
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: sealed override bool Equals(NeoRadar.PluginSdk.Designs.TagItemValue? other)
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: static bool op_Equality(NeoRadar.PluginSdk.Designs.TagItemValue.Text? left, NeoRadar.PluginSdk.Designs.TagItemValue.Text? right)
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TagItemValue.Text? left, NeoRadar.PluginSdk.Designs.TagItemValue.Text? right)
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: string Written { get; init; }
+NeoRadar.PluginSdk.Designs.TagItemValue.Text :: void Deconstruct(out string Written)
 NeoRadar.PluginSdk.Designs.TextAlign :: Centre = 1
 NeoRadar.PluginSdk.Designs.TextAlign :: End = 2
 NeoRadar.PluginSdk.Designs.TextAlign :: Start = 0
@@ -3662,6 +3954,8 @@ abstract record NeoRadar.PluginSdk.Designs.ImageSource : System.IEquatable<NeoRa
 abstract record NeoRadar.PluginSdk.Designs.PartHit : System.IEquatable<NeoRadar.PluginSdk.Designs.PartHit>
 abstract record NeoRadar.PluginSdk.Designs.PartSize : System.IEquatable<NeoRadar.PluginSdk.Designs.PartSize>
 abstract record NeoRadar.PluginSdk.Designs.PartValue<T> : NeoRadar.PluginSdk.Designs.WrittenValue<T>, System.IEquatable<NeoRadar.PluginSdk.Designs.PartValue<T>>, System.IEquatable<NeoRadar.PluginSdk.Designs.WrittenValue<T>>
+abstract record NeoRadar.PluginSdk.Designs.TagItemFormat : System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemFormat>
+abstract record NeoRadar.PluginSdk.Designs.TagItemValue : System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue>
 abstract record NeoRadar.PluginSdk.Designs.TextBaseline : System.IEquatable<NeoRadar.PluginSdk.Designs.TextBaseline>
 abstract record NeoRadar.PluginSdk.Designs.TextLineHeight : System.IEquatable<NeoRadar.PluginSdk.Designs.TextLineHeight>
 abstract record NeoRadar.PluginSdk.Designs.TextSpacing : System.IEquatable<NeoRadar.PluginSdk.Designs.TextSpacing>
@@ -3688,6 +3982,7 @@ enum NeoRadar.PluginSdk.Designs.BevelStyle : int
 enum NeoRadar.PluginSdk.Designs.BorderJoin : int
 enum NeoRadar.PluginSdk.Designs.BorderLine : int
 enum NeoRadar.PluginSdk.Designs.BoxLayout : int
+enum NeoRadar.PluginSdk.Designs.DesignKey : int
 enum NeoRadar.PluginSdk.Designs.DockSide : int
 enum NeoRadar.PluginSdk.Designs.EdgeSmoothing : int
 enum NeoRadar.PluginSdk.Designs.FrameBackdrop : int
@@ -3874,6 +4169,8 @@ sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposal : System.IEqu
 sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationProposalAnsweredEvent>
 sealed record NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationProposalReceivedEvent>
 sealed record NeoRadar.PluginSdk.Coordination.CoordinationSummary : System.IEquatable<NeoRadar.PluginSdk.Coordination.CoordinationSummary>
+sealed record NeoRadar.PluginSdk.Designs.AltitudeFormat : System.IEquatable<NeoRadar.PluginSdk.Designs.AltitudeFormat>
+sealed record NeoRadar.PluginSdk.Designs.AltitudeFormatBand : System.IEquatable<NeoRadar.PluginSdk.Designs.AltitudeFormatBand>
 sealed record NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress : NeoRadar.PluginSdk.Designs.DesignEvent, System.IEquatable<NeoRadar.PluginSdk.Designs.DesignEvent.KeyPress>, System.IEquatable<NeoRadar.PluginSdk.Designs.DesignEvent>
 sealed record NeoRadar.PluginSdk.Designs.DesignEvent.Named : NeoRadar.PluginSdk.Designs.DesignEvent, System.IEquatable<NeoRadar.PluginSdk.Designs.DesignEvent.Named>, System.IEquatable<NeoRadar.PluginSdk.Designs.DesignEvent>
 sealed record NeoRadar.PluginSdk.Designs.DesignState : System.IEquatable<NeoRadar.PluginSdk.Designs.DesignState>
@@ -3896,6 +4193,13 @@ sealed record NeoRadar.PluginSdk.Designs.PartValue.Dynamic<T> : NeoRadar.PluginS
 sealed record NeoRadar.PluginSdk.Designs.PartValue.Fixed<T> : NeoRadar.PluginSdk.Designs.PartValue<T>, System.IEquatable<NeoRadar.PluginSdk.Designs.PartValue.Fixed<T>>, System.IEquatable<NeoRadar.PluginSdk.Designs.PartValue<T>>, System.IEquatable<NeoRadar.PluginSdk.Designs.WrittenValue<T>>
 sealed record NeoRadar.PluginSdk.Designs.PluginThemeDefinition : System.IEquatable<NeoRadar.PluginSdk.Designs.PluginThemeDefinition>
 sealed record NeoRadar.PluginSdk.Designs.TagItem : System.IEquatable<NeoRadar.PluginSdk.Designs.TagItem>
+sealed record NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude : NeoRadar.PluginSdk.Designs.TagItemFormat, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemFormat.Altitude>, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemFormat>
+sealed record NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel : NeoRadar.PluginSdk.Designs.TagItemFormat, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemFormat.FlightLevel>, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemFormat>
+sealed record NeoRadar.PluginSdk.Designs.TagItemFormat.Inline : NeoRadar.PluginSdk.Designs.TagItemFormat, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemFormat.Inline>, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemFormat>
+sealed record NeoRadar.PluginSdk.Designs.TagItemValue.InTurn : NeoRadar.PluginSdk.Designs.TagItemValue, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue.InTurn>, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue>
+sealed record NeoRadar.PluginSdk.Designs.TagItemValue.Number : NeoRadar.PluginSdk.Designs.TagItemValue, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue.Number>, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue>
+sealed record NeoRadar.PluginSdk.Designs.TagItemValue.Numbers : NeoRadar.PluginSdk.Designs.TagItemValue, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue.Numbers>, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue>
+sealed record NeoRadar.PluginSdk.Designs.TagItemValue.Text : NeoRadar.PluginSdk.Designs.TagItemValue, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue.Text>, System.IEquatable<NeoRadar.PluginSdk.Designs.TagItemValue>
 sealed record NeoRadar.PluginSdk.Designs.TextBaseline.Auto : NeoRadar.PluginSdk.Designs.TextBaseline, System.IEquatable<NeoRadar.PluginSdk.Designs.TextBaseline.Auto>, System.IEquatable<NeoRadar.PluginSdk.Designs.TextBaseline>
 sealed record NeoRadar.PluginSdk.Designs.TextBaseline.FromTop : NeoRadar.PluginSdk.Designs.TextBaseline, System.IEquatable<NeoRadar.PluginSdk.Designs.TextBaseline.FromTop>, System.IEquatable<NeoRadar.PluginSdk.Designs.TextBaseline>
 sealed record NeoRadar.PluginSdk.Designs.TextLineHeight.Exact : NeoRadar.PluginSdk.Designs.TextLineHeight, System.IEquatable<NeoRadar.PluginSdk.Designs.TextLineHeight.Exact>, System.IEquatable<NeoRadar.PluginSdk.Designs.TextLineHeight>

@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
@@ -14,12 +11,12 @@ public sealed class TextBuilder : PartBuilder<TextBuilder>
     /// Creates a builder for a part with an id, or none.
     /// </summary>
     public TextBuilder(string? id = null)
-        : base("text", id, isStateBlock: false)
+        : base("text", id)
     {
     }
 
     private TextBuilder()
-        : base("text", null, isStateBlock: true)
+        : base("text", null)
     {
     }
 
@@ -37,7 +34,6 @@ public sealed class TextBuilder : PartBuilder<TextBuilder>
     /// Sets spans drawn in order on one baseline, where a span's unset field takes the text's own value.
     /// </summary>
     public TextBuilder Spans(params WrittenSpan[] spans) => Record("spans", new RecordedList([.. spans]));
-
 
     private protected override TextBuilder NewStateBlock() => new();
 

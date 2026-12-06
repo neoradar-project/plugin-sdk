@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using NeoRadar.PluginSdk.Rendering;
-
 namespace NeoRadar.PluginSdk.Designs;
 
 /// <summary>
@@ -11,10 +6,9 @@ namespace NeoRadar.PluginSdk.Designs;
 /// <remarks>The builder only records; the client builds the part and tells each refused value in the plugin's log.</remarks>
 public abstract class PartBuilder
 {
-    private protected PartBuilder(string block, string? id, bool isStateBlock)
+    private protected PartBuilder(string block, string? id)
     {
         Id = id;
-        IsStateBlock = isStateBlock;
         Recorded = new RecordedPart(block, id);
     }
 
@@ -24,6 +18,4 @@ public abstract class PartBuilder
     public string? Id { get; }
 
     internal RecordedPart Recorded { get; }
-
-    private protected bool IsStateBlock { get; }
 }

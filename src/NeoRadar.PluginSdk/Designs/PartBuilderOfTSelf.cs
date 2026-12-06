@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
@@ -12,8 +10,8 @@ namespace NeoRadar.PluginSdk.Designs;
 public abstract class PartBuilder<TSelf> : PartBuilder
     where TSelf : PartBuilder<TSelf>
 {
-    private protected PartBuilder(string block, string? id, bool isStateBlock)
-        : base(block, id, isStateBlock)
+    private protected PartBuilder(string block, string? id)
+        : base(block, id)
     {
     }
 

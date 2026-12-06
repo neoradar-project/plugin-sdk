@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
@@ -14,15 +11,14 @@ public sealed class ImageBuilder : PartBuilder<ImageBuilder>
     /// Creates a builder for a part with an id, or none.
     /// </summary>
     public ImageBuilder(string? id = null)
-        : base("image", id, isStateBlock: false)
+        : base("image", id)
     {
     }
 
     private ImageBuilder()
-        : base("image", null, isStateBlock: true)
+        : base("image", null)
     {
     }
-
 
     private protected override ImageBuilder NewStateBlock() => new();
 

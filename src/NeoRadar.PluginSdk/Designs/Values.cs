@@ -242,8 +242,8 @@ public abstract record DesignEvent
     /// <summary>
     /// Represents a key, written after <c>key:</c>.
     /// </summary>
-    /// <param name="Key">The key's name as a design writes it.</param>
-    public sealed record KeyPress(string Key) : DesignEvent;
+    /// <param name="Key">The key.</param>
+    public sealed record KeyPress(DesignKey Key) : DesignEvent;
 }
 
 /// <summary>

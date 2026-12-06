@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using NeoRadar.PluginSdk.Rendering;
-
 namespace NeoRadar.PluginSdk.Designs;
 
 /// <summary>
@@ -14,12 +9,12 @@ public sealed class UseBuilder : PartBuilder<UseBuilder>
     /// Creates a builder for a part with an id, or none.
     /// </summary>
     public UseBuilder(string? id = null)
-        : base("use", id, isStateBlock: false)
+        : base("use", id)
     {
     }
 
     private UseBuilder()
-        : base("use", null, isStateBlock: true)
+        : base("use", null)
     {
     }
 
@@ -31,7 +26,6 @@ public sealed class UseBuilder : PartBuilder<UseBuilder>
         Recorded.Fixed.Add(new("pane", pane));
         return this;
     }
-
 
     private protected override UseBuilder NewStateBlock() => new();
 }

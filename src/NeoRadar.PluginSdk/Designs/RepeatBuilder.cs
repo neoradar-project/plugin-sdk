@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using NeoRadar.PluginSdk.Rendering;
-
 namespace NeoRadar.PluginSdk.Designs;
 
 /// <summary>
@@ -14,12 +9,12 @@ public sealed class RepeatBuilder : PartBuilder<RepeatBuilder>
     /// Creates a builder for a part with an id, or none.
     /// </summary>
     public RepeatBuilder(string? id = null)
-        : base("repeat", id, isStateBlock: false)
+        : base("repeat", id)
     {
     }
 
     private RepeatBuilder()
-        : base("repeat", null, isStateBlock: true)
+        : base("repeat", null)
     {
     }
 
@@ -71,7 +66,6 @@ public sealed class RepeatBuilder : PartBuilder<RepeatBuilder>
     /// Sets the gap between rows as a design writes it.
     /// </summary>
     public RepeatBuilder Gap(string authored) => Gap(PartValue<Length>.Of(authored));
-
 
     private protected override RepeatBuilder NewStateBlock() => new();
 

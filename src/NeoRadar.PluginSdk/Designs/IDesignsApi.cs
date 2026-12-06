@@ -43,6 +43,7 @@ public interface IDesignsApi
     /// Sets the value of a key a contract's pane reads in the pane's scope.
     /// </summary>
     /// <remarks>Until the first value or rows are set, a pane over the contract is in its <c>loading</c> state.</remarks>
+    /// <param name="contract">The contract's full name, <c>&lt;plugin&gt;.&lt;name&gt;</c>, as <see cref="RegisterContract"/> returned it.</param>
     /// <param name="value">The value as a condition compares it, where null is read as an empty string.</param>
     /// <returns>False for a contract the plugin did not register or a key it does not declare in the pane's scope.</returns>
     bool SetValue(string contract, string key, string value);
@@ -50,6 +51,7 @@ public interface IDesignsApi
     /// <summary>
     /// Replaces the rows of a contract's source.
     /// </summary>
+    /// <param name="contract">The contract's full name, <c>&lt;plugin&gt;.&lt;name&gt;</c>, as <see cref="RegisterContract"/> returned it.</param>
     /// <param name="rows">Each row's values by key, where a key the source does not declare is ignored.</param>
     /// <returns>False for a contract the plugin did not register or a source it does not declare.</returns>
     bool SetRows(string contract, string source, IReadOnlyList<IReadOnlyDictionary<string, string>> rows);
@@ -57,6 +59,7 @@ public interface IDesignsApi
     /// <summary>
     /// Puts a contract's panes in their <c>failed</c> state until the next value or rows are set.
     /// </summary>
+    /// <param name="contract">The contract's full name, <c>&lt;plugin&gt;.&lt;name&gt;</c>, as <see cref="RegisterContract"/> returned it.</param>
     /// <returns>False for a contract the plugin did not register.</returns>
     bool ReportFailed(string contract);
 }

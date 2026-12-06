@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using NeoRadar.PluginSdk.Rendering;
 
@@ -14,12 +12,12 @@ public sealed class ShapeBuilder : PartBuilder<ShapeBuilder>
     /// Creates a builder for a part with an id, or none.
     /// </summary>
     public ShapeBuilder(string? id = null)
-        : base("shape", id, isStateBlock: false)
+        : base("shape", id)
     {
     }
 
     private ShapeBuilder()
-        : base("shape", null, isStateBlock: true)
+        : base("shape", null)
     {
     }
 
@@ -57,7 +55,6 @@ public sealed class ShapeBuilder : PartBuilder<ShapeBuilder>
     /// Sets the paint inside the shape, a colour as a design writes it.
     /// </summary>
     public ShapeBuilder ShapeFill(string colour) => ShapeFill(new WrittenPaint.Colour(PartValue<RgbaColor>.Of(colour)));
-
 
     private protected override ShapeBuilder NewStateBlock() => new();
 

@@ -23,6 +23,8 @@ internal static class WritePaneSubmission
     private const string NoneWord = "none";
     private const string IconPrefix = "icon:";
     private const string KeyPrefix = "key:";
+    private const string AltitudeMode = "altitude";
+    private const string FlightLevelMode = "flightLevel";
     private const string SavedWord = "saved";
     private const string PointerWord = "pointer";
     private const string UnderPrefix = "under:";
@@ -30,6 +32,9 @@ internal static class WritePaneSubmission
     private const string DevicePixelSuffix = "px";
     private const string ZeroAdvanceSuffix = "ch";
     private const int DefaultHatchAngle = 45;
+
+    // Past this many parts deep the client refuses the pane whole; a part held inside itself stops here too.
+    private const int DeepestPart = 64;
 
     private static readonly string[] s_ownMembers = ["layout", "overflow", "source", "pane", "part"];
 
@@ -114,10 +119,13 @@ internal static class WritePaneSubmission
         switch (token)
         {
             case TokenValue.Number number:
-                writer.WriteNumberValue(number.Value);
+                Fixed(writer, number.Value, plain: false);
                 break;
             case TokenValue.Text text:
                 writer.WriteStringValue(text.Value);
+                break;
+            case TokenValue.Channels channels when !IsFinite(channels.Value):
+                Refused(writer, Number(double.NaN), plain: false);
                 break;
             case TokenValue.Channels channels:
                 writer.WriteStartArray();
@@ -214,8 +222,14 @@ internal static class WritePaneSubmission
     }
 
     // A part's block first, then its own members, styles, states, events, values in call order, state blocks, children and roles.
-    private static void Body(Utf8JsonWriter writer, RecordedPart part, bool isPart)
+    private static void Body(Utf8JsonWriter writer, RecordedPart part, bool isPart, int depth = 0)
     {
+        if (depth > DeepestPart)
+        {
+            writer.WriteStringValue($"not written: parts nested deeper than {DeepestPart}");
+            return;
+        }
+
         writer.WriteStartObject();
         if (isPart)
         {
@@ -223,11 +237,11 @@ internal static class WritePaneSubmission
             else writer.WriteString(part.Block, part.Id);
         }
 
-        Members(writer, part);
+        Members(writer, part, depth);
         writer.WriteEndObject();
     }
 
-    private static void Members(Utf8JsonWriter writer, RecordedPart part)
+    private static void Members(Utf8JsonWriter writer, RecordedPart part, int depth = 0)
     {
         foreach (string own in s_ownMembers)
         {
@@ -258,7 +272,7 @@ internal static class WritePaneSubmission
                 string name = on.Key switch
                 {
                     DesignEvent.Named named => named.Name,
-                    DesignEvent.KeyPress key => KeyPrefix + key.Key,
+                    DesignEvent.KeyPress key => KeyPrefix + (Enum.IsDefined(key.Key) ? key.Key.ToString() : Undefined(key.Key)),
                     _ => throw new ArgumentOutOfRangeException(nameof(part), on.Key, "No such event."),
                 };
                 writer.WriteString(name, on.Value);
@@ -277,7 +291,7 @@ internal static class WritePaneSubmission
         {
             writer.WriteStartArray("when");
             foreach (KeyValuePair<RecordedTest, RecordedPart> block in part.Blocks)
-                When(writer, block.Key, block.Value);
+                When(writer, block.Key, block.Value, depth);
             writer.WriteEndArray();
         }
 
@@ -286,7 +300,7 @@ internal static class WritePaneSubmission
         {
             writer.WriteStartArray("children");
             foreach (RecordedPart child in children)
-                Body(writer, child, isPart: true);
+                Body(writer, child, isPart: true, depth + 1);
             writer.WriteEndArray();
         }
 
@@ -295,7 +309,7 @@ internal static class WritePaneSubmission
             foreach (KeyValuePair<string, RecordedPart> held in part.Roles.Where(held => held.Key == role))
             {
                 writer.WritePropertyName(role);
-                Body(writer, held.Value, isPart: true);
+                Body(writer, held.Value, isPart: true, depth + 1);
             }
         }
     }
@@ -323,13 +337,13 @@ internal static class WritePaneSubmission
         }
     }
 
-    private static void When(Utf8JsonWriter writer, RecordedTest test, RecordedPart block)
+    private static void When(Utf8JsonWriter writer, RecordedTest test, RecordedPart block, int depth)
     {
         writer.WriteStartObject();
         if (test.BuiltIn is DesignState state) writer.WriteString("state", state.Name);
         else writer.WriteString("authorState", test.AuthorState);
         if (test.Ancestor is string ancestor) writer.WriteString("ancestorId", ancestor);
-        Members(writer, block);
+        Members(writer, block, depth + 1);
         writer.WriteEndObject();
     }
 
@@ -449,8 +463,10 @@ internal static class WritePaneSubmission
                 writer.WriteStartObject();
                 writer.WritePropertyName("image");
                 Single(writer, image.AssetPath);
-                Unless(writer, "fit", image.Fit, PaintImageFit.Contain);
-                Unless(writer, "sampling", image.Sampling, ImageSampling.Nearest);
+                writer.WritePropertyName("fit");
+                Single(writer, image.Fit);
+                writer.WritePropertyName("sampling");
+                Single(writer, image.Sampling);
                 writer.WriteEndObject();
                 return;
         }
@@ -540,12 +556,17 @@ internal static class WritePaneSubmission
     {
         writer.WriteStartObject();
         writer.WriteString("itemName", item.ItemName);
-        Text(writer, "value", item.Value);
-        Text(writer, "placeholder", item.Placeholder);
-        Text(writer, "prefix", item.Prefix);
-        Text(writer, "suffix", item.Suffix);
-        Text(writer, "truncate", item.Truncate);
-        Text(writer, "format", item.Format);
+        Field(writer, "value", item.Value);
+        Field(writer, "placeholder", item.Placeholder);
+        Field(writer, "prefix", item.Prefix);
+        Field(writer, "suffix", item.Suffix);
+        Field(writer, "truncate", item.Truncate);
+        if (item.Format is TagItemFormat format)
+        {
+            writer.WritePropertyName("format");
+            Format(writer, format);
+        }
+
         if (item.Mapping is IReadOnlyDictionary<string, string> mapping)
         {
             writer.WriteStartObject("mapping");
@@ -554,29 +575,34 @@ internal static class WritePaneSubmission
             writer.WriteEndObject();
         }
 
-        Text(writer, "padWithZeroLeft", item.PadWithZeroLeft);
-        Text(writer, "padWithZeroRight", item.PadWithZeroRight);
-        Text(writer, "fontSize", item.FontSize);
-        Text(writer, "fontWeight", item.FontWeight);
-        Text(writer, "textWeight", item.TextWeight);
-        Text(writer, "textSharpness", item.TextSharpness);
+        Field(writer, "padWithZeroLeft", item.PadWithZeroLeft);
+        Field(writer, "padWithZeroRight", item.PadWithZeroRight);
+        Field(writer, "fontSize", item.FontSize);
+        Field(writer, "fontWeight", item.FontWeight);
+        Field(writer, "textWeight", item.TextWeight);
+        Field(writer, "textSharpness", item.TextSharpness);
         Text(writer, "toggleGroup", item.ToggleGroup);
-        Text(writer, "fontFamily", item.FontFamily);
+        Field(writer, "fontFamily", item.FontFamily);
         Text(writer, "textAlign", item.TextAlign);
-        Text(writer, "lineHeight", item.LineHeight);
-        Text(writer, "color", item.Color);
-        Text(writer, "backgroundColor", item.BackgroundColor);
-        Text(writer, "blinkColor", item.BlinkColor);
-        Text(writer, "backgroundBlinkColor", item.BackgroundBlinkColor);
+        Field(writer, "lineHeight", item.LineHeight);
+        Field(writer, "color", item.Color);
+        Field(writer, "backgroundColor", item.BackgroundColor);
+        Field(writer, "blinkColor", item.BlinkColor);
+        Field(writer, "backgroundBlinkColor", item.BackgroundBlinkColor);
         if (item.ApplyWhen is Condition applyWhen)
         {
             writer.WritePropertyName("applyWhen");
             ConditionValue(writer, applyWhen);
         }
 
-        Text(writer, "padding", item.Padding);
+        if (item.Padding is Edges padding)
+        {
+            writer.WritePropertyName("padding");
+            TagItemPadding(writer, padding);
+        }
+
         if (!item.SeparatorBefore) writer.WriteBoolean("separatorBefore", false);
-        Text(writer, "showPlusMinus", item.ShowPlusMinus);
+        Field(writer, "showPlusMinus", item.ShowPlusMinus);
         Text(writer, "leftClick", item.LeftClick);
         Text(writer, "rightClick", item.RightClick);
         Text(writer, "doubleClick", item.DoubleClick);
@@ -585,7 +611,89 @@ internal static class WritePaneSubmission
         writer.WriteEndObject();
     }
 
-    // Written as given, compacted; text that is not JSON is sent as a string, which the client tells as no condition.
+    private static void Field(Utf8JsonWriter writer, string name, TagItemValue? value)
+    {
+        if (value is null) return;
+
+        writer.WritePropertyName(name);
+        switch (value)
+        {
+            case TagItemValue.Number number:
+                Fixed(writer, number.Value, plain: false);
+                return;
+            case TagItemValue.Numbers numbers when !numbers.Values.All(double.IsFinite):
+                Refused(writer, Number(double.NaN), plain: false);
+                return;
+            case TagItemValue.Numbers numbers:
+                writer.WriteStartArray();
+                foreach (double number in numbers.Values)
+                    writer.WriteNumberValue(number);
+                writer.WriteEndArray();
+                return;
+            case TagItemValue.Text text:
+                writer.WriteStringValue(text.Written);
+                return;
+            case TagItemValue.InTurn inTurn:
+                writer.WriteStartArray();
+                foreach (string? entry in inTurn.Entries)
+                {
+                    if (entry is null) writer.WriteNullValue();
+                    else writer.WriteStringValue(entry);
+                }
+
+                writer.WriteEndArray();
+                return;
+        }
+    }
+
+    private static void Format(Utf8JsonWriter writer, TagItemFormat format)
+    {
+        switch (format)
+        {
+            case TagItemFormat.Altitude:
+                writer.WriteStringValue(AltitudeMode);
+                return;
+            case TagItemFormat.FlightLevel:
+                writer.WriteStringValue(FlightLevelMode);
+                return;
+            case TagItemFormat.Inline inline:
+                writer.WriteStartObject();
+                Band(writer, "belowTransition", inline.Format.BelowTransition);
+                Band(writer, "aboveTransition", inline.Format.AboveTransition);
+                writer.WriteEndObject();
+                return;
+        }
+    }
+
+    private static void Band(Utf8JsonWriter writer, string name, AltitudeFormatBand? band)
+    {
+        if (band is null) return;
+
+        writer.WriteStartObject(name);
+        Text(writer, "prefix", band.Prefix);
+        Text(writer, "suffix", band.Suffix);
+        if (band.Digits is int digits) writer.WriteNumber("digits", digits);
+        writer.WriteEndObject();
+    }
+
+    // One number, [vertical, horizontal] or [top, right, bottom, left], as the client's tag item reads its padding.
+    private static void TagItemPadding(Utf8JsonWriter writer, Edges padding)
+    {
+        if (padding.Top == padding.Bottom && padding.Right == padding.Left && padding.Top != padding.Right
+            && double.IsFinite(padding.Top) && double.IsFinite(padding.Right))
+        {
+            writer.WriteStartArray();
+            writer.WriteNumberValue(padding.Top);
+            writer.WriteNumberValue(padding.Right);
+            writer.WriteEndArray();
+            return;
+        }
+
+        Numbers(writer, plain: false, padding.Top, padding.Right, padding.Bottom, padding.Left);
+    }
+
+    // Written as given, compacted. Text that is not JSON goes as a JSON string, which the client reads as a file's string
+    // condition is read: a reference to a key or a named rule.
     private static void ConditionValue(Utf8JsonWriter writer, Condition condition)
     {
         if (condition.Json is not string json)
@@ -722,14 +830,26 @@ internal static class WritePaneSubmission
             case int whole:
                 writer.WriteNumberValue(whole);
                 return;
+            case double number when !double.IsFinite(number):
+                Refused(writer, Number(number), plain);
+                return;
             case double number:
                 writer.WriteNumberValue(number);
+                return;
+            case Length length when !double.IsFinite(length.Value):
+                Refused(writer, Number(length.Value), plain);
                 return;
             case Length length when length.Unit == LengthUnit.Dip:
                 writer.WriteNumberValue(length.Value);
                 return;
+            case Length { Unit: LengthUnit.DevicePixel } length:
+                Marked(writer, Number(length.Value) + DevicePixelSuffix, plain);
+                return;
+            case Length { Unit: LengthUnit.ZeroAdvance } length:
+                Marked(writer, Number(length.Value) + ZeroAdvanceSuffix, plain);
+                return;
             case Length length:
-                Marked(writer, Number(length.Value) + (length.Unit == LengthUnit.DevicePixel ? DevicePixelSuffix : ZeroAdvanceSuffix), plain);
+                Refused(writer, Undefined(length.Unit), plain);
                 return;
             case PartSize.Exact exact:
                 Fixed(writer, exact.Length, plain);
@@ -741,10 +861,13 @@ internal static class WritePaneSubmission
                 Marked(writer, fill.Weight == 1 ? FillWord : WeightedFillPrefix + fill.Weight.ToString(CultureInfo.InvariantCulture), plain);
                 return;
             case Edges edges:
-                Numbers(writer, edges.Top, edges.Right, edges.Bottom, edges.Left);
+                Numbers(writer, plain, edges.Top, edges.Right, edges.Bottom, edges.Left);
                 return;
             case Corners corners:
-                Numbers(writer, corners.TopLeft, corners.TopRight, corners.BottomRight, corners.BottomLeft);
+                Numbers(writer, plain, corners.TopLeft, corners.TopRight, corners.BottomRight, corners.BottomLeft);
+                return;
+            case RgbaColor colour when !IsFinite(colour):
+                Refused(writer, Number(double.NaN), plain);
                 return;
             case RgbaColor colour:
                 Marked(writer, Hex(colour), plain);
@@ -765,7 +888,7 @@ internal static class WritePaneSubmission
                 Marked(writer, GridWord, plain);
                 return;
             case TextSpacing.Extra extra:
-                writer.WriteNumberValue(extra.Dip);
+                Fixed(writer, extra.Dip, plain);
                 return;
             case ImageSource.Asset asset:
                 Marked(writer, asset.Path, plain);
@@ -794,6 +917,9 @@ internal static class WritePaneSubmission
             case Enum word when WireWords.Spell(word) is string spelt:
                 Marked(writer, spelt, plain);
                 return;
+            case Enum word:
+                Refused(writer, Undefined(word), plain);
+                return;
             default:
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Not a value a design writes.");
         }
@@ -812,9 +938,24 @@ internal static class WritePaneSubmission
         writer.WriteEndObject();
     }
 
-    // One number where all four are equal, else all four.
-    private static void Numbers(Utf8JsonWriter writer, double first, double second, double third, double fourth)
+    // A value the client cannot read, written so that it refuses that value alone and tells it.
+    private static void Refused(Utf8JsonWriter writer, string text, bool plain) => Marked(writer, text, plain);
+
+    // A word that is no member of its set, named so that no set reads it.
+    private static string Undefined(Enum word) => $"{word.GetType().Name} {Convert.ToInt64(word, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture)}";
+
+    private static bool IsFinite(RgbaColor colour)
+        => float.IsFinite(colour.R) && float.IsFinite(colour.G) && float.IsFinite(colour.B) && float.IsFinite(colour.A);
+
+    // One number where all four are equal, else all four; one not finite refuses the whole value.
+    private static void Numbers(Utf8JsonWriter writer, bool plain, double first, double second, double third, double fourth)
     {
+        if (!double.IsFinite(first) || !double.IsFinite(second) || !double.IsFinite(third) || !double.IsFinite(fourth))
+        {
+            Refused(writer, Number(double.NaN), plain);
+            return;
+        }
+
         if (first == second && second == third && third == fourth)
         {
             writer.WriteNumberValue(first);

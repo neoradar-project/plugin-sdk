@@ -1,0 +1,52 @@
+using System.Text;
+using NeoRadar.PluginSdk.Designs;
+using Xunit;
+
+namespace NeoRadar.PluginSdk.Tests.Designs.Wire;
+
+// The client unsets one bad value with a finding, so the pane is written whole with that value in a form it refuses.
+public sealed class RecordNeverThrowsTests
+{
+    [Fact]
+    public void NonFiniteNumber_IsWrittenAsTextTheClientRefuses_NotThrown()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
+            .Opacity(double.PositiveInfinity)
+            .Token("gap", double.NaN)
+            .Root(new BoxBuilder("b").Width(40).Opacity(double.NaN).Padding(new Edges(1, double.NaN, 1, 1)));
+
+        string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
+
+        Assert.Equal(
+            "{\"reference\":\"list\",\"tokens\":{\"gap\":{\"=\":\"NaN\"}},\"frame\":{\"opacity\":\"Infinity\"},"
+            + "\"root\":{\"box\":\"b\",\"width\":40,\"opacity\":{\"=\":\"NaN\"},\"padding\":{\"=\":\"NaN\"}}}",
+            json);
+    }
+
+    [Fact]
+    public void UndefinedWord_IsWrittenAsTextTheClientRefuses_NotThrown()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
+            .Kind((FrameKind)99)
+            .Root(new TextBuilder("t").Weight((TextWeight)99).Content("x").Event(new DesignEvent.KeyPress((DesignKey)999), "pane:close"));
+
+        string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
+
+        Assert.Equal(
+            "{\"reference\":\"list\",\"frame\":{\"kind\":\"FrameKind 99\"},"
+            + "\"root\":{\"text\":\"t\",\"events\":{\"key:DesignKey 999\":\"pane:close\"},\"weight\":{\"=\":\"TextWeight 99\"},\"content\":\"x\"}}",
+            json);
+    }
+
+    // A part held inside itself is written to a depth the client refuses whole, never followed for ever.
+    [Fact]
+    public void PartHeldInsideItself_IsWrittenToAFiniteDepth_NotFollowedForEver()
+    {
+        BoxBuilder box = new("loop");
+        box.Children(box);
+
+        string json = Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(box).Record().Json.Span);
+
+        Assert.Contains("\"not written: parts nested deeper than 64\"", json);
+    }
+}

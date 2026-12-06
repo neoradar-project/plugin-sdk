@@ -42,9 +42,9 @@ public sealed class GoldenWireTests
         Assert.Equal(image, recorded.Assets["assets/close.png"].ToArray());
     }
 
-    // An image paint at its defaults leaves them for the client to fill.
+    // A paint's fit and sampling have no default: the client's reader takes all three, at contain and nearest as at any other.
     [Fact]
-    public void ImagePaint_AtItsDefaults_WritesOnlyItsImage()
+    public void ImagePaint_AtContainAndNearest_IsNotDropped()
     {
         PaneBuilder pane = new PaneBuilder(new PaneReference("list"))
             .Root(new BoxBuilder("face").Fill(new WrittenPaint.Image("assets/face.png", PaintImageFit.Contain, ImageSampling.Nearest))
@@ -52,7 +52,7 @@ public sealed class GoldenWireTests
 
         string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
 
-        Assert.Contains("\"fill\":[{\"image\":\"assets/face.png\"}]", json);
+        Assert.Contains("\"fill\":[{\"image\":\"assets/face.png\",\"fit\":{\"=\":\"contain\"},\"sampling\":{\"=\":\"nearest\"}}]", json);
         Assert.Contains("\"fill\":[{\"image\":\"assets/face.png\",\"fit\":{\"=\":\"cover\"},\"sampling\":{\"=\":\"smooth\"}}]", json);
     }
 
@@ -69,13 +69,13 @@ public sealed class GoldenWireTests
                 .Height(new PartSize.Exact(new Length(3, LengthUnit.DevicePixel)))
                 .Padding(new Edges(1, 2, 1, 2))
                 .Content(PartValue<string>.OfFirst("&a", "&b"))
-                .Event(new DesignEvent.KeyPress("Escape"), "pane:close"));
+                .Event(new DesignEvent.KeyPress(DesignKey.VcEscape), "pane:close"));
 
         string json = Encoding.UTF8.GetString(pane.Record().Json.Span);
 
         Assert.Equal(
             "{\"reference\":\"list\",\"contract\":\"notes\",\"frame\":{\"width\":\"fill:2\",\"place\":{\"at\":\"screen:topRight\",\"offset\":[4,-2]}},"
-            + "\"root\":{\"text\":\"t\",\"events\":{\"key:Escape\":\"pane:close\"},\"size\":12,\"color\":{\"=\":\"#80123456\"},\"width\":{\"=\":\"fit\"},"
+            + "\"root\":{\"text\":\"t\",\"events\":{\"key:VcEscape\":\"pane:close\"},\"size\":12,\"color\":{\"=\":\"#80123456\"},\"width\":{\"=\":\"fit\"},"
             + "\"height\":{\"=\":\"3px\"},\"padding\":[1,2,1,2],\"content\":[\"&a\",\"&b\"]}}",
             json);
     }

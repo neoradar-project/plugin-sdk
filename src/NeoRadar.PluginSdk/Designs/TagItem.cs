@@ -5,7 +5,7 @@ namespace NeoRadar.PluginSdk.Designs;
 /// <summary>
 /// Represents a list cell's item written in full, as a package's tag item is.
 /// </summary>
-/// <remarks>Each text field is written as the package writes it: a key, a token, a rule or text.</remarks>
+/// <remarks>Each field takes the forms a package's labels file gives it.</remarks>
 public sealed record TagItem
 {
     /// <summary>
@@ -16,32 +16,32 @@ public sealed record TagItem
     /// <summary>
     /// Gets the value shown, as a design writes it.
     /// </summary>
-    public string? Value { get; init; }
+    public TagItemValue? Value { get; init; }
 
     /// <summary>
     /// Gets what is shown while the value reads empty.
     /// </summary>
-    public string? Placeholder { get; init; }
+    public TagItemValue? Placeholder { get; init; }
 
     /// <summary>
     /// Gets the text before the value.
     /// </summary>
-    public string? Prefix { get; init; }
+    public TagItemValue? Prefix { get; init; }
 
     /// <summary>
     /// Gets the text after the value.
     /// </summary>
-    public string? Suffix { get; init; }
+    public TagItemValue? Suffix { get; init; }
 
     /// <summary>
     /// Gets the most characters shown.
     /// </summary>
-    public string? Truncate { get; init; }
+    public TagItemValue? Truncate { get; init; }
 
     /// <summary>
     /// Gets the format the value is shown in.
     /// </summary>
-    public string? Format { get; init; }
+    public TagItemFormat? Format { get; init; }
 
     /// <summary>
     /// Gets the text shown for each value.
@@ -51,32 +51,32 @@ public sealed record TagItem
     /// <summary>
     /// Gets the width the value is padded to with zeros on the left.
     /// </summary>
-    public string? PadWithZeroLeft { get; init; }
+    public TagItemValue? PadWithZeroLeft { get; init; }
 
     /// <summary>
     /// Gets the width the value is padded to with zeros on the right.
     /// </summary>
-    public string? PadWithZeroRight { get; init; }
+    public TagItemValue? PadWithZeroRight { get; init; }
 
     /// <summary>
     /// Gets the size of the text.
     /// </summary>
-    public string? FontSize { get; init; }
+    public TagItemValue? FontSize { get; init; }
 
     /// <summary>
     /// Gets the weight of the text.
     /// </summary>
-    public string? FontWeight { get; init; }
+    public TagItemValue? FontWeight { get; init; }
 
     /// <summary>
     /// Gets the extra weight of the text.
     /// </summary>
-    public string? TextWeight { get; init; }
+    public TagItemValue? TextWeight { get; init; }
 
     /// <summary>
     /// Gets the sharpness of the text.
     /// </summary>
-    public string? TextSharpness { get; init; }
+    public TagItemValue? TextSharpness { get; init; }
 
     /// <summary>
     /// Gets the group of tag items toggled together.
@@ -86,7 +86,7 @@ public sealed record TagItem
     /// <summary>
     /// Gets the face of the text.
     /// </summary>
-    public string? FontFamily { get; init; }
+    public TagItemValue? FontFamily { get; init; }
 
     /// <summary>
     /// Gets the alignment of the text.
@@ -96,27 +96,27 @@ public sealed record TagItem
     /// <summary>
     /// Gets the height of the line.
     /// </summary>
-    public string? LineHeight { get; init; }
+    public TagItemValue? LineHeight { get; init; }
 
     /// <summary>
     /// Gets the colour of the text.
     /// </summary>
-    public string? Color { get; init; }
+    public TagItemValue? Color { get; init; }
 
     /// <summary>
     /// Gets the colour behind the text.
     /// </summary>
-    public string? BackgroundColor { get; init; }
+    public TagItemValue? BackgroundColor { get; init; }
 
     /// <summary>
     /// Gets the colour of the text in the blink's other phase.
     /// </summary>
-    public string? BlinkColor { get; init; }
+    public TagItemValue? BlinkColor { get; init; }
 
     /// <summary>
     /// Gets the colour behind the text in the blink's other phase.
     /// </summary>
-    public string? BackgroundBlinkColor { get; init; }
+    public TagItemValue? BackgroundBlinkColor { get; init; }
 
     /// <summary>
     /// Gets the condition under which the item is drawn.
@@ -126,7 +126,7 @@ public sealed record TagItem
     /// <summary>
     /// Gets the room around the text.
     /// </summary>
-    public string? Padding { get; init; }
+    public Edges? Padding { get; init; }
 
     /// <summary>
     /// Gets whether a separator is drawn before the item.
@@ -136,7 +136,7 @@ public sealed record TagItem
     /// <summary>
     /// Gets whether a number shows its sign.
     /// </summary>
-    public string? ShowPlusMinus { get; init; }
+    public TagItemValue? ShowPlusMinus { get; init; }
 
     /// <summary>
     /// Gets the action a left click runs.
