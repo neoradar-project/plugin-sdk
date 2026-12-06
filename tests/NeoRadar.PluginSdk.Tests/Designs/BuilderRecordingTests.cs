@@ -91,6 +91,18 @@ public sealed class BuilderRecordingTests
         Assert.Contains("{\"text\":\"a\",\"slot\":\"9bad\"}", json);
     }
 
+    // A slot nothing fills is still a call the client checks the name of, so it is written as the slot alone.
+    [Fact]
+    public void Fill_WithNothing_IsWrittenAsTheSlotAlone_AndHasNoId()
+    {
+        PartBuilder? empty = new SlotBuilder("9bad").Fill(null);
+
+        Assert.NotNull(empty);
+        Assert.Null(empty.Id);
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(empty, new TextBuilder("a"))).Record().Json.Span);
+        Assert.Contains("\"children\":[{\"slot\":\"9bad\"},{\"text\":\"a\"}]", json);
+    }
+
     // A gap of one value is written as one, so the client checks it once and, refused, leaves it unset rather than 0.
     [Fact]
     public void Gap_OfOneValue_IsWrittenAsOne_AndOfTwoAsAPair()

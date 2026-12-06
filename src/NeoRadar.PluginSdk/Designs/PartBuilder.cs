@@ -7,9 +7,14 @@ namespace NeoRadar.PluginSdk.Designs;
 public abstract class PartBuilder
 {
     private protected PartBuilder(string block, string? id)
+        : this(new RecordedPart(block, id), id)
+    {
+    }
+
+    private protected PartBuilder(RecordedPart recorded, string? id)
     {
         Id = id;
-        Recorded = new RecordedPart(block, id);
+        Recorded = recorded;
     }
 
     /// <summary>

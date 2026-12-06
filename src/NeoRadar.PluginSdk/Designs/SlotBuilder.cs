@@ -12,12 +12,17 @@ public sealed class SlotBuilder(string? name = null)
     public string Name { get; } = name ?? "content";
 
     /// <summary>
-    /// Returns the part that fills the slot: the one given, else the default content, else none.
+    /// Returns the part that fills the slot: the one given, else the default content, else an empty fill the client draws nothing for.
     /// </summary>
+    /// <remarks>An empty fill still carries the slot's name, so the client checks the name as it does any slot's.</remarks>
     public PartBuilder? Fill(PartBuilder? given, PartBuilder? defaultContent = null)
     {
         PartBuilder? fills = given ?? defaultContent;
-        fills?.Recorded.Slots.Add(Name);
+        if (fills is null) return new Unfilled(Name);
+
+        fills.Recorded.Slots.Add(Name);
         return fills;
     }
+
+    private sealed class Unfilled(string slot) : PartBuilder(new RecordedPart("slot", slot), null);
 }
