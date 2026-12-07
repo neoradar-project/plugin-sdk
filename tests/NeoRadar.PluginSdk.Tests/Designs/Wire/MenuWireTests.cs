@@ -50,6 +50,17 @@ public sealed class MenuWireTests
             Encoding.UTF8.GetString(pane.Record().Json.Span));
     }
 
+    [Fact]
+    public void AChatChannelsEntry_WritesItsSection_AndItsActionOverTheRowsValue()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("bar", "main"))
+            .Menus(new MenuBuilder("channels").Generated(MenuSections.ChatChannels, "selectChatChannel:&entryValue"));
+
+        Assert.Equal(
+            "{\"reference\":\"bar:main\",\"menus\":{\"channels\":{\"entries\":[{\"generated\":\"chatChannels\",\"action\":\"selectChatChannel:&entryValue\"}]}}}",
+            Encoding.UTF8.GetString(pane.Record().Json.Span));
+    }
+
     // Nothing is checked here: a name the client refuses still crosses, so the client's finding names it.
     [Fact]
     public void ReservedMenuName_AndUnknownSection_StillCross()

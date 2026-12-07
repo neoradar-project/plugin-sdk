@@ -1404,6 +1404,7 @@ NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Submenu(string menu, string? label = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Value(string value, string reference, string? label = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: string Name { get; }
+NeoRadar.PluginSdk.Designs.MenuSections :: const string ChatChannels = "chatChannels"
 NeoRadar.PluginSdk.Designs.MenuSections :: const string Insets = "insets"
 NeoRadar.PluginSdk.Designs.MenuSections :: const string Lists = "lists"
 NeoRadar.PluginSdk.Designs.MenuSections :: const string PackageProfiles = "packageProfiles"

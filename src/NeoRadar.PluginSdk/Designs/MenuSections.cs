@@ -41,4 +41,13 @@ public static class MenuSections
     /// <c>profileIsMain</c> and <c>profileIsRelated</c>, each flag <c>1</c> or <c>0</c>. A related profile is one the main profile
     /// opens with it, which is every open profile but the main.</remarks>
     public const string PackageProfiles = "packageProfiles";
+
+    /// <summary>
+    /// Gets the section of the chat's channels: All first, then the channels in the chat window's tab order, each row's value
+    /// the channel's id, running <c>selectChatChannel</c> for it.
+    /// </summary>
+    /// <remarks>A row reads <c>chatChannelName</c>, <c>chatChannelKind</c>, <c>chatChannelUnreadCount</c>, <c>chatChannelIsUnread</c>
+    /// and <c>chatChannelIsSelected</c>, each flag <c>1</c> or <c>0</c>. All's id is <c>*ALL</c>, its kind <c>all</c>, and its
+    /// unread count that of every channel.</remarks>
+    public const string ChatChannels = "chatChannels";
 }
