@@ -76,7 +76,14 @@ internal static class ShowcaseTitleRows
             .Event(DesignVocabulary.Events.LeftClick, action);
 
     // One key per profile of the package: an open profile's key switches to its tab, a closed one opens it, and the active one is lit.
-    private static RepeatBuilder ProfileKeys()
+    // A package can hold hundreds of profiles, so the keys scroll and the caption keeps its place at the end.
+    private static ScrollBuilder ProfileKeys()
+        => new ScrollBuilder("profileKeysScroll")
+            .Axis(ScrollAxis.Horizontal)
+            .Width(new PartSize.Fill())
+            .Children(ProfileKeyRow());
+
+    private static RepeatBuilder ProfileKeyRow()
         => new RepeatBuilder("profileKeys")
             .Source(PackageProfiles)
             .Direction(RepeatDirection.Row)

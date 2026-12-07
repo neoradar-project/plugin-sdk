@@ -27,13 +27,13 @@ internal sealed class BuiltPaneFeature : IFeature
     }
 
     /// <summary>The name of the theme whose bar draws its own profile keys and caption buttons.</summary>
-    public const string CaptionThemeName = "Showcase Caption";
+    public const string CaptionThemeName = "ShowcaseCaption";
 
     /// <summary>The name of the theme whose bar places the client's compact caption.</summary>
-    public const string CompactThemeName = "Showcase Compact";
+    public const string CompactThemeName = "ShowcaseCompact";
 
     /// <summary>The name of the theme whose bar has no caption, so the client keeps its own above it.</summary>
-    public const string BareThemeName = "Showcase Bare";
+    public const string BareThemeName = "ShowcaseBare";
 
     public string ThemeId { get; private set; } = string.Empty;
 
