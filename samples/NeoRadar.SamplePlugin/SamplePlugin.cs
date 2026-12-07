@@ -165,6 +165,8 @@ public sealed class SamplePlugin : BasePlugin
 
     public override void OnActiveProfileChanged(ActiveProfileChangedEvent evt) => _features?.OnActiveProfileChanged(evt);
 
+    public override void OnProfilesChanged(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent evt) => _features?.OnProfilesChanged(evt);
+
     public override void OnTimer(TimerEvent evt) => _features?.OnTimer(evt);
 
     public override void OnMenuItemClicked(MenuItemClickedEvent evt) => _features?.OnMenuItemClicked(evt);
