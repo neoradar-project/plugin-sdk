@@ -58,6 +58,7 @@ internal sealed class FakeCoreApi : ICoreApi
     public FakeGeographyApi GeographyFake { get; } = new();
     public FakeWeatherApi WeatherFake { get; } = new();
     public FakeDesignsApi DesignsFake { get; } = new();
+    public FakeProfilesApi ProfilesFake { get; } = new();
 
     public IPackageApi Package => PackageFake;
     public IAircraftApi Aircraft => AircraftFake;
@@ -86,4 +87,5 @@ internal sealed class FakeCoreApi : ICoreApi
     public IGeographyApi Geography => GeographyFake;
     public IWeatherApi Weather => WeatherFake;
     public IDesignsApi Designs => DesignsFake;
+    public NeoRadar.PluginSdk.Profiles.IProfilesApi Profiles => ProfilesFake;
 }

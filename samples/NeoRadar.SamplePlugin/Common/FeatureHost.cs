@@ -275,6 +275,9 @@ internal sealed class FeatureHost
     public void OnActiveProfileChanged(ActiveProfileChangedEvent evt)
         => Dispatch(_profileHandlers, nameof(OnActiveProfileChanged), h => h.OnActiveProfileChanged(evt));
 
+    public void OnProfilesChanged(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent evt)
+        => Dispatch(_profileHandlers, nameof(OnProfilesChanged), h => h.OnProfilesChanged(evt));
+
     /// <summary>The tick drives the scheduler first, then the features that watch the clock.</summary>
     public void OnTimer(TimerEvent evt)
     {

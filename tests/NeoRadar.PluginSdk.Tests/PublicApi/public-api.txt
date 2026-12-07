@@ -229,6 +229,7 @@ NeoRadar.PluginSdk.BasePlugin :: virtual void OnMenuItemClicked(NeoRadar.PluginS
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnMetarUpdated(NeoRadar.PluginSdk.Weather.MetarUpdatedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnPositionUpdate(NeoRadar.PluginSdk.Aircraft.PositionUpdateEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnPrivateMessageReceived(NeoRadar.PluginSdk.Chat.PrivateMessageReceivedEvent evt)
+NeoRadar.PluginSdk.BasePlugin :: virtual void OnProfilesChanged(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnRunwayStatusChanged(NeoRadar.PluginSdk.Airport.RunwayStatusChangedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnSelectedAircraftChanged(NeoRadar.PluginSdk.Focus.SelectedAircraftChangedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnServerMessageReceived(NeoRadar.PluginSdk.Chat.ServerMessageReceivedEvent evt)
@@ -2933,6 +2934,7 @@ NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Logger.ILoggerApi Logger { get
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Menu.IMenuApi Menu { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Navdata.INavdataApi Navdata { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Package.IPackageApi Package { get; }
+NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Profiles.IProfilesApi Profiles { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Rendering.IRenderingApi Rendering { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Sector.ISectorApi Sector { get; }
 NeoRadar.PluginSdk.ICoreApi :: NeoRadar.PluginSdk.Settings.ISettingsApi Settings { get; }
@@ -3080,6 +3082,34 @@ NeoRadar.PluginSdk.PluginSdkVersion :: const int Major
 NeoRadar.PluginSdk.PluginSdkVersion :: const int Minor
 NeoRadar.PluginSdk.PluginSdkVersion :: const int Patch
 NeoRadar.PluginSdk.PluginSdkVersion :: static string Current { get; }
+NeoRadar.PluginSdk.Profiles.IProfilesApi :: NeoRadar.PluginSdk.Profiles.PackageProfile? GetMainProfile()
+NeoRadar.PluginSdk.Profiles.IProfilesApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Profiles.PackageProfile> GetProfiles()
+NeoRadar.PluginSdk.Profiles.IProfilesApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Profiles.PackageProfile> GetRelatedProfiles()
+NeoRadar.PluginSdk.Profiles.IProfilesApi :: bool CloseProfile(string id)
+NeoRadar.PluginSdk.Profiles.IProfilesApi :: bool OpenProfile(string id)
+NeoRadar.PluginSdk.Profiles.IProfilesApi :: bool SwitchProfile(string id)
+NeoRadar.PluginSdk.Profiles.PackageProfile :: .ctor(string Id, string Name, string Folder, bool IsOpen, bool IsActive, bool IsMain, bool IsRelated)
+NeoRadar.PluginSdk.Profiles.PackageProfile :: bool Equals(NeoRadar.PluginSdk.Profiles.PackageProfile? other)
+NeoRadar.PluginSdk.Profiles.PackageProfile :: bool IsActive { get; init; }
+NeoRadar.PluginSdk.Profiles.PackageProfile :: bool IsMain { get; init; }
+NeoRadar.PluginSdk.Profiles.PackageProfile :: bool IsOpen { get; init; }
+NeoRadar.PluginSdk.Profiles.PackageProfile :: bool IsRelated { get; init; }
+NeoRadar.PluginSdk.Profiles.PackageProfile :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Profiles.PackageProfile :: override int GetHashCode()
+NeoRadar.PluginSdk.Profiles.PackageProfile :: override string ToString()
+NeoRadar.PluginSdk.Profiles.PackageProfile :: static bool op_Equality(NeoRadar.PluginSdk.Profiles.PackageProfile? left, NeoRadar.PluginSdk.Profiles.PackageProfile? right)
+NeoRadar.PluginSdk.Profiles.PackageProfile :: static bool op_Inequality(NeoRadar.PluginSdk.Profiles.PackageProfile? left, NeoRadar.PluginSdk.Profiles.PackageProfile? right)
+NeoRadar.PluginSdk.Profiles.PackageProfile :: string Folder { get; init; }
+NeoRadar.PluginSdk.Profiles.PackageProfile :: string Id { get; init; }
+NeoRadar.PluginSdk.Profiles.PackageProfile :: string Name { get; init; }
+NeoRadar.PluginSdk.Profiles.PackageProfile :: void Deconstruct(out string Id, out string Name, out string Folder, out bool IsOpen, out bool IsActive, out bool IsMain, out bool IsRelated)
+NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: .ctor()
+NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: bool Equals(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent? other)
+NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: override int GetHashCode()
+NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: override string ToString()
+NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: static bool op_Equality(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent? left, NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent? right)
+NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: static bool op_Inequality(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent? left, NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent? right)
 NeoRadar.PluginSdk.Rendering.BatchInvalidationFrequency :: EveryBatch = 1
 NeoRadar.PluginSdk.Rendering.BatchInvalidationFrequency :: EveryFourthBatch = 4
 NeoRadar.PluginSdk.Rendering.BatchInvalidationFrequency :: EveryOtherBatch = 2
@@ -4074,6 +4104,7 @@ interface NeoRadar.PluginSdk.Logger.ILoggerApi
 interface NeoRadar.PluginSdk.Menu.IMenuApi
 interface NeoRadar.PluginSdk.Navdata.INavdataApi
 interface NeoRadar.PluginSdk.Package.IPackageApi
+interface NeoRadar.PluginSdk.Profiles.IProfilesApi
 interface NeoRadar.PluginSdk.Rendering.IPluginGraphics
 interface NeoRadar.PluginSdk.Rendering.IPluginScreenRenderer
 interface NeoRadar.PluginSdk.Rendering.IRenderingApi
@@ -4248,6 +4279,8 @@ sealed record NeoRadar.PluginSdk.Navdata.AirportInfo : System.IEquatable<NeoRada
 sealed record NeoRadar.PluginSdk.Navdata.NavaidInfo : System.IEquatable<NeoRadar.PluginSdk.Navdata.NavaidInfo>
 sealed record NeoRadar.PluginSdk.Navdata.RunwayInfo : System.IEquatable<NeoRadar.PluginSdk.Navdata.RunwayInfo>
 sealed record NeoRadar.PluginSdk.PluginManifest : System.IEquatable<NeoRadar.PluginSdk.PluginManifest>
+sealed record NeoRadar.PluginSdk.Profiles.PackageProfile : System.IEquatable<NeoRadar.PluginSdk.Profiles.PackageProfile>
+sealed record NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent : System.IEquatable<NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent>
 sealed record NeoRadar.PluginSdk.Rendering.FrameInfo : System.IEquatable<NeoRadar.PluginSdk.Rendering.FrameInfo>
 sealed record NeoRadar.PluginSdk.Rendering.KeyEvent : System.IEquatable<NeoRadar.PluginSdk.Rendering.KeyEvent>
 sealed record NeoRadar.PluginSdk.Rendering.PointerEvent : System.IEquatable<NeoRadar.PluginSdk.Rendering.PointerEvent>

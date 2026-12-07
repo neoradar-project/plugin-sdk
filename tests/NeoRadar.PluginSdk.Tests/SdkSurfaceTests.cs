@@ -80,11 +80,12 @@ public sealed class SdkSurfaceTests
             "Geography",
             "Weather",
             "Designs",
+            "Profiles",
         };
 
         string[] actual = typeof(ICoreApi).GetProperties(Declared).Select(p => p.Name).ToArray();
 
-        Assert.Equal(27, expected.Length);
+        Assert.Equal(28, expected.Length);
         Assert.Equal(
             expected.OrderBy(n => n, StringComparer.Ordinal),
             actual.OrderBy(n => n, StringComparer.Ordinal));
@@ -282,6 +283,26 @@ public sealed class SdkSurfaceTests
         Assert.True(parameters[2].HasDefaultValue);
         Assert.Null(parameters[2].DefaultValue);
     }
+
+    [Fact]
+    public void ProfilesApi_ListsTheProfiles_AndOpensClosesAndSwitchesThem()
+        => Assert.Equal(
+            new[]
+            {
+                "Boolean CloseProfile(String)",
+                "Boolean OpenProfile(String)",
+                "Boolean SwitchProfile(String)",
+                "IReadOnlyList`1 GetProfiles()",
+                "IReadOnlyList`1 GetRelatedProfiles()",
+                "PackageProfile GetMainProfile()",
+            },
+            Signatures(typeof(Profiles.IProfilesApi)));
+
+    [Fact]
+    public void BasePlugin_DeclaresTheProfilesChangedHandler()
+        => Assert.Equal(
+            typeof(Profiles.ProfilesChangedEvent),
+            typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnProfilesChanged))!.GetParameters()[0].ParameterType);
 
     [Fact]
     public void WeatherApi_ExposesMetarQnhAndTransition()
