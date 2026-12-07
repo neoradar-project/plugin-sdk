@@ -109,6 +109,14 @@ internal static class WritePaneSubmission
             writer.WriteEndObject();
         }
 
+        if (pane.RecordedMenus.Count > 0)
+        {
+            writer.WriteStartObject("menus");
+            foreach (MenuBuilder menu in pane.RecordedMenus)
+                Menu(writer, menu);
+            writer.WriteEndObject();
+        }
+
         if (pane.RootPart is RecordedPart root)
         {
             writer.WritePropertyName("root");
@@ -116,6 +124,63 @@ internal static class WritePaneSubmission
         }
 
         writer.WriteEndObject();
+    }
+
+    // A menu's entries in order, each an object whose first member names its kind, as a design file writes them.
+    private static void Menu(Utf8JsonWriter writer, MenuBuilder menu)
+    {
+        writer.WriteStartObject(menu.Name);
+        writer.WriteStartArray("entries");
+        foreach (RecordedMenuEntry entry in menu.Entries)
+        {
+            writer.WriteStartObject();
+            switch (entry)
+            {
+                case RecordedMenuEntry.Action action:
+                    writer.WriteString("action", action.Reference);
+                    Text(writer, "label", action.Label);
+                    Text(writer, "icon", action.Icon);
+                    EntryStates(writer, null, action.IsOn, action.IsEnabled);
+                    break;
+                case RecordedMenuEntry.Separator:
+                    writer.WriteBoolean("separator", true);
+                    break;
+                case RecordedMenuEntry.Header header:
+                    writer.WriteString("header", header.Label);
+                    break;
+                case RecordedMenuEntry.Submenu submenu:
+                    writer.WriteString("submenu", submenu.Menu);
+                    Text(writer, "label", submenu.Label);
+                    break;
+                case RecordedMenuEntry.Generated generated:
+                    writer.WriteString("generated", generated.Section);
+                    Text(writer, "action", generated.Reference);
+                    EntryStates(writer, generated.When, generated.IsOn, generated.IsEnabled);
+                    break;
+                case RecordedMenuEntry.Value value:
+                    writer.WriteString("value", value.Written);
+                    writer.WriteString("action", value.Reference);
+                    Text(writer, "label", value.Label);
+                    EntryStates(writer, null, value.IsOn, value.IsEnabled);
+                    break;
+            }
+
+            writer.WriteEndObject();
+        }
+
+        writer.WriteEndArray();
+        writer.WriteEndObject();
+    }
+
+    private static void EntryStates(Utf8JsonWriter writer, Condition? when, Condition? isOn, Condition? isEnabled)
+    {
+        foreach ((string name, Condition? condition) in new[] { ("when", when), ("isOn", isOn), ("isEnabled", isEnabled) })
+        {
+            if (condition is null) continue;
+
+            writer.WritePropertyName(name);
+            ConditionValue(writer, condition);
+        }
     }
 
     private static void Token(Utf8JsonWriter writer, TokenValue token)

@@ -60,6 +60,8 @@ public sealed class PaneBuilder
 
     internal List<KeyValuePair<string, object>> Frame { get; } = [];
 
+    internal List<MenuBuilder> RecordedMenus { get; } = [];
+
     /// <summary>
     /// Sets the pane's root part.
     /// </summary>
@@ -75,6 +77,16 @@ public sealed class PaneBuilder
     public PaneBuilder Choices(ChoicesBuilder choices)
     {
         RecordedChoices = choices;
+        return this;
+    }
+
+    /// <summary>
+    /// Adds menus the pane's parts open by naming <c>menu:&lt;name&gt;</c>, which go into the theme's set with the pane.
+    /// </summary>
+    /// <remarks>Only a replacement in a theme carries menus; the client ignores those of a pane over the plugin's own contract, with a finding.</remarks>
+    public PaneBuilder Menus(params MenuBuilder[] menus)
+    {
+        RecordedMenus.AddRange(menus);
         return this;
     }
 
