@@ -1396,7 +1396,7 @@ NeoRadar.PluginSdk.Designs.LengthUnit :: Dip = 0
 NeoRadar.PluginSdk.Designs.LengthUnit :: ZeroAdvance = 2
 NeoRadar.PluginSdk.Designs.MenuBuilder :: .ctor(string name)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Action(string reference, string? label = null, string? icon = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
-NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Generated(string section, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Generated(string section, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Header(string label)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Separator()
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Submenu(string menu, string? label = null)

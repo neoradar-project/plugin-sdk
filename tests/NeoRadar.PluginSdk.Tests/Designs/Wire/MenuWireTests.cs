@@ -16,7 +16,7 @@ public sealed class MenuWireTests
             .Menus(
                 new MenuBuilder("profile")
                     .Header("Open")
-                    .Generated(MenuSections.PackageProfiles, "switchProfile:&profileId", when: open, isOn: active)
+                    .Generated(MenuSections.PackageProfiles, "switchProfile:&profileId", when: open, isOn: active, label: "&profileId")
                     .Separator()
                     .Action("showNewProfile", "New Profile")
                     .Action("toggleActiveAirports", icon: "icon:Plane", isEnabled: Condition.Parse("[\"==\",\"connectionState\",\"connected\"]"))
@@ -30,7 +30,7 @@ public sealed class MenuWireTests
             "{\"reference\":\"bar:main\",\"menus\":{"
             + "\"profile\":{\"entries\":["
             + "{\"header\":\"Open\"},"
-            + "{\"generated\":\"packageProfiles\",\"action\":\"switchProfile:&profileId\",\"when\":[\"==\",\"profileIsOpen\",\"1\"],\"isOn\":[\"==\",\"profileIsActive\",\"1\"]},"
+            + "{\"generated\":\"packageProfiles\",\"action\":\"switchProfile:&profileId\",\"label\":\"&profileId\",\"when\":[\"==\",\"profileIsOpen\",\"1\"],\"isOn\":[\"==\",\"profileIsActive\",\"1\"]},"
             + "{\"separator\":true},"
             + "{\"action\":\"showNewProfile\",\"label\":\"New Profile\"},"
             + "{\"action\":\"toggleActiveAirports\",\"icon\":\"icon:Plane\",\"isEnabled\":[\"==\",\"connectionState\",\"connected\"]},"

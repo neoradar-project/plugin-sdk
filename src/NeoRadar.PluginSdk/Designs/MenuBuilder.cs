@@ -32,7 +32,8 @@ public sealed class MenuBuilder
     /// <summary>
     /// Adds an entry that runs a catalogue action, a <c>pane:</c> action of the pane that opened the menu, or opens another menu.
     /// </summary>
-    /// <param name="reference">The action as a part's event names it, such as <c>toggleActiveAirports</c>.</param>
+    /// <param name="reference">The action as a part's event names it, such as <c>toggleActiveAirports</c>; <c>menu:&lt;name&gt;</c>
+    /// opens that menu as a submenu, as <see cref="Submenu"/> does, and its conditions are not read.</param>
     /// <param name="label">The text shown, or a whole <c>&amp;key</c>; null shows the action's title.</param>
     /// <param name="icon">The icon, as <c>icon:&lt;name&gt;</c> or a whole <c>&amp;key</c>; null shows the action's.</param>
     /// <param name="isOn">When the entry reads as on; null takes the action's own on state.</param>
@@ -81,9 +82,12 @@ public sealed class MenuBuilder
     /// <param name="when">Which rows are listed, read over each row's keys; null lists every row.</param>
     /// <param name="isOn">When a row reads as on; null takes the row's own on state.</param>
     /// <param name="isEnabled">When a row may run, beside its action being available; null leaves it to the action.</param>
-    public MenuBuilder Generated(string section, string? reference = null, Condition? when = null, Condition? isOn = null, Condition? isEnabled = null)
+    /// <param name="label">The text each row shows, or a whole <c>&amp;key</c> read over the row, such as <c>&amp;profileId</c>;
+    /// null shows the row's own.</param>
+    public MenuBuilder Generated(
+        string section, string? reference = null, Condition? when = null, Condition? isOn = null, Condition? isEnabled = null, string? label = null)
     {
-        Entries.Add(new RecordedMenuEntry.Generated(section, reference, when, isOn, isEnabled));
+        Entries.Add(new RecordedMenuEntry.Generated(section, reference, when, isOn, isEnabled, label));
         return this;
     }
 
@@ -114,7 +118,7 @@ internal abstract record RecordedMenuEntry
 
     public sealed record Submenu(string Menu, string? Label) : RecordedMenuEntry;
 
-    public sealed record Generated(string Section, string? Reference, Condition? When, Condition? IsOn, Condition? IsEnabled) : RecordedMenuEntry;
+    public sealed record Generated(string Section, string? Reference, Condition? When, Condition? IsOn, Condition? IsEnabled, string? Label) : RecordedMenuEntry;
 
     public sealed record Value(string Written, string Reference, string? Label, Condition? IsOn, Condition? IsEnabled) : RecordedMenuEntry;
 }

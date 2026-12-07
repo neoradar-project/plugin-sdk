@@ -155,6 +155,7 @@ internal static class WritePaneSubmission
                 case RecordedMenuEntry.Generated generated:
                     writer.WriteString("generated", generated.Section);
                     Text(writer, "action", generated.Reference);
+                    Text(writer, "label", generated.Label);
                     EntryStates(writer, generated.When, generated.IsOn, generated.IsEnabled);
                     break;
                 case RecordedMenuEntry.Value value:
