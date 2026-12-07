@@ -6,8 +6,8 @@ namespace NeoRadar.PluginSdk.Profiles;
 /// Provides the active package's profiles and opens, closes and switches them as the client's profile tabs do.
 /// </summary>
 /// <remarks>
-/// A profile is named by its <see cref="PackageProfile.Id"/>, its folders and name joined by '/', compared ignoring case;
-/// a bare name names only a profile at the package's root. Open, close and switch run on the UI thread after the call returns.
+/// A profile is named by its <see cref="PackageProfile.Id"/>, its folders and file name joined by '/', compared ignoring case;
+/// a bare file name names only a profile at the package's root. Open, close and switch run on the UI thread after the call returns.
 /// </remarks>
 public interface IProfilesApi
 {
