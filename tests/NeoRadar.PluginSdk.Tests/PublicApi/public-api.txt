@@ -1396,6 +1396,20 @@ NeoRadar.PluginSdk.Designs.Length :: void Deconstruct(out double Value, out NeoR
 NeoRadar.PluginSdk.Designs.LengthUnit :: DevicePixel = 1
 NeoRadar.PluginSdk.Designs.LengthUnit :: Dip = 0
 NeoRadar.PluginSdk.Designs.LengthUnit :: ZeroAdvance = 2
+NeoRadar.PluginSdk.Designs.MenuBuilder :: .ctor(string name)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Action(string reference, string? label = null, string? icon = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Generated(string section, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Header(string label)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Separator()
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Submenu(string menu, string? label = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Value(string value, string reference, string? label = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: string Name { get; }
+NeoRadar.PluginSdk.Designs.MenuSections :: const string Insets = "insets"
+NeoRadar.PluginSdk.Designs.MenuSections :: const string Lists = "lists"
+NeoRadar.PluginSdk.Designs.MenuSections :: const string PackageProfiles = "packageProfiles"
+NeoRadar.PluginSdk.Designs.MenuSections :: const string PluginEntries = "pluginEntries"
+NeoRadar.PluginSdk.Designs.MenuSections :: const string PluginWindows = "pluginWindows"
+NeoRadar.PluginSdk.Designs.MenuSections :: const string Profiles = "profiles"
 NeoRadar.PluginSdk.Designs.PaintImageFit :: Contain = 1
 NeoRadar.PluginSdk.Designs.PaintImageFit :: Cover = 2
 NeoRadar.PluginSdk.Designs.PaintImageFit :: None = 0
@@ -1416,6 +1430,7 @@ NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Layer(NeoRadar.PluginSdk.Designs.FrameLayer layer)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder MaxHeight(NeoRadar.PluginSdk.Designs.Length length)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder MaxWidth(NeoRadar.PluginSdk.Designs.Length length)
+NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Menus(params NeoRadar.PluginSdk.Designs.MenuBuilder[] menus)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder MinHeight(NeoRadar.PluginSdk.Designs.Length length)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder MinWidth(NeoRadar.PluginSdk.Designs.Length length)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Opacity(double opacity)
@@ -1435,6 +1450,7 @@ NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneReference Reference { get; }
 NeoRadar.PluginSdk.Designs.PaneBuilder :: const int MostNamed = 2000
 NeoRadar.PluginSdk.Designs.PaneBuilder :: string Contract { get; }
+NeoRadar.PluginSdk.Designs.PaneBuilder :: void WriteSubmission(System.IO.TextWriter writer)
 NeoRadar.PluginSdk.Designs.PaneContractDefinition :: .ctor(string Name, System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Designs.PaneContractKey> Keys, System.Collections.Generic.IReadOnlyList<string> Sources)
 NeoRadar.PluginSdk.Designs.PaneContractDefinition :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Designs.PaneContractKey> Keys { get; init; }
 NeoRadar.PluginSdk.Designs.PaneContractDefinition :: System.Collections.Generic.IReadOnlyList<string> Sources { get; init; }
@@ -4145,6 +4161,7 @@ sealed class NeoRadar.PluginSdk.Designs.Condition
 sealed class NeoRadar.PluginSdk.Designs.DesignAsset
 sealed class NeoRadar.PluginSdk.Designs.ImageBuilder : NeoRadar.PluginSdk.Designs.PartBuilder<NeoRadar.PluginSdk.Designs.ImageBuilder>
 sealed class NeoRadar.PluginSdk.Designs.InputBuilder : NeoRadar.PluginSdk.Designs.PartBuilder<NeoRadar.PluginSdk.Designs.InputBuilder>
+sealed class NeoRadar.PluginSdk.Designs.MenuBuilder
 sealed class NeoRadar.PluginSdk.Designs.PaneBuilder
 sealed class NeoRadar.PluginSdk.Designs.RepeatBuilder : NeoRadar.PluginSdk.Designs.PartBuilder<NeoRadar.PluginSdk.Designs.RepeatBuilder>
 sealed class NeoRadar.PluginSdk.Designs.ScrollBuilder : NeoRadar.PluginSdk.Designs.PartBuilder<NeoRadar.PluginSdk.Designs.ScrollBuilder>
@@ -4332,4 +4349,5 @@ static class NeoRadar.PluginSdk.Designs.DesignVocabulary.Scroll
 static class NeoRadar.PluginSdk.Designs.DesignVocabulary.Shape
 static class NeoRadar.PluginSdk.Designs.DesignVocabulary.States
 static class NeoRadar.PluginSdk.Designs.DesignVocabulary.Text
+static class NeoRadar.PluginSdk.Designs.MenuSections
 static class NeoRadar.PluginSdk.PluginSdkVersion
