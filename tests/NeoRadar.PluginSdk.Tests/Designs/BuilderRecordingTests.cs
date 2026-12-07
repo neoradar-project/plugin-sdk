@@ -9,6 +9,17 @@ namespace NeoRadar.PluginSdk.Tests.Designs;
 // The builders record every call in order and check nothing, so the client's builders give every finding.
 public sealed class BuilderRecordingTests
 {
+    // A use names a client component and gives its slots their parts, each recorded with its slot's name.
+    [Fact]
+    public void UseComponentAndSlot_RecordTheComponentsName_AndEachSlotsPartByItsName()
+    {
+        UseBuilder use = new UseBuilder("caption").Component("windowCaption").Slot("maximise", new BoxBuilder("max"));
+
+        Assert.Equal("windowCaption", Assert.Single(use.Recorded.Fixed, member => member.Key == "component").Value);
+        KeyValuePair<string, RecordedPart> slot = Assert.Single(use.Recorded.SlotParts);
+        Assert.Equal(("maximise", "max"), (slot.Key, slot.Value.Id));
+    }
+
     [Fact]
     public void TypedSetter_RecordsTheRowNameAndTheValueAsGiven()
     {

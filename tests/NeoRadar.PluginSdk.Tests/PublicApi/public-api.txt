@@ -2360,7 +2360,9 @@ NeoRadar.PluginSdk.Designs.TokenValue.Text :: static bool op_Inequality(NeoRadar
 NeoRadar.PluginSdk.Designs.TokenValue.Text :: string Value { get; init; }
 NeoRadar.PluginSdk.Designs.TokenValue.Text :: void Deconstruct(out string Value)
 NeoRadar.PluginSdk.Designs.UseBuilder :: .ctor(string? id = null)
+NeoRadar.PluginSdk.Designs.UseBuilder :: NeoRadar.PluginSdk.Designs.UseBuilder Component(string name)
 NeoRadar.PluginSdk.Designs.UseBuilder :: NeoRadar.PluginSdk.Designs.UseBuilder Pane(NeoRadar.PluginSdk.Designs.PaneReference pane)
+NeoRadar.PluginSdk.Designs.UseBuilder :: NeoRadar.PluginSdk.Designs.UseBuilder Slot(string name, NeoRadar.PluginSdk.Designs.PartBuilder part)
 NeoRadar.PluginSdk.Designs.ValueProperty :: string Name { get; }
 NeoRadar.PluginSdk.Designs.WrittenBevel :: .ctor(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.BevelStyle> Style, NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Rendering.RgbaColor>? Light, NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Rendering.RgbaColor>? Dark, NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.Length> LightWidth, NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.Length> DarkWidth, NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.BevelJoin> Join)
 NeoRadar.PluginSdk.Designs.WrittenBevel :: NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.BevelJoin> Join { get; init; }

@@ -40,7 +40,7 @@ internal static class WritePaneSubmission
     // Past this many parts deep the client refuses the pane whole; a part held inside itself stops here too.
     private const int DeepestPart = 64;
 
-    private static readonly string[] s_ownMembers = ["layout", "overflow", "source", "pane", "part"];
+    private static readonly string[] s_ownMembers = ["layout", "overflow", "source", "pane", "component", "part"];
 
     private static readonly string[] s_roles = ["template", "header", "footer", "empty", "group"];
 
@@ -225,7 +225,7 @@ internal static class WritePaneSubmission
         writer.WriteEndObject();
     }
 
-    // A part's block first, then its own members, styles, states, events, values in call order, state blocks, children and roles.
+    // A part's block first, then its own members, styles, states, events, values in call order, state blocks, children, roles and slots.
     private static void Body(Utf8JsonWriter writer, RecordedPart part, bool isPart, int depth = 0)
     {
         if (depth > DeepestPart)
@@ -317,6 +317,18 @@ internal static class WritePaneSubmission
                 writer.WritePropertyName(role);
                 Body(writer, held.Value, isPart: true, depth + 1);
             }
+        }
+
+        if (part.SlotParts.Count > 0)
+        {
+            writer.WriteStartObject("slots");
+            foreach (KeyValuePair<string, RecordedPart> slot in part.SlotParts)
+            {
+                writer.WritePropertyName(slot.Key);
+                Body(writer, slot.Value, isPart: true, depth + 1);
+            }
+
+            writer.WriteEndObject();
         }
     }
 
