@@ -1432,6 +1432,7 @@ NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneReference Reference { get; }
 NeoRadar.PluginSdk.Designs.PaneBuilder :: const int MostNamed = 2000
 NeoRadar.PluginSdk.Designs.PaneBuilder :: string Contract { get; }
+NeoRadar.PluginSdk.Designs.PaneBuilder :: void WriteSubmission(System.IO.TextWriter writer)
 NeoRadar.PluginSdk.Designs.PaneContractDefinition :: .ctor(string Name, System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Designs.PaneContractKey> Keys, System.Collections.Generic.IReadOnlyList<string> Sources)
 NeoRadar.PluginSdk.Designs.PaneContractDefinition :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Designs.PaneContractKey> Keys { get; init; }
 NeoRadar.PluginSdk.Designs.PaneContractDefinition :: System.Collections.Generic.IReadOnlyList<string> Sources { get; init; }

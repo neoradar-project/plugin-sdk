@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.IO;
 using System.Linq;
+using System.Text;
 using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
@@ -241,6 +243,17 @@ public sealed class PaneBuilder
     /// Sets the window's chrome.
     /// </summary>
     public PaneBuilder Chrome(FrameChrome chrome) => SetFrame("chrome", chrome);
+
+    /// <summary>
+    /// Writes the pane's submission as the client reads it, one line of compact JSON, the form DesignShot's <c>draw --wire</c> reads.
+    /// </summary>
+    /// <remarks>For a plugin's tests: the images the pane names are not written, as DesignShot reads its own.</remarks>
+    public void WriteSubmission(TextWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.Write(Encoding.UTF8.GetString(WritePaneSubmission.Write(this)));
+        writer.Write('\n');
+    }
 
     // The pane as the client's reader replays it, with each image's bytes by the asset path it is given under.
     internal PaneRecording Record()
