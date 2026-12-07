@@ -4352,3 +4352,10 @@ static class NeoRadar.PluginSdk.Designs.DesignVocabulary.States
 static class NeoRadar.PluginSdk.Designs.DesignVocabulary.Text
 static class NeoRadar.PluginSdk.Designs.MenuSections
 static class NeoRadar.PluginSdk.PluginSdkVersion
+NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> DragsWindow { get; }
+NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
+NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(bool value)
+NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(string authored)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(bool value)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(string authored)

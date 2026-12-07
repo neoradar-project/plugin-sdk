@@ -170,6 +170,15 @@ public sealed class BuilderRecordingTests
         Assert.Contains("\"bar\":{\"width\":5}", json);
     }
 
+    [Fact]
+    public void DragsWindow_IsWrittenOnThePart()
+    {
+        BoxBuilder title = new BoxBuilder("title").DragsWindow(true).Event(DesignVocabulary.Events.LeftClick, "menu:other");
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("bar", "main")).Root(title).Record().Json.Span);
+
+        Assert.Contains("\"dragsWindow\":true", json);
+    }
+
     // NERC's bays: drawn while idle, grey arrows then and yellow while they scroll.
     [Fact]
     public void Bar_WritesShowsIdle_AndAnIdleGlyphColour_OnlyWhereGiven()

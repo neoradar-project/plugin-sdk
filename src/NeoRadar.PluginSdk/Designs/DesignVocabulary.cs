@@ -164,6 +164,12 @@ public static class DesignVocabulary
         public static ValueProperty<bool> Focusable { get; } = new("focusable");
 
         /// <summary>
+        /// Gets the <c>dragsWindow</c> property: a left press that moves past the platform's drag distance drags the window the
+        /// part is in and runs no event, while one released without moving clicks the part.
+        /// </summary>
+        public static ValueProperty<bool> DragsWindow { get; } = new("dragsWindow");
+
+        /// <summary>
         /// Gets the <c>name</c> property.
         /// </summary>
         public static ValueProperty<string> Name { get; } = new("name");
