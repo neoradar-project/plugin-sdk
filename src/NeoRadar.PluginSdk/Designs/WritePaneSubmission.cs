@@ -625,6 +625,7 @@ internal static class WritePaneSubmission
         BarPart(writer, "track", bar.Track, null);
         BarPart(writer, "thumb", bar.Thumb ?? (bar.ThumbMinLength is null ? null : new RecordedPart("style", null)), bar.ThumbMinLength);
         BarPart(writer, "arrows", bar.Arrows, null);
+        Optional(writer, "arrowLength", bar.ArrowLength);
         writer.WriteEndObject();
     }
 

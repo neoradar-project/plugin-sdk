@@ -24,9 +24,11 @@ public sealed class ScrollBuilder : PartBuilder<ScrollBuilder>
     public ScrollBuilder Children(PartBuilder child) => Hold("children", child);
 
     /// <summary>
-    /// Sets the scroll bar, where a part left out keeps the Default theme's whole and a thumb with no minimum length keeps 16.
+    /// Sets the scroll bar, where a part left out keeps the Default theme's whole, a thumb with no minimum length keeps 16 and an
+    /// arrow with no length is as long as the bar is wide.
     /// </summary>
     /// <param name="track">Box values, states and named styles, as <paramref name="thumb"/> and <paramref name="arrows"/> take.</param>
+    /// <param name="arrowLength">Each arrow's length along the bar, apart from the bar's width.</param>
     public ScrollBuilder Bar(
         PartValue<Length>? width = null,
         PartValue<bool>? outside = null,
@@ -34,8 +36,9 @@ public sealed class ScrollBuilder : PartBuilder<ScrollBuilder>
         StyleBuilder? track = null,
         StyleBuilder? thumb = null,
         PartValue<Length>? thumbMinLength = null,
-        StyleBuilder? arrows = null)
-        => Record("bar", new RecordedScrollBar(width, outside, autoHide, track?.Recorded, thumb?.Recorded, thumbMinLength, arrows?.Recorded));
+        StyleBuilder? arrows = null,
+        PartValue<Length>? arrowLength = null)
+        => Record("bar", new RecordedScrollBar(width, outside, autoHide, track?.Recorded, thumb?.Recorded, thumbMinLength, arrows?.Recorded, arrowLength));
 
     private protected override ScrollBuilder NewStateBlock() => new();
 

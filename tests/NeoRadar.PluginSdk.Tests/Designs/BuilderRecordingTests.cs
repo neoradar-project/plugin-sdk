@@ -143,6 +143,18 @@ public sealed class BuilderRecordingTests
         Assert.Contains("\"bar\":{\"thumb\":{\"minLength\":20}}", json);
     }
 
+    // NERC's bar is 5 wide with arrows 8 long; a bar given no arrow length writes none, so the client keeps square arrows.
+    [Fact]
+    public void Bar_WritesAnArrowLength_OnlyWhereOneIsGiven()
+    {
+        ScrollBuilder nerc = new ScrollBuilder("a").Bar(width: new PartValue<Length>.Fixed(new Length(5)), arrowLength: new PartValue<Length>.Fixed(new Length(8)));
+        ScrollBuilder plain = new ScrollBuilder("b").Bar(width: new PartValue<Length>.Fixed(new Length(5)));
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(nerc, plain)).Record().Json.Span);
+
+        Assert.Contains("\"bar\":{\"width\":5,\"arrowLength\":8}", json);
+        Assert.Contains("\"bar\":{\"width\":5}", json);
+    }
+
     // The pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
     [Fact]
     public void Token_KeepsThePanesTableInCallOrder()

@@ -74,4 +74,5 @@ internal sealed record RecordedScrollBar(
     RecordedPart? Track,
     RecordedPart? Thumb,
     PartValue<Length>? ThumbMinLength,
-    RecordedPart? Arrows);
+    RecordedPart? Arrows,
+    PartValue<Length>? ArrowLength);
