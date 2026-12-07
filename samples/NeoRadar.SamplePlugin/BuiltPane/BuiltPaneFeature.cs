@@ -26,6 +26,15 @@ internal sealed class BuiltPaneFeature : IFeature
         _logger = logger;
     }
 
+    /// <summary>The name of the theme whose bar draws its own profile keys and caption buttons.</summary>
+    public const string CaptionThemeName = "Showcase Caption";
+
+    /// <summary>The name of the theme whose bar places the client's compact caption.</summary>
+    public const string CompactThemeName = "Showcase Compact";
+
+    /// <summary>The name of the theme whose bar has no caption, so the client keeps its own above it.</summary>
+    public const string BareThemeName = "Showcase Bare";
+
     public string ThemeId { get; private set; } = string.Empty;
 
     public string Contract { get; private set; } = string.Empty;
@@ -41,6 +50,10 @@ internal sealed class BuiltPaneFeature : IFeature
         {
             _logger.Warning($"The {ThemeName} theme's list was refused.");
         }
+
+        RegisterTitleRow(CaptionThemeName, ShowcaseTitleRows.Caption());
+        RegisterTitleRow(CompactThemeName, ShowcaseTitleRows.Compact());
+        RegisterTitleRow(BareThemeName, ShowcaseTitleRows.Bare());
 
         Contract = _designs.RegisterContract(new PaneContractDefinition(
             ContractName,
@@ -59,6 +72,19 @@ internal sealed class BuiltPaneFeature : IFeature
             new Dictionary<string, string> { ["text"] = "Built on the client's design blocks" },
             new Dictionary<string, string> { ["text"] = "Values pushed by the plugin" },
         ]);
+    }
+
+    private void RegisterTitleRow(string name, PaneBuilder bar)
+    {
+        string id = _designs.RegisterTheme(new PluginThemeDefinition(name, Colours()));
+        if (id.Length == 0)
+        {
+            _logger.Warning($"The {name} theme was refused; its title row is not offered.");
+        }
+        else if (!_designs.SubmitReplacement(id, bar))
+        {
+            _logger.Warning($"The {name} theme's title row was refused.");
+        }
     }
 
     public void Shutdown()
