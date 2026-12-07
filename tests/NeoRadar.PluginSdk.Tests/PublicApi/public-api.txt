@@ -1,4 +1,4 @@
-sdk-version 0.1.3
+sdk-version 0.1.4
 NeoRadar.PluginSdk.Aircraft.Aircraft :: .ctor()
 NeoRadar.PluginSdk.Aircraft.Aircraft :: NeoRadar.PluginSdk.Aircraft.Position Position { get; init; }
 NeoRadar.PluginSdk.Aircraft.Aircraft :: NeoRadar.PluginSdk.Aircraft.TransponderMode TransponderMode { get; init; }
@@ -1219,6 +1219,8 @@ NeoRadar.PluginSdk.Designs.FrameCloseOn :: Both = 3
 NeoRadar.PluginSdk.Designs.FrameCloseOn :: Deactivate = 1
 NeoRadar.PluginSdk.Designs.FrameCloseOn :: Escape = 2
 NeoRadar.PluginSdk.Designs.FrameCloseOn :: Never = 0
+NeoRadar.PluginSdk.Designs.FrameCorner :: Across = 0
+NeoRadar.PluginSdk.Designs.FrameCorner :: Sides = 1
 NeoRadar.PluginSdk.Designs.FrameEdge :: Bottom = 1
 NeoRadar.PluginSdk.Designs.FrameEdge :: Left = 2
 NeoRadar.PluginSdk.Designs.FrameEdge :: Right = 3
@@ -1404,6 +1406,7 @@ NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Choices(NeoRadar.PluginSdk.Designs.ChoicesBuilder choices)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Chrome(NeoRadar.PluginSdk.Designs.FrameChrome chrome)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder CloseOn(NeoRadar.PluginSdk.Designs.FrameCloseOn closeOn)
+NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Corner(NeoRadar.PluginSdk.Designs.FrameCorner corner)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Drag(params string[] partIds)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Edge(NeoRadar.PluginSdk.Designs.FrameEdge edge)
 NeoRadar.PluginSdk.Designs.PaneBuilder :: NeoRadar.PluginSdk.Designs.PaneBuilder Hatch(string name, int period, int width, int angle = 45, NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Rendering.RgbaColor>? fore = null, NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Rendering.RgbaColor>? back = null)
@@ -3988,6 +3991,7 @@ enum NeoRadar.PluginSdk.Designs.EdgeSmoothing : int
 enum NeoRadar.PluginSdk.Designs.FrameBackdrop : int
 enum NeoRadar.PluginSdk.Designs.FrameChrome : int
 enum NeoRadar.PluginSdk.Designs.FrameCloseOn : int
+enum NeoRadar.PluginSdk.Designs.FrameCorner : int
 enum NeoRadar.PluginSdk.Designs.FrameEdge : int
 enum NeoRadar.PluginSdk.Designs.FrameKind : int
 enum NeoRadar.PluginSdk.Designs.FrameLayer : int

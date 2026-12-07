@@ -144,4 +144,16 @@ public sealed class BuilderRecordingTests
         Assert.Equal(new TokenValue.Number(4), pane.Tokens[1].Value);
         Assert.Equal("list", pane.Contract);
     }
+
+    [Theory]
+    [InlineData(FrameCorner.Across, "across")]
+    [InlineData(FrameCorner.Sides, "sides")]
+    public void CornerOfADockedPane_IsWrittenInTheFrameAsItsWord(FrameCorner corner, string word)
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("bar", "bottom")).Kind(FrameKind.Dock).Edge(FrameEdge.Bottom).Corner(corner).Root(new BoxBuilder("b"));
+
+        string json = System.Text.Encoding.UTF8.GetString(pane.Record().Json.Span);
+
+        Assert.Equal($"{{\"reference\":\"bar:bottom\",\"frame\":{{\"kind\":\"dock\",\"edge\":\"bottom\",\"corner\":\"{word}\"}},\"root\":{{\"box\":\"b\"}}}}", json);
+    }
 }
