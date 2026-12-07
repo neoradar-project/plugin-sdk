@@ -170,6 +170,17 @@ public sealed class BuilderRecordingTests
         Assert.Contains("\"bar\":{\"width\":5}", json);
     }
 
+    // NERC's bays: drawn while idle, grey arrows then and yellow while they scroll.
+    [Fact]
+    public void Bar_WritesShowsIdle_AndAnIdleGlyphColour_OnlyWhereGiven()
+    {
+        ScrollBuilder nerc = new ScrollBuilder("a").Bar(
+            arrowGlyphColor: PartValue<RgbaColor>.Of("#FFFF00"), arrowGlyphIdleColor: PartValue<RgbaColor>.Of("#808080"), showsIdle: true);
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(nerc)).Record().Json.Span);
+
+        Assert.Contains("\"bar\":{\"arrows\":{\"glyphColor\":\"#FFFF00\",\"glyphIdleColor\":\"#808080\"},\"showsIdle\":true}", json);
+    }
+
     // The pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
     [Fact]
     public void Token_KeepsThePanesTableInCallOrder()

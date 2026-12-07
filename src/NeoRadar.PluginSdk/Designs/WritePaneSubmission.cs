@@ -624,16 +624,19 @@ internal static class WritePaneSubmission
         Optional(writer, "autoHide", bar.AutoHide);
         BarPart(writer, "track", bar.Track, null);
         BarPart(writer, "thumb", bar.Thumb ?? (bar.ThumbMinLength is null ? null : new RecordedPart("style", null)), bar.ThumbMinLength);
-        bool glyph = bar.ArrowGlyphColor is not null || bar.ArrowGlyphWidth is not null || bar.ArrowGlyphLength is not null;
+        bool glyph = bar.ArrowGlyphColor is not null || bar.ArrowGlyphWidth is not null || bar.ArrowGlyphLength is not null
+            || bar.ArrowGlyphIdleColor is not null;
         if (BarPartOpened(writer, "arrows", bar.Arrows ?? (glyph ? new RecordedPart("style", null) : null)))
         {
             Optional(writer, "glyphColor", bar.ArrowGlyphColor);
+            Optional(writer, "glyphIdleColor", bar.ArrowGlyphIdleColor);
             Optional(writer, "glyphWidth", bar.ArrowGlyphWidth);
             Optional(writer, "glyphLength", bar.ArrowGlyphLength);
             writer.WriteEndObject();
         }
 
         Optional(writer, "arrowLength", bar.ArrowLength);
+        Optional(writer, "showsIdle", bar.ShowsIdle);
         writer.WriteEndObject();
     }
 

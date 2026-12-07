@@ -79,4 +79,6 @@ internal sealed record RecordedScrollBar(
     PartValue<Length>? ArrowLength,
     PartValue<RgbaColor>? ArrowGlyphColor = null,
     PartValue<Length>? ArrowGlyphWidth = null,
-    PartValue<Length>? ArrowGlyphLength = null);
+    PartValue<Length>? ArrowGlyphLength = null,
+    PartValue<RgbaColor>? ArrowGlyphIdleColor = null,
+    PartValue<bool>? ShowsIdle = null);

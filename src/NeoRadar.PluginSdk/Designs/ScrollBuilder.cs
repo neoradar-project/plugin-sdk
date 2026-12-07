@@ -33,7 +33,10 @@ public sealed class ScrollBuilder : PartBuilder<ScrollBuilder>
     /// <param name="arrowLength">Each arrow's length along the bar, apart from the bar's width.</param>
     /// <param name="arrowGlyphColor">The colour of each arrow's triangle; unset, the theme's ScrollBar.Arrow.</param>
     /// <param name="arrowGlyphWidth">The width of each arrow's triangle across the bar; unset, 8.</param>
-    /// <param name="arrowGlyphLength">The length of each arrow's triangle along the bar, base to point; unset, 4.</param>
+    /// <param name="arrowGlyphLength">The length of each arrow's triangle along the bar, base to point; unset, 4. Either glyph size set
+    /// centres the triangle exactly, off whole pixels in an odd-sized arrow.</param>
+    /// <param name="arrowGlyphIdleColor">The triangle's colour while the bar has nothing to scroll; unset, <paramref name="arrowGlyphColor"/>.</param>
+    /// <param name="showsIdle">Draws the bar while it has nothing to scroll, its thumb filling its track; unset, only while it scrolls.</param>
     public ScrollBuilder Bar(
         PartValue<Length>? width = null,
         PartValue<bool>? outside = null,
@@ -45,10 +48,12 @@ public sealed class ScrollBuilder : PartBuilder<ScrollBuilder>
         PartValue<Length>? arrowLength = null,
         PartValue<RgbaColor>? arrowGlyphColor = null,
         PartValue<Length>? arrowGlyphWidth = null,
-        PartValue<Length>? arrowGlyphLength = null)
+        PartValue<Length>? arrowGlyphLength = null,
+        PartValue<RgbaColor>? arrowGlyphIdleColor = null,
+        PartValue<bool>? showsIdle = null)
         => Record("bar", new RecordedScrollBar(
             width, outside, autoHide, track?.Recorded, thumb?.Recorded, thumbMinLength, arrows?.Recorded, arrowLength,
-            arrowGlyphColor, arrowGlyphWidth, arrowGlyphLength));
+            arrowGlyphColor, arrowGlyphWidth, arrowGlyphLength, arrowGlyphIdleColor, showsIdle));
 
     private protected override ScrollBuilder NewStateBlock() => new();
 
