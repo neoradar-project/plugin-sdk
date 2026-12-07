@@ -155,6 +155,21 @@ public sealed class BuilderRecordingTests
         Assert.Contains("\"bar\":{\"width\":5}", json);
     }
 
+    // The theme's arrow colour by name, and NERC's 4 by 2 triangle, written into the arrows part.
+    [Fact]
+    public void Bar_WritesAnArrowsGlyphValues_IntoItsArrowsPart_OnlyWhereGiven()
+    {
+        ScrollBuilder nerc = new ScrollBuilder("a").Bar(
+            arrowGlyphColor: PartValue<RgbaColor>.Of("ScrollBar.Arrow"),
+            arrowGlyphWidth: new PartValue<Length>.Fixed(new Length(4)),
+            arrowGlyphLength: new PartValue<Length>.Fixed(new Length(2)));
+        ScrollBuilder plain = new ScrollBuilder("b").Bar(width: new PartValue<Length>.Fixed(new Length(5)));
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(nerc, plain)).Record().Json.Span);
+
+        Assert.Contains("\"bar\":{\"arrows\":{\"glyphColor\":\"ScrollBar.Arrow\",\"glyphWidth\":4,\"glyphLength\":2}", json);
+        Assert.Contains("\"bar\":{\"width\":5}", json);
+    }
+
     // The pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
     [Fact]
     public void Token_KeepsThePanesTableInCallOrder()

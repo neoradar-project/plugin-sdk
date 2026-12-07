@@ -1,3 +1,5 @@
+using NeoRadar.PluginSdk.Rendering;
+
 namespace NeoRadar.PluginSdk.Designs;
 
 /// <summary>
@@ -29,6 +31,9 @@ public sealed class ScrollBuilder : PartBuilder<ScrollBuilder>
     /// </summary>
     /// <param name="track">Box values, states and named styles, as <paramref name="thumb"/> and <paramref name="arrows"/> take.</param>
     /// <param name="arrowLength">Each arrow's length along the bar, apart from the bar's width.</param>
+    /// <param name="arrowGlyphColor">The colour of each arrow's triangle; unset, the theme's ScrollBar.Arrow.</param>
+    /// <param name="arrowGlyphWidth">The width of each arrow's triangle across the bar; unset, 8.</param>
+    /// <param name="arrowGlyphLength">The length of each arrow's triangle along the bar, base to point; unset, 4.</param>
     public ScrollBuilder Bar(
         PartValue<Length>? width = null,
         PartValue<bool>? outside = null,
@@ -37,8 +42,13 @@ public sealed class ScrollBuilder : PartBuilder<ScrollBuilder>
         StyleBuilder? thumb = null,
         PartValue<Length>? thumbMinLength = null,
         StyleBuilder? arrows = null,
-        PartValue<Length>? arrowLength = null)
-        => Record("bar", new RecordedScrollBar(width, outside, autoHide, track?.Recorded, thumb?.Recorded, thumbMinLength, arrows?.Recorded, arrowLength));
+        PartValue<Length>? arrowLength = null,
+        PartValue<RgbaColor>? arrowGlyphColor = null,
+        PartValue<Length>? arrowGlyphWidth = null,
+        PartValue<Length>? arrowGlyphLength = null)
+        => Record("bar", new RecordedScrollBar(
+            width, outside, autoHide, track?.Recorded, thumb?.Recorded, thumbMinLength, arrows?.Recorded, arrowLength,
+            arrowGlyphColor, arrowGlyphWidth, arrowGlyphLength));
 
     private protected override ScrollBuilder NewStateBlock() => new();
 

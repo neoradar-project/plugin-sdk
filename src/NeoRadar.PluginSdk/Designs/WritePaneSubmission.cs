@@ -624,20 +624,36 @@ internal static class WritePaneSubmission
         Optional(writer, "autoHide", bar.AutoHide);
         BarPart(writer, "track", bar.Track, null);
         BarPart(writer, "thumb", bar.Thumb ?? (bar.ThumbMinLength is null ? null : new RecordedPart("style", null)), bar.ThumbMinLength);
-        BarPart(writer, "arrows", bar.Arrows, null);
+        bool glyph = bar.ArrowGlyphColor is not null || bar.ArrowGlyphWidth is not null || bar.ArrowGlyphLength is not null;
+        if (BarPartOpened(writer, "arrows", bar.Arrows ?? (glyph ? new RecordedPart("style", null) : null)))
+        {
+            Optional(writer, "glyphColor", bar.ArrowGlyphColor);
+            Optional(writer, "glyphWidth", bar.ArrowGlyphWidth);
+            Optional(writer, "glyphLength", bar.ArrowGlyphLength);
+            writer.WriteEndObject();
+        }
+
         Optional(writer, "arrowLength", bar.ArrowLength);
         writer.WriteEndObject();
     }
 
     private static void BarPart(Utf8JsonWriter writer, string name, RecordedPart? part, PartValue<Length>? minLength)
     {
-        if (part is null) return;
+        if (!BarPartOpened(writer, name, part)) return;
+
+        Optional(writer, "minLength", minLength);
+        writer.WriteEndObject();
+    }
+
+    // Leaves the part's object open for the values only its place takes.
+    private static bool BarPartOpened(Utf8JsonWriter writer, string name, RecordedPart? part)
+    {
+        if (part is null) return false;
 
         writer.WriteStartObject(name);
         if (part.Id is not null) writer.WriteString(BarPartNameMember, part.Id);
         Members(writer, part);
-        Optional(writer, "minLength", minLength);
-        writer.WriteEndObject();
+        return true;
     }
 
     // The tag item as a labels file writes one, its fields by the names the file gives them.

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
 
@@ -75,4 +76,7 @@ internal sealed record RecordedScrollBar(
     RecordedPart? Thumb,
     PartValue<Length>? ThumbMinLength,
     RecordedPart? Arrows,
-    PartValue<Length>? ArrowLength);
+    PartValue<Length>? ArrowLength,
+    PartValue<RgbaColor>? ArrowGlyphColor = null,
+    PartValue<Length>? ArrowGlyphWidth = null,
+    PartValue<Length>? ArrowGlyphLength = null);
