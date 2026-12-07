@@ -246,6 +246,22 @@ public enum FrameCloseOn
 }
 
 /// <summary>
+/// Represents the frame corner words a design writes.
+/// </summary>
+public enum FrameCorner
+{
+    /// <summary>
+    /// The "across" frame corner.
+    /// </summary>
+    Across,
+
+    /// <summary>
+    /// The "sides" frame corner.
+    /// </summary>
+    Sides,
+}
+
+/// <summary>
 /// Represents the frame edge words a design writes.
 /// </summary>
 public enum FrameEdge

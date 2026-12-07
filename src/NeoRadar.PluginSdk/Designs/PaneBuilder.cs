@@ -158,6 +158,16 @@ public sealed class PaneBuilder
     public PaneBuilder Edge(FrameEdge edge) => SetFrame("edge", edge);
 
     /// <summary>
+    /// Sets whether the side bars run past a docked top or bottom pane, so that it sits between them.
+    /// </summary>
+    /// <remarks>
+    /// Set it on a top or bottom pane. <see cref="FrameCorner.Across"/>, the default, spans the window's full width, so the
+    /// left and right bars end against it. <see cref="FrameCorner.Sides"/> sits between the left and right bars, which run
+    /// to the window's top or foot. A left or right pane ignores it.
+    /// </remarks>
+    public PaneBuilder Corner(FrameCorner corner) => SetFrame("corner", corner);
+
+    /// <summary>
     /// Sets the window's width, where <c>fill</c> is refused and the contract's default is used.
     /// </summary>
     public PaneBuilder Width(PartSize width) => SetFrame("width", width);
