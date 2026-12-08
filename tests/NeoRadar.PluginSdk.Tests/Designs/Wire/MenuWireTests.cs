@@ -41,6 +41,20 @@ public sealed class MenuWireTests
     }
 
     [Fact]
+    public void AMenusMinWidth_IsWrittenBeforeItsEntries_InEachUnit()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("bar", "main")).Menus(
+            new MenuBuilder("window").MinWidth(new Length(96)).Action("pane:close", "Close"),
+            new MenuBuilder("narrow").MinWidth(new Length(40, LengthUnit.DevicePixel)).Separator());
+
+        Assert.Equal(
+            "{\"reference\":\"bar:main\",\"menus\":{"
+            + "\"window\":{\"minWidth\":96,\"entries\":[{\"action\":\"pane:close\",\"label\":\"Close\"}]},"
+            + "\"narrow\":{\"minWidth\":\"40px\",\"entries\":[{\"separator\":true}]}}}",
+            Encoding.UTF8.GetString(pane.Record().Json.Span));
+    }
+
+    [Fact]
     public void GeneratedEntry_WithNoActionOrConditions_WritesItsSectionAlone()
     {
         PaneBuilder pane = new PaneBuilder(new PaneReference("bar", "main")).Menus(new MenuBuilder("lists").Generated(MenuSections.Lists));

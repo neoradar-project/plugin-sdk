@@ -29,6 +29,18 @@ public sealed class MenuBuilder
 
     internal List<RecordedMenuEntry> Entries { get; } = [];
 
+    internal Length? RecordedMinWidth { get; private set; }
+
+    /// <summary>
+    /// Sets the least width the menu is drawn at, in place of the one its look's root gives.
+    /// </summary>
+    /// <param name="width">The width, such as <c>96</c> DIP; the menu still widens to fit its longest entry.</param>
+    public MenuBuilder MinWidth(Length width)
+    {
+        RecordedMinWidth = width;
+        return this;
+    }
+
     /// <summary>
     /// Adds an entry that runs a catalogue action, a <c>pane:</c> action of the pane that opened the menu, or opens another menu.
     /// </summary>

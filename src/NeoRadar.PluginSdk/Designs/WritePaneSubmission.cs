@@ -130,6 +130,8 @@ internal static class WritePaneSubmission
     private static void Menu(Utf8JsonWriter writer, MenuBuilder menu)
     {
         writer.WriteStartObject(menu.Name);
+        if (menu.RecordedMinWidth is Length minWidth)
+            FrameValue(writer, "minWidth", minWidth);
         writer.WriteStartArray("entries");
         foreach (RecordedMenuEntry entry in menu.Entries)
         {
