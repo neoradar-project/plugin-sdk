@@ -296,6 +296,13 @@ public abstract class BasePlugin
     /// </summary>
     public virtual void OnActiveProfileChanged(Settings.ActiveProfileChangedEvent evt) { }
 
+    // Profiles events
+    /// <summary>
+    /// Called when a profile opens, closes or becomes active, or the package's profiles are read again.
+    /// </summary>
+    /// <remarks>Read the profiles again through <see cref="ICoreApi.Profiles"/>; the event says only that they may differ.</remarks>
+    public virtual void OnProfilesChanged(Profiles.ProfilesChangedEvent evt) { }
+
     // Timer events
     /// <summary>
     /// Called on each whole UTC second, on a host thread, for periodic work.

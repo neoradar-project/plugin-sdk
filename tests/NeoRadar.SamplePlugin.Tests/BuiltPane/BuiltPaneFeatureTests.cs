@@ -19,8 +19,8 @@ public sealed class BuiltPaneFeatureTests
         feature.Initialize();
 
         Assert.Equal("plugin:Sample:THEME_Showcase", feature.ThemeId);
-        Assert.NotEmpty(Assert.Single(designs.Themes).Colours);
-        PaneReference replaced = Assert.Single(designs.Replacements.Keys).Reference;
+        Assert.NotEmpty(designs.Themes.Single(theme => theme.Name == BuiltPaneFeature.ThemeName).Colours);
+        PaneReference replaced = Assert.Single(designs.Replacements.Keys, key => key.ThemeId == feature.ThemeId).Reference;
         Assert.Equal(new PaneReference("list", BuiltPaneFeature.ReplacedList), replaced);
     }
 
@@ -61,7 +61,7 @@ public sealed class BuiltPaneFeatureTests
 
         new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
 
-        string written = Written(Assert.Single(designs.Replacements.Values));
+        string written = Written(ListReplacement(designs));
         Assert.Contains("\"&columnTitle\"", written);
         Assert.Equal(2, written.Split("\"&columnWidth\"").Length - 1);
     }
@@ -82,7 +82,7 @@ public sealed class BuiltPaneFeatureTests
 
         new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
 
-        Assert.Contains($"\"{action}\"", Written(Assert.Single(designs.Replacements.Values)));
+        Assert.Contains($"\"{action}\"", Written(ListReplacement(designs)));
     }
 
     [Fact]
@@ -92,10 +92,13 @@ public sealed class BuiltPaneFeatureTests
 
         new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
 
-        string written = Written(Assert.Single(designs.Replacements.Values));
+        string written = Written(ListReplacement(designs));
         Assert.Contains("\"selected\"", written);
         Assert.Contains("\"scroll\"", written);
     }
+
+    private static PaneBuilder ListReplacement(FakeDesignsApi designs)
+        => Assert.Single(designs.Replacements, entry => entry.Key.Reference.Contract == "list").Value;
 
     private static string Written(PaneBuilder pane)
     {
@@ -112,7 +115,95 @@ public sealed class BuiltPaneFeatureTests
 
         new BuiltPaneFeature(designs, logger).Initialize();
 
-        Assert.Empty(designs.Replacements);
+        Assert.DoesNotContain(designs.Replacements.Keys, key => key.Reference.Contract == "list");
         Assert.Contains(logger.Lines, line => line.Message.Contains("theme was refused"));
+    }
+
+    [Theory]
+    [InlineData(BuiltPaneFeature.CaptionThemeName)]
+    [InlineData(BuiltPaneFeature.CompactThemeName)]
+    [InlineData(BuiltPaneFeature.BareThemeName)]
+    public void Initialize_RegistersEachTitleRowTheme_ReplacingOnlyTheMainBar(string name)
+    {
+        FakeDesignsApi designs = new();
+
+        new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
+
+        Assert.Contains(designs.Themes, theme => theme.Name == name);
+        KeyValuePair<(string ThemeId, PaneReference Reference), PaneBuilder> replacement =
+            Assert.Single(designs.Replacements, entry => entry.Key.ThemeId == "plugin:Sample:THEME_" + name);
+        Assert.Equal(new PaneReference("bar", "main"), replacement.Key.Reference);
+    }
+
+    [Fact]
+    public void CaptionTheme_PlacesWindowCaptionWithItsThreeSlots_AndDrawsItsOwnProfileKeys()
+    {
+        string written = Bar(BuiltPaneFeature.CaptionThemeName);
+
+        Assert.Contains("\"windowCaption\"", written);
+        foreach (string slot in new[] { "minimise", "maximise", "close" })
+        {
+            Assert.Contains($"\"{slot}\"", written);
+        }
+
+        Assert.Contains("\"packageProfiles\"", written);
+        Assert.Contains("\"&profileName\"", written);
+        Assert.Contains("\"switchProfile:&profileId\"", written);
+        Assert.Contains("\"openProfile:&profileId\"", written);
+        Assert.Contains("profileIsActive", written);
+        Assert.Contains("windowIsMaximised", written);
+        Assert.Contains("windowIsActive", written);
+    }
+
+    [Fact]
+    public void CaptionTheme_NamesTheActionsTheBarContractsCapabilitiesNeed()
+    {
+        string written = Bar(BuiltPaneFeature.CaptionThemeName);
+
+        Assert.Contains("\"toggleConnectWindow\"", written);
+        Assert.Contains("\"disconnect\"", written);
+        Assert.Contains("\"showGeneralSettings\"", written);
+    }
+
+    [Fact]
+    public void CompactTheme_PlacesCompactCaption_AndNoWindowCaptionOrProfileRepeat()
+    {
+        string written = Bar(BuiltPaneFeature.CompactThemeName);
+
+        Assert.Contains("\"compactCaption\"", written);
+        Assert.Contains("\"&utcTimeHoursMinutes\"", written);
+        Assert.DoesNotContain("windowCaption", written);
+        Assert.DoesNotContain("packageProfiles", written);
+    }
+
+    [Fact]
+    public void BareTheme_HasNoCaptionAndNoNativeChrome()
+    {
+        string written = Bar(BuiltPaneFeature.BareThemeName);
+
+        Assert.DoesNotContain("windowCaption", written);
+        Assert.DoesNotContain("compactCaption", written);
+        Assert.DoesNotContain("native", written);
+        Assert.Contains("\"toggleConnectWindow\"", written);
+    }
+
+    [Fact]
+    public void Initialize_TitleRowThemeRefused_WarnsAndSubmitsNoReplacementForIt()
+    {
+        FakeDesignsApi designs = new();
+        designs.Themes.Add(new PluginThemeDefinition(BuiltPaneFeature.BareThemeName, new Dictionary<string, PluginSdk.Rendering.RgbaColor>()));
+        FakeLoggerApi logger = new();
+
+        new BuiltPaneFeature(designs, logger).Initialize();
+
+        Assert.DoesNotContain(designs.Replacements.Keys, key => key.ThemeId == "plugin:Sample:THEME_" + BuiltPaneFeature.BareThemeName);
+        Assert.Contains(logger.Lines, line => line.Message.Contains($"The {BuiltPaneFeature.BareThemeName} theme was refused"));
+    }
+
+    private static string Bar(string themeName)
+    {
+        FakeDesignsApi designs = new();
+        new BuiltPaneFeature(designs, new FakeLoggerApi()).Initialize();
+        return Written(designs.Replacements[("plugin:Sample:THEME_" + themeName, new PaneReference("bar", "main"))]);
     }
 }

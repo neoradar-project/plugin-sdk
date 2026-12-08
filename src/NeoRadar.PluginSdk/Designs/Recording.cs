@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
 
@@ -29,7 +30,10 @@ internal sealed class RecordedPart(string block, string? id)
     // A repeat's template, header, group, footer and empty parts, and a scroll's child, by the method that set it.
     public List<KeyValuePair<string, RecordedPart>> Roles { get; } = [];
 
-    // What never varies: a box's layout and overflow, a repeat's source, a use's pane, the part of its input a child draws.
+    // A use's slot parts, by slot name, in call order.
+    public List<KeyValuePair<string, RecordedPart>> SlotParts { get; } = [];
+
+    // What never varies: a box's layout and overflow, a repeat's source, a use's pane or component, the part of its input a child draws.
     public List<KeyValuePair<string, object>> Fixed { get; } = [];
 }
 
@@ -71,4 +75,10 @@ internal sealed record RecordedScrollBar(
     RecordedPart? Track,
     RecordedPart? Thumb,
     PartValue<Length>? ThumbMinLength,
-    RecordedPart? Arrows);
+    RecordedPart? Arrows,
+    PartValue<Length>? ArrowLength,
+    PartValue<RgbaColor>? ArrowGlyphColor = null,
+    PartValue<Length>? ArrowGlyphWidth = null,
+    PartValue<Length>? ArrowGlyphLength = null,
+    PartValue<RgbaColor>? ArrowGlyphIdleColor = null,
+    PartValue<bool>? ShowsIdle = null);

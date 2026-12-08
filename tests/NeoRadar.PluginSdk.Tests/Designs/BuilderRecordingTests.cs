@@ -9,6 +9,17 @@ namespace NeoRadar.PluginSdk.Tests.Designs;
 // The builders record every call in order and check nothing, so the client's builders give every finding.
 public sealed class BuilderRecordingTests
 {
+    // A use names a client component and gives its slots their parts, each recorded with its slot's name.
+    [Fact]
+    public void UseComponentAndSlot_RecordTheComponentsName_AndEachSlotsPartByItsName()
+    {
+        UseBuilder use = new UseBuilder("caption").Component("windowCaption").Slot("maximise", new BoxBuilder("max"));
+
+        Assert.Equal("windowCaption", Assert.Single(use.Recorded.Fixed, member => member.Key == "component").Value);
+        KeyValuePair<string, RecordedPart> slot = Assert.Single(use.Recorded.SlotParts);
+        Assert.Equal(("maximise", "max"), (slot.Key, slot.Value.Id));
+    }
+
     [Fact]
     public void TypedSetter_RecordsTheRowNameAndTheValueAsGiven()
     {
@@ -132,6 +143,64 @@ public sealed class BuilderRecordingTests
         Assert.Contains("\"bar\":{\"thumb\":{\"minLength\":20}}", json);
     }
 
+    // NERC's bar is 5 wide with arrows 8 long; a bar given no arrow length writes none, so the client keeps square arrows.
+    [Fact]
+    public void Bar_WritesAnArrowLength_OnlyWhereOneIsGiven()
+    {
+        ScrollBuilder nerc = new ScrollBuilder("a").Bar(width: new PartValue<Length>.Fixed(new Length(5)), arrowLength: new PartValue<Length>.Fixed(new Length(8)));
+        ScrollBuilder plain = new ScrollBuilder("b").Bar(width: new PartValue<Length>.Fixed(new Length(5)));
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(nerc, plain)).Record().Json.Span);
+
+        Assert.Contains("\"bar\":{\"width\":5,\"arrowLength\":8}", json);
+        Assert.Contains("\"bar\":{\"width\":5}", json);
+    }
+
+    // The theme's arrow colour by name, and NERC's 4 by 2 triangle, written into the arrows part.
+    [Fact]
+    public void Bar_WritesAnArrowsGlyphValues_IntoItsArrowsPart_OnlyWhereGiven()
+    {
+        ScrollBuilder nerc = new ScrollBuilder("a").Bar(
+            arrowGlyphColor: PartValue<RgbaColor>.Of("ScrollBar.Arrow"),
+            arrowGlyphWidth: new PartValue<Length>.Fixed(new Length(4)),
+            arrowGlyphLength: new PartValue<Length>.Fixed(new Length(2)));
+        ScrollBuilder plain = new ScrollBuilder("b").Bar(width: new PartValue<Length>.Fixed(new Length(5)));
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(nerc, plain)).Record().Json.Span);
+
+        Assert.Contains("\"bar\":{\"arrows\":{\"glyphColor\":\"ScrollBar.Arrow\",\"glyphWidth\":4,\"glyphLength\":2}", json);
+        Assert.Contains("\"bar\":{\"width\":5}", json);
+    }
+
+    // A chat message's web address opens in the browser where the part says so.
+    [Fact]
+    public void Links_AndALinkColour_AreWrittenOnTheText()
+    {
+        TextBuilder message = new TextBuilder("message").Content("{chatMessageText}").Links(true).LinkColor("Accent");
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("chat", "main")).Root(message).Record().Json.Span);
+
+        Assert.Contains("\"links\":true", json);
+        Assert.Contains("\"linkColor\":\"Accent\"", json);
+    }
+
+    [Fact]
+    public void DragsWindow_IsWrittenOnThePart()
+    {
+        BoxBuilder title = new BoxBuilder("title").DragsWindow(true).Event(DesignVocabulary.Events.LeftClick, "menu:other");
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("bar", "main")).Root(title).Record().Json.Span);
+
+        Assert.Contains("\"dragsWindow\":true", json);
+    }
+
+    // NERC's bays: drawn while idle, grey arrows then and yellow while they scroll.
+    [Fact]
+    public void Bar_WritesShowsIdle_AndAnIdleGlyphColour_OnlyWhereGiven()
+    {
+        ScrollBuilder nerc = new ScrollBuilder("a").Bar(
+            arrowGlyphColor: PartValue<RgbaColor>.Of("#FFFF00"), arrowGlyphIdleColor: PartValue<RgbaColor>.Of("#808080"), showsIdle: true);
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("list")).Root(new BoxBuilder("root").Children(nerc)).Record().Json.Span);
+
+        Assert.Contains("\"bar\":{\"arrows\":{\"glyphColor\":\"#FFFF00\",\"glyphIdleColor\":\"#808080\"},\"showsIdle\":true}", json);
+    }
+
     // The pane's own table holds what it names; a name it lacks is left for the client to read from the theme.
     [Fact]
     public void Token_KeepsThePanesTableInCallOrder()
@@ -143,5 +212,17 @@ public sealed class BuilderRecordingTests
         Assert.Equal(["frame", "gap"], pane.Tokens.Select(token => token.Key));
         Assert.Equal(new TokenValue.Number(4), pane.Tokens[1].Value);
         Assert.Equal("list", pane.Contract);
+    }
+
+    [Theory]
+    [InlineData(FrameCorner.Across, "across")]
+    [InlineData(FrameCorner.Sides, "sides")]
+    public void CornerOfADockedPane_IsWrittenInTheFrameAsItsWord(FrameCorner corner, string word)
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("bar", "bottom")).Kind(FrameKind.Dock).Edge(FrameEdge.Bottom).Corner(corner).Root(new BoxBuilder("b"));
+
+        string json = System.Text.Encoding.UTF8.GetString(pane.Record().Json.Span);
+
+        Assert.Equal($"{{\"reference\":\"bar:bottom\",\"frame\":{{\"kind\":\"dock\",\"edge\":\"bottom\",\"corner\":\"{word}\"}},\"root\":{{\"box\":\"b\"}}}}", json);
     }
 }

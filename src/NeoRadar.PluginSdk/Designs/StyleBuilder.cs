@@ -648,6 +648,21 @@ public sealed class StyleBuilder
     public StyleBuilder Focusable(string authored) => Set(DesignVocabulary.Common.Focusable, PartValue<bool>.Of(authored));
 
     /// <summary>
+    /// Sets the <c>dragsWindow</c> property.
+    /// </summary>
+    public StyleBuilder DragsWindow(bool value) => Set(DesignVocabulary.Common.DragsWindow, new PartValue<bool>.Fixed(value));
+
+    /// <summary>
+    /// Sets the <c>dragsWindow</c> property.
+    /// </summary>
+    public StyleBuilder DragsWindow(PartValue<bool> value) => Set(DesignVocabulary.Common.DragsWindow, value);
+
+    /// <summary>
+    /// Sets the <c>dragsWindow</c> property as a design writes it.
+    /// </summary>
+    public StyleBuilder DragsWindow(string authored) => Set(DesignVocabulary.Common.DragsWindow, PartValue<bool>.Of(authored));
+
+    /// <summary>
     /// Sets the <c>name</c> property as a design writes it.
     /// </summary>
     public StyleBuilder Name(string authored) => Set(DesignVocabulary.Common.Name, PartValue<string>.Of(authored));
@@ -911,6 +926,36 @@ public sealed class StyleBuilder
     /// Sets the <c>selectable</c> property as a design writes it.
     /// </summary>
     public StyleBuilder Selectable(string authored) => Set(DesignVocabulary.Text.Selectable, PartValue<bool>.Of(authored));
+
+    /// <summary>
+    /// Sets the <c>links</c> property: web addresses in the text open in the browser on a click.
+    /// </summary>
+    public StyleBuilder Links(bool value) => Set(DesignVocabulary.Text.Links, new PartValue<bool>.Fixed(value));
+
+    /// <summary>
+    /// Sets the <c>links</c> property.
+    /// </summary>
+    public StyleBuilder Links(PartValue<bool> value) => Set(DesignVocabulary.Text.Links, value);
+
+    /// <summary>
+    /// Sets the <c>links</c> property as a design writes it.
+    /// </summary>
+    public StyleBuilder Links(string authored) => Set(DesignVocabulary.Text.Links, PartValue<bool>.Of(authored));
+
+    /// <summary>
+    /// Sets the <c>linkColor</c> property.
+    /// </summary>
+    public StyleBuilder LinkColor(RgbaColor value) => Set(DesignVocabulary.Text.LinkColor, new PartValue<RgbaColor>.Fixed(value));
+
+    /// <summary>
+    /// Sets the <c>linkColor</c> property.
+    /// </summary>
+    public StyleBuilder LinkColor(PartValue<RgbaColor> value) => Set(DesignVocabulary.Text.LinkColor, value);
+
+    /// <summary>
+    /// Sets the <c>linkColor</c> property as a design writes it: a colour, or a token or theme colour by name.
+    /// </summary>
+    public StyleBuilder LinkColor(string authored) => Set(DesignVocabulary.Text.LinkColor, PartValue<RgbaColor>.Of(authored));
 
     /// <summary>
     /// Sets the <c>source</c> property.

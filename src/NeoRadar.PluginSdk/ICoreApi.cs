@@ -142,4 +142,9 @@ public interface ICoreApi
     /// Gets the API for panes built on the client's design blocks, the themes that hold them and the contracts they read.
     /// </summary>
     Designs.IDesignsApi Designs { get; }
+
+    /// <summary>
+    /// Gets the API for the active package's profiles: which are open, active, main and related, and opening, closing and switching them.
+    /// </summary>
+    Profiles.IProfilesApi Profiles { get; }
 }

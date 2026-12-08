@@ -40,6 +40,8 @@ internal static class WireWords
         FrameCloseOn.Deactivate => "deactivate",
         FrameCloseOn.Escape => "escape",
         FrameCloseOn.Both => "both",
+        FrameCorner.Across => "across",
+        FrameCorner.Sides => "sides",
         FrameEdge.Top => "top",
         FrameEdge.Bottom => "bottom",
         FrameEdge.Left => "left",

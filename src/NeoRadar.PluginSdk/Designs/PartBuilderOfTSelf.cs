@@ -606,6 +606,21 @@ public abstract class PartBuilder<TSelf> : PartBuilder
     public TSelf Focusable(string authored) => Set(DesignVocabulary.Common.Focusable, PartValue<bool>.Of(authored));
 
     /// <summary>
+    /// Sets the <c>dragsWindow</c> property.
+    /// </summary>
+    public TSelf DragsWindow(bool value) => Set(DesignVocabulary.Common.DragsWindow, new PartValue<bool>.Fixed(value));
+
+    /// <summary>
+    /// Sets the <c>dragsWindow</c> property.
+    /// </summary>
+    public TSelf DragsWindow(PartValue<bool> value) => Set(DesignVocabulary.Common.DragsWindow, value);
+
+    /// <summary>
+    /// Sets the <c>dragsWindow</c> property as a design writes it.
+    /// </summary>
+    public TSelf DragsWindow(string authored) => Set(DesignVocabulary.Common.DragsWindow, PartValue<bool>.Of(authored));
+
+    /// <summary>
     /// Sets the <c>name</c> property as a design writes it.
     /// </summary>
     public TSelf Name(string authored) => Set(DesignVocabulary.Common.Name, PartValue<string>.Of(authored));

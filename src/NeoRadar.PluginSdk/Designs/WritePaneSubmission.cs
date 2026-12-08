@@ -40,7 +40,7 @@ internal static class WritePaneSubmission
     // Past this many parts deep the client refuses the pane whole; a part held inside itself stops here too.
     private const int DeepestPart = 64;
 
-    private static readonly string[] s_ownMembers = ["layout", "overflow", "source", "pane", "part"];
+    private static readonly string[] s_ownMembers = ["layout", "overflow", "source", "pane", "component", "part"];
 
     private static readonly string[] s_roles = ["template", "header", "footer", "empty", "group"];
 
@@ -109,6 +109,14 @@ internal static class WritePaneSubmission
             writer.WriteEndObject();
         }
 
+        if (pane.RecordedMenus.Count > 0)
+        {
+            writer.WriteStartObject("menus");
+            foreach (MenuBuilder menu in pane.RecordedMenus)
+                Menu(writer, menu);
+            writer.WriteEndObject();
+        }
+
         if (pane.RootPart is RecordedPart root)
         {
             writer.WritePropertyName("root");
@@ -116,6 +124,68 @@ internal static class WritePaneSubmission
         }
 
         writer.WriteEndObject();
+    }
+
+    // A menu's entries in order, each an object whose first member names its kind, as a design file writes them.
+    private static void Menu(Utf8JsonWriter writer, MenuBuilder menu)
+    {
+        writer.WriteStartObject(menu.Name);
+        if (menu.RecordedMinWidth is Length minWidth)
+            FrameValue(writer, "minWidth", minWidth);
+        writer.WriteStartArray("entries");
+        foreach (RecordedMenuEntry entry in menu.Entries)
+        {
+            writer.WriteStartObject();
+            switch (entry)
+            {
+                case RecordedMenuEntry.Action action:
+                    writer.WriteString("action", action.Reference);
+                    Text(writer, "label", action.Label);
+                    Text(writer, "icon", action.Icon);
+                    EntryStates(writer, null, action.IsOn, action.IsEnabled);
+                    break;
+                case RecordedMenuEntry.Separator:
+                    writer.WriteBoolean("separator", true);
+                    break;
+                case RecordedMenuEntry.Header header:
+                    writer.WriteString("header", header.Label);
+                    break;
+                case RecordedMenuEntry.Submenu submenu:
+                    writer.WriteString("submenu", submenu.Menu);
+                    Text(writer, "label", submenu.Label);
+                    break;
+                case RecordedMenuEntry.Generated generated:
+                    writer.WriteString("generated", generated.Section);
+                    Text(writer, "action", generated.Reference);
+                    Text(writer, "label", generated.Label);
+                    Text(writer, "groupBy", generated.GroupBy);
+                    Text(writer, "groupSeparator", generated.GroupSeparator);
+                    EntryStates(writer, generated.When, generated.IsOn, generated.IsEnabled);
+                    break;
+                case RecordedMenuEntry.Value value:
+                    writer.WriteString("value", value.Written);
+                    writer.WriteString("action", value.Reference);
+                    Text(writer, "label", value.Label);
+                    EntryStates(writer, null, value.IsOn, value.IsEnabled);
+                    break;
+            }
+
+            writer.WriteEndObject();
+        }
+
+        writer.WriteEndArray();
+        writer.WriteEndObject();
+    }
+
+    private static void EntryStates(Utf8JsonWriter writer, Condition? when, Condition? isOn, Condition? isEnabled)
+    {
+        foreach ((string name, Condition? condition) in new[] { ("when", when), ("isOn", isOn), ("isEnabled", isEnabled) })
+        {
+            if (condition is null) continue;
+
+            writer.WritePropertyName(name);
+            ConditionValue(writer, condition);
+        }
     }
 
     private static void Token(Utf8JsonWriter writer, TokenValue token)
@@ -225,7 +295,7 @@ internal static class WritePaneSubmission
         writer.WriteEndObject();
     }
 
-    // A part's block first, then its own members, styles, states, events, values in call order, state blocks, children and roles.
+    // A part's block first, then its own members, styles, states, events, values in call order, state blocks, children, roles and slots.
     private static void Body(Utf8JsonWriter writer, RecordedPart part, bool isPart, int depth = 0)
     {
         if (depth > DeepestPart)
@@ -317,6 +387,18 @@ internal static class WritePaneSubmission
                 writer.WritePropertyName(role);
                 Body(writer, held.Value, isPart: true, depth + 1);
             }
+        }
+
+        if (part.SlotParts.Count > 0)
+        {
+            writer.WriteStartObject("slots");
+            foreach (KeyValuePair<string, RecordedPart> slot in part.SlotParts)
+            {
+                writer.WritePropertyName(slot.Key);
+                Body(writer, slot.Value, isPart: true, depth + 1);
+            }
+
+            writer.WriteEndObject();
         }
     }
 
@@ -546,19 +628,39 @@ internal static class WritePaneSubmission
         Optional(writer, "autoHide", bar.AutoHide);
         BarPart(writer, "track", bar.Track, null);
         BarPart(writer, "thumb", bar.Thumb ?? (bar.ThumbMinLength is null ? null : new RecordedPart("style", null)), bar.ThumbMinLength);
-        BarPart(writer, "arrows", bar.Arrows, null);
+        bool glyph = bar.ArrowGlyphColor is not null || bar.ArrowGlyphWidth is not null || bar.ArrowGlyphLength is not null
+            || bar.ArrowGlyphIdleColor is not null;
+        if (BarPartOpened(writer, "arrows", bar.Arrows ?? (glyph ? new RecordedPart("style", null) : null)))
+        {
+            Optional(writer, "glyphColor", bar.ArrowGlyphColor);
+            Optional(writer, "glyphIdleColor", bar.ArrowGlyphIdleColor);
+            Optional(writer, "glyphWidth", bar.ArrowGlyphWidth);
+            Optional(writer, "glyphLength", bar.ArrowGlyphLength);
+            writer.WriteEndObject();
+        }
+
+        Optional(writer, "arrowLength", bar.ArrowLength);
+        Optional(writer, "showsIdle", bar.ShowsIdle);
         writer.WriteEndObject();
     }
 
     private static void BarPart(Utf8JsonWriter writer, string name, RecordedPart? part, PartValue<Length>? minLength)
     {
-        if (part is null) return;
+        if (!BarPartOpened(writer, name, part)) return;
+
+        Optional(writer, "minLength", minLength);
+        writer.WriteEndObject();
+    }
+
+    // Leaves the part's object open for the values only its place takes.
+    private static bool BarPartOpened(Utf8JsonWriter writer, string name, RecordedPart? part)
+    {
+        if (part is null) return false;
 
         writer.WriteStartObject(name);
         if (part.Id is not null) writer.WriteString(BarPartNameMember, part.Id);
         Members(writer, part);
-        Optional(writer, "minLength", minLength);
-        writer.WriteEndObject();
+        return true;
     }
 
     // The tag item as a labels file writes one, its fields by the names the file gives them.

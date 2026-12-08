@@ -188,6 +188,8 @@ internal sealed class EventLogFeature :
     // Client threads.
     public void OnActiveProfileChanged(ActiveProfileChangedEvent evt) => Heard(nameof(OnActiveProfileChanged), evt.ProfileName ?? "none");
 
+    public void OnProfilesChanged(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent evt) => Heard(nameof(OnProfilesChanged), "may differ");
+
     // A client thread, once a second, never re-entered.
     public void OnTimer(TimerEvent evt)
     {

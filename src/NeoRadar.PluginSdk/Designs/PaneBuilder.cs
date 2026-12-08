@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.IO;
 using System.Linq;
+using System.Text;
 using NeoRadar.PluginSdk.Rendering;
 
 namespace NeoRadar.PluginSdk.Designs;
@@ -58,6 +60,8 @@ public sealed class PaneBuilder
 
     internal List<KeyValuePair<string, object>> Frame { get; } = [];
 
+    internal List<MenuBuilder> RecordedMenus { get; } = [];
+
     /// <summary>
     /// Sets the pane's root part.
     /// </summary>
@@ -73,6 +77,16 @@ public sealed class PaneBuilder
     public PaneBuilder Choices(ChoicesBuilder choices)
     {
         RecordedChoices = choices;
+        return this;
+    }
+
+    /// <summary>
+    /// Adds menus the pane's parts open by naming <c>menu:&lt;name&gt;</c>, which go into the theme's set with the pane.
+    /// </summary>
+    /// <remarks>Only a replacement in a theme carries menus; the client ignores those of a pane over the plugin's own contract, with a finding.</remarks>
+    public PaneBuilder Menus(params MenuBuilder[] menus)
+    {
+        RecordedMenus.AddRange(menus);
         return this;
     }
 
@@ -158,6 +172,16 @@ public sealed class PaneBuilder
     public PaneBuilder Edge(FrameEdge edge) => SetFrame("edge", edge);
 
     /// <summary>
+    /// Sets whether the side bars run past a docked top or bottom pane, so that it sits between them.
+    /// </summary>
+    /// <remarks>
+    /// Set it on a top or bottom pane. <see cref="FrameCorner.Across"/>, the default, spans the window's full width, so the
+    /// left and right bars end against it. <see cref="FrameCorner.Sides"/> sits between the left and right bars, which run
+    /// to the window's top or foot. A left or right pane ignores it.
+    /// </remarks>
+    public PaneBuilder Corner(FrameCorner corner) => SetFrame("corner", corner);
+
+    /// <summary>
     /// Sets the window's width, where <c>fill</c> is refused and the contract's default is used.
     /// </summary>
     public PaneBuilder Width(PartSize width) => SetFrame("width", width);
@@ -241,6 +265,17 @@ public sealed class PaneBuilder
     /// Sets the window's chrome.
     /// </summary>
     public PaneBuilder Chrome(FrameChrome chrome) => SetFrame("chrome", chrome);
+
+    /// <summary>
+    /// Writes the pane's submission as the client reads it, one line of compact JSON, the form DesignShot's <c>draw --wire</c> reads.
+    /// </summary>
+    /// <remarks>For a plugin's tests: the images the pane names are not written, as DesignShot reads its own.</remarks>
+    public void WriteSubmission(TextWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        writer.Write(Encoding.UTF8.GetString(WritePaneSubmission.Write(this)));
+        writer.Write('\n');
+    }
 
     // The pane as the client's reader replays it, with each image's bytes by the asset path it is given under.
     internal PaneRecording Record()
