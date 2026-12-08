@@ -269,6 +269,17 @@ public static class DesignVocabulary
         /// Gets the <c>selectable</c> property.
         /// </summary>
         public static ValueProperty<bool> Selectable { get; } = new("selectable", "text");
+
+        /// <summary>
+        /// Gets the <c>links</c> property: web addresses in the text draw in <see cref="LinkColor"/>, show a hand and an underline
+        /// under the pointer, and open in the browser on a left click, which runs no click of the part or its row.
+        /// </summary>
+        public static ValueProperty<bool> Links { get; } = new("links", "text");
+
+        /// <summary>
+        /// Gets the <c>linkColor</c> property: the colour a link draws in; unset, the theme's link colour.
+        /// </summary>
+        public static ValueProperty<RgbaColor> LinkColor { get; } = new("linkColor", "text");
     }
 
     /// <summary>

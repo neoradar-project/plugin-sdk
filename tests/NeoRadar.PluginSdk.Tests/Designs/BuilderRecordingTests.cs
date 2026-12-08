@@ -170,6 +170,17 @@ public sealed class BuilderRecordingTests
         Assert.Contains("\"bar\":{\"width\":5}", json);
     }
 
+    // A chat message's web address opens in the browser where the part says so.
+    [Fact]
+    public void Links_AndALinkColour_AreWrittenOnTheText()
+    {
+        TextBuilder message = new TextBuilder("message").Content("{chatMessageText}").Links(true).LinkColor("Accent");
+        string json = System.Text.Encoding.UTF8.GetString(new PaneBuilder(new PaneReference("chat", "main")).Root(message).Record().Json.Span);
+
+        Assert.Contains("\"links\":true", json);
+        Assert.Contains("\"linkColor\":\"Accent\"", json);
+    }
+
     [Fact]
     public void DragsWindow_IsWrittenOnThePart()
     {

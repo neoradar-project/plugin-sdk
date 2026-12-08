@@ -291,4 +291,34 @@ public sealed class TextBuilder : PartBuilder<TextBuilder>
     /// Sets the <c>selectable</c> property as a design writes it.
     /// </summary>
     public TextBuilder Selectable(string authored) => Set(DesignVocabulary.Text.Selectable, PartValue<bool>.Of(authored));
+
+    /// <summary>
+    /// Sets the <c>links</c> property: web addresses in the text open in the browser on a click.
+    /// </summary>
+    public TextBuilder Links(bool value) => Set(DesignVocabulary.Text.Links, new PartValue<bool>.Fixed(value));
+
+    /// <summary>
+    /// Sets the <c>links</c> property.
+    /// </summary>
+    public TextBuilder Links(PartValue<bool> value) => Set(DesignVocabulary.Text.Links, value);
+
+    /// <summary>
+    /// Sets the <c>links</c> property as a design writes it.
+    /// </summary>
+    public TextBuilder Links(string authored) => Set(DesignVocabulary.Text.Links, PartValue<bool>.Of(authored));
+
+    /// <summary>
+    /// Sets the <c>linkColor</c> property.
+    /// </summary>
+    public TextBuilder LinkColor(RgbaColor value) => Set(DesignVocabulary.Text.LinkColor, new PartValue<RgbaColor>.Fixed(value));
+
+    /// <summary>
+    /// Sets the <c>linkColor</c> property.
+    /// </summary>
+    public TextBuilder LinkColor(PartValue<RgbaColor> value) => Set(DesignVocabulary.Text.LinkColor, value);
+
+    /// <summary>
+    /// Sets the <c>linkColor</c> property as a design writes it: a colour, or a token or theme colour by name.
+    /// </summary>
+    public TextBuilder LinkColor(string authored) => Set(DesignVocabulary.Text.LinkColor, PartValue<RgbaColor>.Of(authored));
 }
