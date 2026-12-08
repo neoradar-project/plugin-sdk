@@ -156,6 +156,8 @@ internal static class WritePaneSubmission
                     writer.WriteString("generated", generated.Section);
                     Text(writer, "action", generated.Reference);
                     Text(writer, "label", generated.Label);
+                    Text(writer, "groupBy", generated.GroupBy);
+                    Text(writer, "groupSeparator", generated.GroupSeparator);
                     EntryStates(writer, generated.When, generated.IsOn, generated.IsEnabled);
                     break;
                 case RecordedMenuEntry.Value value:

@@ -61,6 +61,19 @@ public sealed class MenuWireTests
             Encoding.UTF8.GetString(pane.Record().Json.Span));
     }
 
+    // NERC's Open lists the package's profiles in folder submenus, the client making one per folder path.
+    [Fact]
+    public void AGroupedEntry_WritesItsGroupKeyAndSeparator_AfterItsLabel()
+    {
+        PaneBuilder pane = new PaneBuilder(new PaneReference("bar", "main")).Menus(new MenuBuilder("openProfile")
+            .GeneratedInGroups(MenuSections.PackageProfiles, "profileFolder", "/", "openProfile:&profileId", label: "&profileName"));
+
+        Assert.Equal(
+            "{\"reference\":\"bar:main\",\"menus\":{\"openProfile\":{\"entries\":[{\"generated\":\"packageProfiles\",\"action\":\"openProfile:&profileId\","
+            + "\"label\":\"&profileName\",\"groupBy\":\"profileFolder\",\"groupSeparator\":\"/\"}]}}}",
+            Encoding.UTF8.GetString(pane.Record().Json.Span));
+    }
+
     // Nothing is checked here: a name the client refuses still crosses, so the client's finding names it.
     [Fact]
     public void ReservedMenuName_AndUnknownSection_StillCross()

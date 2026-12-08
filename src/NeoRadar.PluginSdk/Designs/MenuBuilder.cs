@@ -87,7 +87,37 @@ public sealed class MenuBuilder
     public MenuBuilder Generated(
         string section, string? reference = null, Condition? when = null, Condition? isOn = null, Condition? isEnabled = null, string? label = null)
     {
-        Entries.Add(new RecordedMenuEntry.Generated(section, reference, when, isOn, isEnabled, label));
+        Entries.Add(new RecordedMenuEntry.Generated(section, reference, when, isOn, isEnabled, label, null, null));
+        return this;
+    }
+
+    /// <summary>
+    /// Adds the rows of a section as <see cref="Generated"/> does, each put in a submenu titled with its value of a row key.
+    /// </summary>
+    /// <remarks>
+    /// A row whose value is empty lists in this menu, before the submenus. Each submenu lists its own rows first, then a submenu
+    /// for each group one level in, in the order of the group's first row. The client makes the submenus, drawn by this menu's
+    /// look, and they count against no menu limit.
+    /// </remarks>
+    /// <param name="section">A section the client makes, named in <see cref="MenuSections"/>, or a value set of the opening pane.</param>
+    /// <param name="groupBy">The row key whose value names each row's submenu, such as <c>profileFolder</c>.</param>
+    /// <param name="groupSeparator">Splits the value into nested submenus, such as <c>/</c> for a folder path; null keeps one level.</param>
+    /// <param name="reference">The action each row runs, read in the row's scope; null runs the row's own.</param>
+    /// <param name="when">Which rows are listed, read over each row's keys; null lists every row.</param>
+    /// <param name="isOn">When a row reads as on; null takes the row's own on state.</param>
+    /// <param name="isEnabled">When a row may run, beside its action being available; null leaves it to the action.</param>
+    /// <param name="label">The text each row shows, or a whole <c>&amp;key</c> read over the row; null shows the row's own.</param>
+    public MenuBuilder GeneratedInGroups(
+        string section,
+        string groupBy,
+        string? groupSeparator = null,
+        string? reference = null,
+        Condition? when = null,
+        Condition? isOn = null,
+        Condition? isEnabled = null,
+        string? label = null)
+    {
+        Entries.Add(new RecordedMenuEntry.Generated(section, reference, when, isOn, isEnabled, label, groupBy, groupSeparator));
         return this;
     }
 
@@ -118,7 +148,9 @@ internal abstract record RecordedMenuEntry
 
     public sealed record Submenu(string Menu, string? Label) : RecordedMenuEntry;
 
-    public sealed record Generated(string Section, string? Reference, Condition? When, Condition? IsOn, Condition? IsEnabled, string? Label) : RecordedMenuEntry;
+    public sealed record Generated(
+        string Section, string? Reference, Condition? When, Condition? IsOn, Condition? IsEnabled, string? Label, string? GroupBy, string? GroupSeparator)
+        : RecordedMenuEntry;
 
     public sealed record Value(string Written, string Reference, string? Label, Condition? IsOn, Condition? IsEnabled) : RecordedMenuEntry;
 }

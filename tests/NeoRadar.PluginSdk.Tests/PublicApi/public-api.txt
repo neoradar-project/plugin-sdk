@@ -4373,3 +4373,4 @@ NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(bool value)
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(string authored)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder GeneratedInGroups(string section, string groupBy, string? groupSeparator = null, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
