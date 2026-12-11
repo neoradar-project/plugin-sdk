@@ -4,11 +4,11 @@ using NeoRadar.PluginSdk.Airport;
 namespace NeoRadar.PluginSdk.Flightplan;
 
 /// <summary>
-/// Provides read access to filed flight plans, assigns a flight's runways and procedures, and amends and files plans.
+/// Provides read access to filed flight plans, assigns a flight's runways and procedures, and sends plans.
 /// </summary>
 /// <remarks>Options are the client's own menus' for the origin (departure) or destination (arrival), empty when the user is
 /// not ATC or another controller tracks the flight. Each assign allows five calls, then one a second and per aircraft.
-/// Amend and file share three calls, then one every five seconds, and one per aircraft every ten seconds; a call spends one
+/// Send allows three calls, then one every five seconds, and one per aircraft every ten seconds; a call spends one
 /// only once it passes every check and goes to be sent. A refused call is written once in ten seconds to the plugin's log
 /// with its reason.</remarks>
 public interface IFlightplanApi
@@ -55,25 +55,20 @@ public interface IFlightplanApi
     bool AssignProcedure(string callsign, ProcedureType type, string procedure, string runway);
 
     /// <summary>
-    /// Changes the given fields of a flight's plan and sends the amended plan in one message.
+    /// Sends a flight's plan from the user's callsign in one message: it changes the plan held, or creates one for a
+    /// connected pilot who has none.
     /// </summary>
-    /// <remarks>Any controller may amend any flight's plan, as the client's flight plan dialog may.</remarks>
+    /// <remarks>Any controller may send any flight's plan, as the client's flight plan dialog may. A pilot's own plan is never
+    /// overwritten by one made for a flight that had none.</remarks>
     /// <param name="callsign">The aircraft's callsign.</param>
-    /// <param name="amendment">The fields to change; a null member keeps the plan's value.</param>
-    /// <returns>False with nothing sent if the call was throttled, the user is not connected as a controller, a field is not
-    /// one the dialog takes (the log names it), no field changes the plan, the flight has no plan, the call is made while
-    /// this plugin's own <see cref="BasePlugin.OnFlightplanUpdated"/> for the same flight is running, or the plan or the
-    /// session changed between the checks and the send.</returns>
-    bool Amend(string callsign, FlightplanAmendment amendment);
-
-    /// <summary>
-    /// Files a plan for a connected pilot who has none, sent as an amendment from the user's callsign.
-    /// </summary>
-    /// <param name="callsign">The pilot's callsign.</param>
-    /// <param name="filing">The plan to file.</param>
-    /// <returns>False with nothing sent if the call was throttled, the user is not connected as a controller, a field is not
-    /// one the dialog takes (the log names it), the flight already has a plan, the callsign is not a connected pilot, the
-    /// call is made while this plugin's own <see cref="BasePlugin.OnFlightplanUpdated"/> for the same flight is running, or
-    /// a plan arrived or the session changed between the checks and the send.</returns>
-    bool File(string callsign, FlightplanFiling filing);
+    /// <param name="fields">The fields to send; a null member keeps the held plan's value, or is blank where no plan is held.</param>
+    /// <returns>False with nothing sent if the callsign or the fields are missing, no flight plan service is running, the call
+    /// was throttled, the user is not connected as a controller, a field is not one the dialog takes (the log names it), or the
+    /// call is made while this plugin's own <see cref="BasePlugin.OnFlightplanUpdated"/> for the same flight is running. With
+    /// a plan held, also false if no field changes it, or any field of the held plan changed, the plan went or the session
+    /// changed between the client's check and the send. With no plan held, also false if any of the six fields a new plan
+    /// must carry is null or empty (flight rules, aircraft type, origin, destination, true airspeed and cruise level), the
+    /// callsign is not a connected pilot, or a plan arrived, the pilot left or the session changed between the client's
+    /// check and the send.</returns>
+    bool Send(string callsign, FlightplanFields fields);
 }

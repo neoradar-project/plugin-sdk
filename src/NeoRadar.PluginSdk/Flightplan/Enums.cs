@@ -6,9 +6,9 @@ namespace NeoRadar.PluginSdk.Flightplan;
 public enum VoiceType
 {
     /// <summary>
-    /// The pilot can send and receive voice, which is also what a plan with no voice marker reads as.
+    /// The pilot both transmits and receives by voice; a plan with no /V/, /R/ or /T/ marker reads as this.
     /// </summary>
-    Full = 0,
+    Voice = 0,
 
     /// <summary>
     /// The pilot can receive voice and replies by text.

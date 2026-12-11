@@ -17,6 +17,7 @@ public interface INavdataApi
     /// <summary>
     /// Gets every navaid with the given identifier, since identifiers are not unique worldwide.
     /// </summary>
+    /// <remarks>Searches the navdata only; for the position a controller means by a name, use <see cref="Geography.IGeographyApi.FindFix"/>.</remarks>
     IReadOnlyList<NavaidInfo> GetNavaids(string identifier);
 
     /// <summary>
