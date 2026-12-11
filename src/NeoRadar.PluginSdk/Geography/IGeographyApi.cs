@@ -19,11 +19,12 @@ public interface IGeographyApi
     IReadOnlyList<PositionInfo> GetPositions();
 
     /// <summary>
-    /// Finds the fix with the given identifier nearest a reference point.
+    /// Finds the named point (fix, navaid or airport) nearest a reference point: the position a controller means by the name.
     /// </summary>
     /// <remarks>
     /// The package's point layers are searched before the navdata. With no reference, or only half of one, the user's
     /// own position is the reference; with no own position either, as before connecting, the call returns null.
+    /// For a navaid's frequency and other details, use <see cref="Navdata.INavdataApi.GetNavaids"/>.
     /// </remarks>
     /// <param name="identifier">The fix's identifier.</param>
     /// <param name="nearLatitude">The reference latitude in decimal degrees.</param>
