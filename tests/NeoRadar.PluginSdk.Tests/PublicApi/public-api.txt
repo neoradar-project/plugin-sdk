@@ -886,46 +886,28 @@ NeoRadar.PluginSdk.Flightplan.Flightplan :: string RawType { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: string Remarks { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: string TransponderEquipment { get; init; }
 NeoRadar.PluginSdk.Flightplan.Flightplan :: string WakeCategory { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: .ctor()
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: NeoRadar.PluginSdk.Flightplan.FlightRule? FlightRule { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: bool Equals(NeoRadar.PluginSdk.Flightplan.FlightplanAmendment? other)
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: int? CruiseLevelFeet { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: int? TrueAirspeedKnots { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: override bool Equals(object? obj)
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: override int GetHashCode()
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: override string ToString()
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: static bool op_Equality(NeoRadar.PluginSdk.Flightplan.FlightplanAmendment? left, NeoRadar.PluginSdk.Flightplan.FlightplanAmendment? right)
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.FlightplanAmendment? left, NeoRadar.PluginSdk.Flightplan.FlightplanAmendment? right)
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: string? AircraftType { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: string? Alternate { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: string? Destination { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: string? Eobt { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: string? Origin { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: string? Remarks { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: string? Route { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanAmendment :: string? WakeCategory { get; init; }
 NeoRadar.PluginSdk.Flightplan.FlightplanChangeSource :: Controller = 2
 NeoRadar.PluginSdk.Flightplan.FlightplanChangeSource :: Network = 0
 NeoRadar.PluginSdk.Flightplan.FlightplanChangeSource :: Plugin = 3
 NeoRadar.PluginSdk.Flightplan.FlightplanChangeSource :: Server = 1
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: .ctor()
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: bool Equals(NeoRadar.PluginSdk.Flightplan.FlightplanFiling? other)
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: override bool Equals(object? obj)
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: override int GetHashCode()
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: override string ToString()
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: required NeoRadar.PluginSdk.Flightplan.FlightRule FlightRule { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: required int CruiseLevelFeet { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: required int TrueAirspeedKnots { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: required string AircraftType { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: required string Destination { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: required string Origin { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: static bool op_Equality(NeoRadar.PluginSdk.Flightplan.FlightplanFiling? left, NeoRadar.PluginSdk.Flightplan.FlightplanFiling? right)
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.FlightplanFiling? left, NeoRadar.PluginSdk.Flightplan.FlightplanFiling? right)
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: string Alternate { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: string Eobt { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: string Remarks { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: string Route { get; init; }
-NeoRadar.PluginSdk.Flightplan.FlightplanFiling :: string WakeCategory { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: .ctor()
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: NeoRadar.PluginSdk.Flightplan.FlightRule? FlightRule { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: bool Equals(NeoRadar.PluginSdk.Flightplan.FlightplanFields? other)
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: int? CruiseLevelFeet { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: int? TrueAirspeedKnots { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: override int GetHashCode()
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: override string ToString()
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: static bool op_Equality(NeoRadar.PluginSdk.Flightplan.FlightplanFields? left, NeoRadar.PluginSdk.Flightplan.FlightplanFields? right)
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: static bool op_Inequality(NeoRadar.PluginSdk.Flightplan.FlightplanFields? left, NeoRadar.PluginSdk.Flightplan.FlightplanFields? right)
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: string? AircraftType { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: string? Alternate { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: string? Destination { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: string? Eobt { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: string? Origin { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: string? Remarks { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: string? Route { get; init; }
+NeoRadar.PluginSdk.Flightplan.FlightplanFields :: string? WakeCategory { get; init; }
 NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent :: .ctor(string Callsign)
 NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent :: bool Equals(NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent? other)
 NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent :: override bool Equals(object? obj)
@@ -977,10 +959,9 @@ NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: NeoRadar.PluginSdk.Flightplan.Fl
 NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Flightplan.Flightplan> GetAll()
 NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Flightplan.ProcedureOption> GetProcedureOptions(string callsign, NeoRadar.PluginSdk.Flightplan.ProcedureType type, string runway)
 NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Flightplan.RunwayOption> GetRunwayOptions(string callsign, NeoRadar.PluginSdk.Airport.RunwayType type)
-NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: bool Amend(string callsign, NeoRadar.PluginSdk.Flightplan.FlightplanAmendment amendment)
 NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: bool AssignProcedure(string callsign, NeoRadar.PluginSdk.Flightplan.ProcedureType type, string procedure, string runway)
 NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: bool AssignRunway(string callsign, NeoRadar.PluginSdk.Airport.RunwayType type, string runway)
-NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: bool File(string callsign, NeoRadar.PluginSdk.Flightplan.FlightplanFiling filing)
+NeoRadar.PluginSdk.Flightplan.IFlightplanApi :: bool Send(string callsign, NeoRadar.PluginSdk.Flightplan.FlightplanFields fields)
 NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment :: .ctor(NeoRadar.PluginSdk.Flightplan.RouteWaypoint From, NeoRadar.PluginSdk.Flightplan.RouteWaypoint To, string Airway, int Heading = 0, int MinimumLevel = -1)
 NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment :: NeoRadar.PluginSdk.Flightplan.RouteWaypoint From { get; init; }
 NeoRadar.PluginSdk.Flightplan.ParsedRouteSegment :: NeoRadar.PluginSdk.Flightplan.RouteWaypoint To { get; init; }
@@ -2444,8 +2425,7 @@ sealed record NeoRadar.PluginSdk.Coordination.CoordinationSummary : System.IEqua
 sealed record NeoRadar.PluginSdk.Expressions.ExpressionDefinition : System.IEquatable<NeoRadar.PluginSdk.Expressions.ExpressionDefinition>
 sealed record NeoRadar.PluginSdk.Flightplan.AircraftDimensions : System.IEquatable<NeoRadar.PluginSdk.Flightplan.AircraftDimensions>
 sealed record NeoRadar.PluginSdk.Flightplan.Flightplan : System.IEquatable<NeoRadar.PluginSdk.Flightplan.Flightplan>
-sealed record NeoRadar.PluginSdk.Flightplan.FlightplanAmendment : System.IEquatable<NeoRadar.PluginSdk.Flightplan.FlightplanAmendment>
-sealed record NeoRadar.PluginSdk.Flightplan.FlightplanFiling : System.IEquatable<NeoRadar.PluginSdk.Flightplan.FlightplanFiling>
+sealed record NeoRadar.PluginSdk.Flightplan.FlightplanFields : System.IEquatable<NeoRadar.PluginSdk.Flightplan.FlightplanFields>
 sealed record NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent : System.IEquatable<NeoRadar.PluginSdk.Flightplan.FlightplanRemovedEvent>
 sealed record NeoRadar.PluginSdk.Flightplan.FlightplanRouteChangedEvent : System.IEquatable<NeoRadar.PluginSdk.Flightplan.FlightplanRouteChangedEvent>
 sealed record NeoRadar.PluginSdk.Flightplan.FlightplanUpdatedEvent : System.IEquatable<NeoRadar.PluginSdk.Flightplan.FlightplanUpdatedEvent>

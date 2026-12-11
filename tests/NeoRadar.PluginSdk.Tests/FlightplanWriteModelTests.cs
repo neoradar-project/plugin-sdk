@@ -7,7 +7,7 @@ using Xunit;
 
 namespace NeoRadar.PluginSdk.Tests;
 
-// A plugin writes only what the client's flight plan dialog lets the user write, and never the callsign.
+// A plugin sends only what the client's flight plan dialog lets the user write, and never the callsign.
 public sealed class FlightplanWriteModelTests
 {
     private static readonly string[] s_dialogFields =
@@ -16,12 +16,10 @@ public sealed class FlightplanWriteModelTests
         "TrueAirspeedKnots", "WakeCategory",
     ];
 
-    [Theory]
-    [InlineData(typeof(FlightplanAmendment))]
-    [InlineData(typeof(FlightplanFiling))]
-    public void AWriteRecord_CarriesTheDialogsFieldsAndNoOther(Type record)
+    [Fact]
+    public void TheFields_CarryTheDialogsFieldsAndNoOther()
     {
-        string[] members = record.GetProperties(BindingFlags.Public | BindingFlags.Instance).Select(p => p.Name).Order(StringComparer.Ordinal).ToArray();
+        string[] members = typeof(FlightplanFields).GetProperties(BindingFlags.Public | BindingFlags.Instance).Select(p => p.Name).Order(StringComparer.Ordinal).ToArray();
 
         Assert.Equal(s_dialogFields, members);
     }
@@ -36,28 +34,36 @@ public sealed class FlightplanWriteModelTests
     [InlineData("FlightTimeMinutes")]
     [InlineData("FuelTimeHours")]
     [InlineData("FuelTimeMinutes")]
-    public void NoWriteRecord_CarriesTheCallsignTheEquipmentTheOffBlockTimeTheTimeEnRouteOrTheEndurance(string member)
+    public void TheFields_CarryNoCallsignEquipmentOffBlockTimeTimeEnRouteOrEndurance(string member)
     {
-        Assert.Null(typeof(FlightplanAmendment).GetProperty(member));
-        Assert.Null(typeof(FlightplanFiling).GetProperty(member));
+        Assert.Null(typeof(FlightplanFields).GetProperty(member));
     }
 
     [Fact]
-    public void AnAmendment_ChangesNothingByDefault()
+    public void TheFields_KeepEveryHeldValueByDefault()
     {
-        FlightplanAmendment amendment = new();
+        FlightplanFields fields = new();
 
-        Assert.All(typeof(FlightplanAmendment).GetProperties(), p => Assert.Null(p.GetValue(amendment)));
+        Assert.All(typeof(FlightplanFields).GetProperties(), p => Assert.Null(p.GetValue(fields)));
+    }
+
+    // A plugin may name only the fields it sends, whether or not a plan is held; the host refuses a missing required box.
+    [Fact]
+    public void TheFields_RequireNoMember()
+    {
+        Assert.DoesNotContain(typeof(FlightplanFields).GetProperties(), p => p.IsDefined(typeof(RequiredMemberAttribute)));
     }
 
     [Fact]
-    public void AFiling_RequiresTheDialogsRequiredBoxes()
+    public void Send_IsTheOnlyFlightplanWrite_ThatTakesTheFields()
     {
-        string[] required = typeof(FlightplanFiling).GetProperties()
-            .Where(p => p.IsDefined(typeof(RequiredMemberAttribute)))
-            .Select(p => p.Name).Order(StringComparer.Ordinal).ToArray();
+        string[] writes = typeof(IFlightplanApi).GetMethods()
+            .Where(m => m.GetParameters().Any(p => p.ParameterType == typeof(FlightplanFields)))
+            .Select(m => m.Name).ToArray();
 
-        Assert.Equal(["AircraftType", "CruiseLevelFeet", "Destination", "FlightRule", "Origin", "TrueAirspeedKnots"], required);
+        Assert.Equal(["Send"], writes);
+        Assert.Null(typeof(IFlightplanApi).GetMethod("Amend"));
+        Assert.Null(typeof(IFlightplanApi).GetMethod("File"));
     }
 
     // The values cross the plugin ABI as integers.

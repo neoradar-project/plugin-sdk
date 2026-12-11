@@ -36,19 +36,11 @@ internal sealed class FakeFlightplanApi : IFlightplanApi
         return true;
     }
 
-    public List<(string Callsign, FlightplanAmendment Amendment)> Amended { get; } = new();
+    public List<(string Callsign, FlightplanFields Fields)> Sent { get; } = new();
 
-    public List<(string Callsign, FlightplanFiling Filing)> Filed { get; } = new();
-
-    public bool Amend(string callsign, FlightplanAmendment amendment)
+    public bool Send(string callsign, FlightplanFields fields)
     {
-        Amended.Add((callsign, amendment));
-        return true;
-    }
-
-    public bool File(string callsign, FlightplanFiling filing)
-    {
-        Filed.Add((callsign, filing));
+        Sent.Add((callsign, fields));
         return true;
     }
 }
