@@ -311,8 +311,8 @@ public sealed record Flightplan
     /// <summary>
     /// Gets the pilot's voice capability.
     /// </summary>
-    /// <remarks>A plan whose remarks carry no /V/, /R/ or /T/ reads <see cref="VoiceType.Full"/>, as VATSIM treats it.</remarks>
-    public VoiceType VoiceType { get; init; } = VoiceType.Full;
+    /// <remarks>A plan whose remarks carry no /V/, /R/ or /T/ reads <see cref="VoiceType.Voice"/>, as VATSIM treats it.</remarks>
+    public VoiceType VoiceType { get; init; } = VoiceType.Voice;
 
     /// <summary>
     /// Gets a value indicating whether the filed equipment declares RVSM approval, or null when the equipment field cannot tell.

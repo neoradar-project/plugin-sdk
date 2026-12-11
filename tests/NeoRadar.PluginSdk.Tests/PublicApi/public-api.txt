@@ -1094,7 +1094,7 @@ NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: ModeS = 3
 NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: ModeSAdsb = 4
 NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: None = 0
 NeoRadar.PluginSdk.Flightplan.SurveillanceCapability :: Unknown = 5
-NeoRadar.PluginSdk.Flightplan.VoiceType :: Full = 0
+NeoRadar.PluginSdk.Flightplan.VoiceType :: Voice = 0
 NeoRadar.PluginSdk.Flightplan.VoiceType :: Receive = 1
 NeoRadar.PluginSdk.Flightplan.VoiceType :: Text = 2
 NeoRadar.PluginSdk.Flightplan.Waypoint :: .ctor()
