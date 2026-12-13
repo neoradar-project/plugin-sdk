@@ -325,6 +325,23 @@ public abstract class BasePlugin
     /// </summary>
     public virtual void OnMetarUpdated(Weather.MetarUpdatedEvent evt) { }
 
+    // Display events
+    /// <summary>
+    /// Called on the UI thread after the active profile's display settings may have changed, a profile switch included.
+    /// </summary>
+    public virtual void OnDisplaySettingsChanged(Display.DisplaySettingsChangedEvent evt) { }
+
+    /// <summary>
+    /// Called on the UI thread after a profile was opened, closed or moved among the main radar window's tabs.
+    /// </summary>
+    public virtual void OnOpenProfilesChanged(Display.OpenProfilesChangedEvent evt) { }
+
+    // Action events
+    /// <summary>
+    /// Called after a toggle action's state may have changed, on the thread that changed it.
+    /// </summary>
+    public virtual void OnActionStateChanged(Actions.ActionStateChangedEvent evt) { }
+
     // Coordination events
     /// <summary>
     /// Called when a coordination proposal arrives that awaits the user's answer, on a host thread.

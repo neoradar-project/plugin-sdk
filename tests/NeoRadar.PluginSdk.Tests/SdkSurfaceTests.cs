@@ -79,11 +79,13 @@ public sealed class SdkSurfaceTests
             "Coordination",
             "Geography",
             "Weather",
+            "Display",
+            "Actions",
         };
 
         string[] actual = typeof(ICoreApi).GetProperties(Declared).Select(p => p.Name).ToArray();
 
-        Assert.Equal(26, expected.Length);
+        Assert.Equal(28, expected.Length);
         Assert.Equal(
             expected.OrderBy(n => n, StringComparer.Ordinal),
             actual.OrderBy(n => n, StringComparer.Ordinal));
@@ -224,6 +226,46 @@ public sealed class SdkSurfaceTests
         Assert.Equal(
             typeof(Weather.MetarUpdatedEvent),
             typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnMetarUpdated))!.GetParameters()[0].ParameterType);
+    }
+
+    [Fact]
+    public void BasePlugin_DeclaresTheDisplayAndActionHandlers()
+    {
+        Assert.Equal(
+            typeof(Display.DisplaySettingsChangedEvent),
+            typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnDisplaySettingsChanged))!.GetParameters()[0].ParameterType);
+        Assert.Equal(
+            typeof(Display.OpenProfilesChangedEvent),
+            typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnOpenProfilesChanged))!.GetParameters()[0].ParameterType);
+        Assert.Equal(
+            typeof(Actions.ActionStateChangedEvent),
+            typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnActionStateChanged))!.GetParameters()[0].ParameterType);
+    }
+
+    [Fact]
+    public void DisplayApi_ExposesTheSettings_TheOpenProfiles_AndOneSetterPerTitleBarControl()
+    {
+        string[] expected =
+        [
+            "GetSettings", "GetOpenProfiles", "SetSpeedVector", "SetLowerLevel", "SetUpperLevel", "SetTransitionAltitude",
+            "SetFilter", "SelectProfile",
+        ];
+
+        string[] actual = typeof(Display.IDisplayApi).GetMethods().Select(m => m.Name).ToArray();
+
+        Assert.Equal(expected.OrderBy(n => n, StringComparer.Ordinal), actual.OrderBy(n => n, StringComparer.Ordinal));
+        Assert.All(
+            typeof(Display.IDisplayApi).GetMethods().Where(m => m.Name.StartsWith("Set", StringComparison.Ordinal) || m.Name == "SelectProfile"),
+            m => Assert.Equal(typeof(bool), m.ReturnType));
+    }
+
+    [Fact]
+    public void ActionApi_ExposesTheList_Run_AndTheToggleState()
+    {
+        string[] actual = typeof(Actions.IActionApi).GetMethods().Select(m => m.Name).OrderBy(n => n, StringComparer.Ordinal).ToArray();
+
+        Assert.Equal(["GetActions", "IsOn", "Run"], actual);
+        Assert.Equal(typeof(bool?), typeof(Actions.IActionApi).GetMethod("IsOn")!.ReturnType);
     }
 
     [Fact]

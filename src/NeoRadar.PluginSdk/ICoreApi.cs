@@ -137,4 +137,14 @@ public interface ICoreApi
     /// Gets the API for the weather the client holds.
     /// </summary>
     Weather.IWeatherApi Weather { get; }
+
+    /// <summary>
+    /// Gets the API for the main radar window's display settings and open profiles.
+    /// </summary>
+    Display.IDisplayApi Display { get; }
+
+    /// <summary>
+    /// Gets the API for running the client's actions and reading their toggle states.
+    /// </summary>
+    Actions.IActionApi Actions { get; }
 }

@@ -1,12 +1,14 @@
 using System;
 using Microsoft.Extensions.DependencyInjection;
 using NeoRadar.PluginSdk;
+using NeoRadar.PluginSdk.Actions;
 using NeoRadar.PluginSdk.Aircraft;
 using NeoRadar.PluginSdk.Airport;
 using NeoRadar.PluginSdk.Chat;
 using NeoRadar.PluginSdk.Controller;
 using NeoRadar.PluginSdk.ControllerData;
 using NeoRadar.PluginSdk.Coordination;
+using NeoRadar.PluginSdk.Display;
 using NeoRadar.PluginSdk.Flightplan;
 using NeoRadar.PluginSdk.Focus;
 using NeoRadar.PluginSdk.Fsd;
@@ -164,6 +166,12 @@ public sealed class SamplePlugin : BasePlugin
     public override void OnSelectedAircraftChanged(SelectedAircraftChangedEvent evt) => _features?.OnSelectedAircraftChanged(evt);
 
     public override void OnActiveProfileChanged(ActiveProfileChangedEvent evt) => _features?.OnActiveProfileChanged(evt);
+
+    public override void OnDisplaySettingsChanged(DisplaySettingsChangedEvent evt) => _features?.OnDisplaySettingsChanged(evt);
+
+    public override void OnOpenProfilesChanged(OpenProfilesChangedEvent evt) => _features?.OnOpenProfilesChanged(evt);
+
+    public override void OnActionStateChanged(ActionStateChangedEvent evt) => _features?.OnActionStateChanged(evt);
 
     public override void OnTimer(TimerEvent evt) => _features?.OnTimer(evt);
 
