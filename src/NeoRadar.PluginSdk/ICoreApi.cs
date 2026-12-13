@@ -147,4 +147,14 @@ public interface ICoreApi
     /// Gets the API for the active package's profiles: which are open, active, main and related, and opening, closing and switching them.
     /// </summary>
     Profiles.IProfilesApi Profiles { get; }
+
+    /// <summary>
+    /// Gets the API for the main radar window's display settings and open profiles.
+    /// </summary>
+    Display.IDisplayApi Display { get; }
+
+    /// <summary>
+    /// Gets the API for running the client's actions and reading their toggle states.
+    /// </summary>
+    Actions.IActionApi Actions { get; }
 }

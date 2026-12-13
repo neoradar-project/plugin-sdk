@@ -1,11 +1,13 @@
 using System;
 using System.Threading;
+using NeoRadar.PluginSdk.Actions;
 using NeoRadar.PluginSdk.Aircraft;
 using NeoRadar.PluginSdk.Airport;
 using NeoRadar.PluginSdk.Chat;
 using NeoRadar.PluginSdk.Controller;
 using NeoRadar.PluginSdk.ControllerData;
 using NeoRadar.PluginSdk.Coordination;
+using NeoRadar.PluginSdk.Display;
 using NeoRadar.PluginSdk.Flightplan;
 using NeoRadar.PluginSdk.Focus;
 using NeoRadar.PluginSdk.Fsd;
@@ -189,6 +191,15 @@ internal sealed class EventLogFeature :
     public void OnActiveProfileChanged(ActiveProfileChangedEvent evt) => Heard(nameof(OnActiveProfileChanged), evt.ProfileName ?? "none");
 
     public void OnProfilesChanged(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent evt) => Heard(nameof(OnProfilesChanged), "may differ");
+
+    // UI thread.
+    public void OnDisplaySettingsChanged(DisplaySettingsChangedEvent evt) => Heard(nameof(OnDisplaySettingsChanged), evt.ProfileName ?? "none");
+
+    // UI thread.
+    public void OnOpenProfilesChanged(OpenProfilesChangedEvent evt) => Heard(nameof(OnOpenProfilesChanged), evt.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+    // Client threads.
+    public void OnActionStateChanged(ActionStateChangedEvent evt) => Heard(nameof(OnActionStateChanged), evt.Name);
 
     // A client thread, once a second, never re-entered.
     public void OnTimer(TimerEvent evt)

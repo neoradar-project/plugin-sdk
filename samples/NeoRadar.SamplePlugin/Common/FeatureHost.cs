@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
+using NeoRadar.PluginSdk.Actions;
 using NeoRadar.PluginSdk.Aircraft;
 using NeoRadar.PluginSdk.Airport;
 using NeoRadar.PluginSdk.Chat;
 using NeoRadar.PluginSdk.Controller;
 using NeoRadar.PluginSdk.ControllerData;
 using NeoRadar.PluginSdk.Coordination;
+using NeoRadar.PluginSdk.Display;
 using NeoRadar.PluginSdk.Flightplan;
 using NeoRadar.PluginSdk.Focus;
 using NeoRadar.PluginSdk.Fsd;
@@ -277,6 +279,15 @@ internal sealed class FeatureHost
 
     public void OnProfilesChanged(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent evt)
         => Dispatch(_profileHandlers, nameof(OnProfilesChanged), h => h.OnProfilesChanged(evt));
+
+    public void OnDisplaySettingsChanged(DisplaySettingsChangedEvent evt)
+        => Dispatch(_profileHandlers, nameof(OnDisplaySettingsChanged), h => h.OnDisplaySettingsChanged(evt));
+
+    public void OnOpenProfilesChanged(OpenProfilesChangedEvent evt)
+        => Dispatch(_profileHandlers, nameof(OnOpenProfilesChanged), h => h.OnOpenProfilesChanged(evt));
+
+    public void OnActionStateChanged(ActionStateChangedEvent evt)
+        => Dispatch(_menuHandlers, nameof(OnActionStateChanged), h => h.OnActionStateChanged(evt));
 
     /// <summary>The tick drives the scheduler first, then the features that watch the clock.</summary>
     public void OnTimer(TimerEvent evt)
