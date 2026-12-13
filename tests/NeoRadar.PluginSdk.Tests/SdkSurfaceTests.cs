@@ -237,27 +237,24 @@ public sealed class SdkSurfaceTests
             typeof(Display.DisplaySettingsChangedEvent),
             typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnDisplaySettingsChanged))!.GetParameters()[0].ParameterType);
         Assert.Equal(
-            typeof(Display.OpenProfilesChangedEvent),
-            typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnOpenProfilesChanged))!.GetParameters()[0].ParameterType);
-        Assert.Equal(
             typeof(Actions.ActionStateChangedEvent),
             typeof(BasePlugin).GetMethod(nameof(BasePlugin.OnActionStateChanged))!.GetParameters()[0].ParameterType);
     }
 
     [Fact]
-    public void DisplayApi_ExposesTheSettings_TheOpenProfiles_AndOneSetterPerTitleBarControl()
+    public void DisplayApi_ExposesTheSettings_AndOneSetterPerControl_AndLeavesProfilesToTheProfilesApi()
     {
         string[] expected =
         [
-            "GetSettings", "GetOpenProfiles", "SetSpeedVector", "SetLowerLevel", "SetUpperLevel", "SetTransitionAltitude",
-            "SetFilter", "SelectProfile",
+            "GetSettings", "SetSpeedVector", "SetLowerLevel", "SetUpperLevel", "SetTransitionAltitude",
+            "SetFilter",
         ];
 
         string[] actual = typeof(Display.IDisplayApi).GetMethods().Select(m => m.Name).ToArray();
 
         Assert.Equal(expected.OrderBy(n => n, StringComparer.Ordinal), actual.OrderBy(n => n, StringComparer.Ordinal));
         Assert.All(
-            typeof(Display.IDisplayApi).GetMethods().Where(m => m.Name.StartsWith("Set", StringComparison.Ordinal) || m.Name == "SelectProfile"),
+            typeof(Display.IDisplayApi).GetMethods().Where(m => m.Name.StartsWith("Set", StringComparison.Ordinal)),
             m => Assert.Equal(typeof(bool), m.ReturnType));
     }
 

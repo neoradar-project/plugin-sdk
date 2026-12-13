@@ -25,7 +25,7 @@ public sealed class SamplePluginTests
             .Select(e => e.Name)
             .ToArray();
 
-        Assert.Equal(61, events.Length);
+        Assert.Equal(60, events.Length);
         Assert.Empty(notForwarded);
     }
 
@@ -45,7 +45,7 @@ public sealed class SamplePluginTests
         }
         plugin.OnTimer(new TimerEvent(1));
 
-        Assert.Contains($"rows {ShowcasePageLayout.CountsTable} 61", core.WindowFake.Interface.Calls);
+        Assert.Contains($"rows {ShowcasePageLayout.CountsTable} 60", core.WindowFake.Interface.Calls);
         plugin.Shutdown();
     }
 

@@ -21,14 +21,12 @@ public sealed class ReadModelDefaultsTests
     public void DisplayAndActionModels_DefaultToEmptyNamesAndNoArguments()
     {
         Display.DisplaySettings settings = new();
-        Display.OpenProfile profile = new();
         Actions.ClientAction action = new();
 
         Assert.Equal(string.Empty, settings.ProfileName);
         Assert.Null(settings.LowerLevel);
         Assert.Null(settings.UpperLevel);
         Assert.Equal(Display.SpeedVectorUnit.NauticalMiles, settings.SpeedVectorUnit);
-        Assert.Equal(string.Empty, profile.Name);
         Assert.Equal(string.Empty, action.Name);
         Assert.Empty(action.Arguments);
     }

@@ -253,7 +253,6 @@ NeoRadar.PluginSdk.BasePlugin :: virtual void OnFsdError(NeoRadar.PluginSdk.Fsd.
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnIsControllerATC(NeoRadar.PluginSdk.Controller.IsControllerATCEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnMenuItemClicked(NeoRadar.PluginSdk.Menu.MenuItemClickedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnMetarUpdated(NeoRadar.PluginSdk.Weather.MetarUpdatedEvent evt)
-NeoRadar.PluginSdk.BasePlugin :: virtual void OnOpenProfilesChanged(NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnPositionUpdate(NeoRadar.PluginSdk.Aircraft.PositionUpdateEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnPrivateMessageReceived(NeoRadar.PluginSdk.Chat.PrivateMessageReceivedEvent evt)
 NeoRadar.PluginSdk.BasePlugin :: virtual void OnProfilesChanged(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent evt)
@@ -1143,6 +1142,7 @@ NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<NeoRadar.PluginSdk.Designs.PartSize> Width { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> Blink { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> Clip { get; }
+NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> DragsWindow { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> Focusable { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> Visible { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<double> Opacity { get; }
@@ -1212,6 +1212,8 @@ NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.De
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<NeoRadar.PluginSdk.Designs.TextWeight> Weight { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<NeoRadar.PluginSdk.Designs.TextWrap> Wrap { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<NeoRadar.PluginSdk.Rendering.RgbaColor> Color { get; }
+NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<NeoRadar.PluginSdk.Rendering.RgbaColor> LinkColor { get; }
+NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> Links { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> Selectable { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<double> Size { get; }
 NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<int> MaxLines { get; }
@@ -1426,6 +1428,7 @@ NeoRadar.PluginSdk.Designs.LengthUnit :: ZeroAdvance = 2
 NeoRadar.PluginSdk.Designs.MenuBuilder :: .ctor(string name)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Action(string reference, string? label = null, string? icon = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Generated(string section, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder GeneratedInGroups(string section, string groupBy, string? groupSeparator = null, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Header(string label)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder MinWidth(NeoRadar.PluginSdk.Designs.Length width)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Separator()
@@ -1545,6 +1548,9 @@ NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf Cursor(string authored)
 NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf Dock(NeoRadar.PluginSdk.Designs.DockSide value)
 NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf Dock(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.DockSide> value)
 NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf Dock(string authored)
+NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
+NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(bool value)
+NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(string authored)
 NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf Edge(NeoRadar.PluginSdk.Designs.WrittenBevel bevel)
 NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf Event(NeoRadar.PluginSdk.Designs.DesignEvent on, string action)
 NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf Fill(params NeoRadar.PluginSdk.Designs.WrittenPaint[] layers)
@@ -1896,6 +1902,9 @@ NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuild
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Dock(NeoRadar.PluginSdk.Designs.DockSide value)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Dock(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.DockSide> value)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Dock(string authored)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(bool value)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(string authored)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Edge(NeoRadar.PluginSdk.Designs.WrittenBevel bevel)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Edges(NeoRadar.PluginSdk.Designs.EdgeSmoothing value)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Edges(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.EdgeSmoothing> value)
@@ -1933,6 +1942,12 @@ NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuild
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LineHeight(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.TextLineHeight> value)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LineHeight(NeoRadar.PluginSdk.Designs.TextLineHeight value)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LineHeight(string authored)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LinkColor(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Rendering.RgbaColor> value)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LinkColor(NeoRadar.PluginSdk.Rendering.RgbaColor value)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LinkColor(string authored)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Links(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Links(bool value)
+NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Links(string authored)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Margin(NeoRadar.PluginSdk.Designs.Edges value)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Margin(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.Edges> value)
 NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Margin(string authored)
@@ -2244,6 +2259,12 @@ NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LineHeight(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Designs.TextLineHeight> value)
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LineHeight(NeoRadar.PluginSdk.Designs.TextLineHeight value)
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LineHeight(string authored)
+NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LinkColor(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Rendering.RgbaColor> value)
+NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LinkColor(NeoRadar.PluginSdk.Rendering.RgbaColor value)
+NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LinkColor(string authored)
+NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
+NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(bool value)
+NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(string authored)
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder MaxLines(NeoRadar.PluginSdk.Designs.PartValue<int> value)
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder MaxLines(int value)
 NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder MaxLines(string authored)
@@ -2581,32 +2602,11 @@ NeoRadar.PluginSdk.Display.DisplaySettingsChangedEvent :: static bool op_Inequal
 NeoRadar.PluginSdk.Display.DisplaySettingsChangedEvent :: string? ProfileName { get; init; }
 NeoRadar.PluginSdk.Display.DisplaySettingsChangedEvent :: void Deconstruct(out string? ProfileName)
 NeoRadar.PluginSdk.Display.IDisplayApi :: NeoRadar.PluginSdk.Display.DisplaySettings? GetSettings()
-NeoRadar.PluginSdk.Display.IDisplayApi :: System.Collections.Generic.IReadOnlyList<NeoRadar.PluginSdk.Display.OpenProfile> GetOpenProfiles()
-NeoRadar.PluginSdk.Display.IDisplayApi :: bool SelectProfile(string name)
 NeoRadar.PluginSdk.Display.IDisplayApi :: bool SetFilter(NeoRadar.PluginSdk.Display.TrafficFilter filter, bool shown)
 NeoRadar.PluginSdk.Display.IDisplayApi :: bool SetLowerLevel(int? level)
 NeoRadar.PluginSdk.Display.IDisplayApi :: bool SetSpeedVector(NeoRadar.PluginSdk.Display.SpeedVectorUnit unit, int length)
 NeoRadar.PluginSdk.Display.IDisplayApi :: bool SetTransitionAltitude(int feet)
 NeoRadar.PluginSdk.Display.IDisplayApi :: bool SetUpperLevel(int? level)
-NeoRadar.PluginSdk.Display.OpenProfile :: .ctor()
-NeoRadar.PluginSdk.Display.OpenProfile :: bool Equals(NeoRadar.PluginSdk.Display.OpenProfile? other)
-NeoRadar.PluginSdk.Display.OpenProfile :: bool IsActive { get; init; }
-NeoRadar.PluginSdk.Display.OpenProfile :: bool IsMain { get; init; }
-NeoRadar.PluginSdk.Display.OpenProfile :: override bool Equals(object? obj)
-NeoRadar.PluginSdk.Display.OpenProfile :: override int GetHashCode()
-NeoRadar.PluginSdk.Display.OpenProfile :: override string ToString()
-NeoRadar.PluginSdk.Display.OpenProfile :: static bool op_Equality(NeoRadar.PluginSdk.Display.OpenProfile? left, NeoRadar.PluginSdk.Display.OpenProfile? right)
-NeoRadar.PluginSdk.Display.OpenProfile :: static bool op_Inequality(NeoRadar.PluginSdk.Display.OpenProfile? left, NeoRadar.PluginSdk.Display.OpenProfile? right)
-NeoRadar.PluginSdk.Display.OpenProfile :: string Name { get; init; }
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: .ctor(int Count)
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: bool Equals(NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent? other)
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: int Count { get; init; }
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: override bool Equals(object? obj)
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: override int GetHashCode()
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: override string ToString()
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: static bool op_Equality(NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent? left, NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent? right)
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: static bool op_Inequality(NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent? left, NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent? right)
-NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent :: void Deconstruct(out int Count)
 NeoRadar.PluginSdk.Display.SpeedVectorUnit :: Minutes = 1
 NeoRadar.PluginSdk.Display.SpeedVectorUnit :: NauticalMiles = 0
 NeoRadar.PluginSdk.Display.TrafficFilter :: Ground = 2
@@ -3223,12 +3223,13 @@ NeoRadar.PluginSdk.Profiles.IProfilesApi :: System.Collections.Generic.IReadOnly
 NeoRadar.PluginSdk.Profiles.IProfilesApi :: bool CloseProfile(string id)
 NeoRadar.PluginSdk.Profiles.IProfilesApi :: bool OpenProfile(string id)
 NeoRadar.PluginSdk.Profiles.IProfilesApi :: bool SwitchProfile(string id)
-NeoRadar.PluginSdk.Profiles.PackageProfile :: .ctor(string Id, string Name, string Folder, bool IsOpen, bool IsActive, bool IsMain, bool IsRelated)
+NeoRadar.PluginSdk.Profiles.PackageProfile :: .ctor(string Id, string Name, string Folder, bool IsOpen, bool IsActive, bool IsMain, bool IsRelated, int? TabIndex)
 NeoRadar.PluginSdk.Profiles.PackageProfile :: bool Equals(NeoRadar.PluginSdk.Profiles.PackageProfile? other)
 NeoRadar.PluginSdk.Profiles.PackageProfile :: bool IsActive { get; init; }
 NeoRadar.PluginSdk.Profiles.PackageProfile :: bool IsMain { get; init; }
 NeoRadar.PluginSdk.Profiles.PackageProfile :: bool IsOpen { get; init; }
 NeoRadar.PluginSdk.Profiles.PackageProfile :: bool IsRelated { get; init; }
+NeoRadar.PluginSdk.Profiles.PackageProfile :: int? TabIndex { get; init; }
 NeoRadar.PluginSdk.Profiles.PackageProfile :: override bool Equals(object? obj)
 NeoRadar.PluginSdk.Profiles.PackageProfile :: override int GetHashCode()
 NeoRadar.PluginSdk.Profiles.PackageProfile :: override string ToString()
@@ -3237,7 +3238,7 @@ NeoRadar.PluginSdk.Profiles.PackageProfile :: static bool op_Inequality(NeoRadar
 NeoRadar.PluginSdk.Profiles.PackageProfile :: string Folder { get; init; }
 NeoRadar.PluginSdk.Profiles.PackageProfile :: string Id { get; init; }
 NeoRadar.PluginSdk.Profiles.PackageProfile :: string Name { get; init; }
-NeoRadar.PluginSdk.Profiles.PackageProfile :: void Deconstruct(out string Id, out string Name, out string Folder, out bool IsOpen, out bool IsActive, out bool IsMain, out bool IsRelated)
+NeoRadar.PluginSdk.Profiles.PackageProfile :: void Deconstruct(out string Id, out string Name, out string Folder, out bool IsOpen, out bool IsActive, out bool IsMain, out bool IsRelated, out int? TabIndex)
 NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: .ctor()
 NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: bool Equals(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent? other)
 NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent :: override bool Equals(object? obj)
@@ -4395,8 +4396,6 @@ sealed record NeoRadar.PluginSdk.Designs.WrittenShadow : System.IEquatable<NeoRa
 sealed record NeoRadar.PluginSdk.Designs.WrittenSpan : System.IEquatable<NeoRadar.PluginSdk.Designs.WrittenSpan>
 sealed record NeoRadar.PluginSdk.Display.DisplaySettings : System.IEquatable<NeoRadar.PluginSdk.Display.DisplaySettings>
 sealed record NeoRadar.PluginSdk.Display.DisplaySettingsChangedEvent : System.IEquatable<NeoRadar.PluginSdk.Display.DisplaySettingsChangedEvent>
-sealed record NeoRadar.PluginSdk.Display.OpenProfile : System.IEquatable<NeoRadar.PluginSdk.Display.OpenProfile>
-sealed record NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent : System.IEquatable<NeoRadar.PluginSdk.Display.OpenProfilesChangedEvent>
 sealed record NeoRadar.PluginSdk.Expressions.ExpressionDefinition : System.IEquatable<NeoRadar.PluginSdk.Expressions.ExpressionDefinition>
 sealed record NeoRadar.PluginSdk.Flightplan.AircraftDimensions : System.IEquatable<NeoRadar.PluginSdk.Flightplan.AircraftDimensions>
 sealed record NeoRadar.PluginSdk.Flightplan.Flightplan : System.IEquatable<NeoRadar.PluginSdk.Flightplan.Flightplan>
@@ -4477,25 +4476,3 @@ static class NeoRadar.PluginSdk.Designs.DesignVocabulary.States
 static class NeoRadar.PluginSdk.Designs.DesignVocabulary.Text
 static class NeoRadar.PluginSdk.Designs.MenuSections
 static class NeoRadar.PluginSdk.PluginSdkVersion
-NeoRadar.PluginSdk.Designs.DesignVocabulary.Common :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> DragsWindow { get; }
-NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
-NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(bool value)
-NeoRadar.PluginSdk.Designs.PartBuilder :: TSelf DragsWindow(string authored)
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(bool value)
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder DragsWindow(string authored)
-NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<NeoRadar.PluginSdk.Rendering.RgbaColor> LinkColor { get; }
-NeoRadar.PluginSdk.Designs.DesignVocabulary.Text :: static NeoRadar.PluginSdk.Designs.ValueProperty<bool> Links { get; }
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LinkColor(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Rendering.RgbaColor> value)
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LinkColor(NeoRadar.PluginSdk.Rendering.RgbaColor value)
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder LinkColor(string authored)
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Links(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Links(bool value)
-NeoRadar.PluginSdk.Designs.StyleBuilder :: NeoRadar.PluginSdk.Designs.StyleBuilder Links(string authored)
-NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LinkColor(NeoRadar.PluginSdk.Designs.PartValue<NeoRadar.PluginSdk.Rendering.RgbaColor> value)
-NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LinkColor(NeoRadar.PluginSdk.Rendering.RgbaColor value)
-NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder LinkColor(string authored)
-NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(NeoRadar.PluginSdk.Designs.PartValue<bool> value)
-NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(bool value)
-NeoRadar.PluginSdk.Designs.TextBuilder :: NeoRadar.PluginSdk.Designs.TextBuilder Links(string authored)
-NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder GeneratedInGroups(string section, string groupBy, string? groupSeparator = null, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)

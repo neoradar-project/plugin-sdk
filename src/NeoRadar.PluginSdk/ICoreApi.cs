@@ -149,7 +149,7 @@ public interface ICoreApi
     Profiles.IProfilesApi Profiles { get; }
 
     /// <summary>
-    /// Gets the API for the main radar window's display settings and open profiles.
+    /// Gets the API for the main radar window's display settings.
     /// </summary>
     Display.IDisplayApi Display { get; }
 

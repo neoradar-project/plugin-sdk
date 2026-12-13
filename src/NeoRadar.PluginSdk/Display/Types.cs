@@ -93,24 +93,3 @@ public sealed record DisplaySettings
     /// </summary>
     public bool GroundShown { get; init; }
 }
-
-/// <summary>
-/// Represents one profile open in the main radar window, one of its tabs.
-/// </summary>
-public sealed record OpenProfile
-{
-    /// <summary>
-    /// Gets the profile's name.
-    /// </summary>
-    public string Name { get; init; } = string.Empty;
-
-    /// <summary>
-    /// Gets whether it is the active profile, the one the radar shows.
-    /// </summary>
-    public bool IsActive { get; init; }
-
-    /// <summary>
-    /// Gets whether it is the main profile, the first tab, which cannot be closed.
-    /// </summary>
-    public bool IsMain { get; init; }
-}

@@ -171,8 +171,6 @@ public sealed class SamplePlugin : BasePlugin
 
     public override void OnDisplaySettingsChanged(DisplaySettingsChangedEvent evt) => _features?.OnDisplaySettingsChanged(evt);
 
-    public override void OnOpenProfilesChanged(OpenProfilesChangedEvent evt) => _features?.OnOpenProfilesChanged(evt);
-
     public override void OnActionStateChanged(ActionStateChangedEvent evt) => _features?.OnActionStateChanged(evt);
 
     public override void OnTimer(TimerEvent evt) => _features?.OnTimer(evt);

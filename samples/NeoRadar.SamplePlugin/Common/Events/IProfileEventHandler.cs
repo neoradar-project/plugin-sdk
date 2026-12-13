@@ -12,6 +12,4 @@ internal interface IProfileEventHandler
     void OnProfilesChanged(ProfilesChangedEvent evt) { }
 
     void OnDisplaySettingsChanged(DisplaySettingsChangedEvent evt) { }
-
-    void OnOpenProfilesChanged(OpenProfilesChangedEvent evt) { }
 }

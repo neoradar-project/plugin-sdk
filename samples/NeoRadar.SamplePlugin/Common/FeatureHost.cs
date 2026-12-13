@@ -283,9 +283,6 @@ internal sealed class FeatureHost
     public void OnDisplaySettingsChanged(DisplaySettingsChangedEvent evt)
         => Dispatch(_profileHandlers, nameof(OnDisplaySettingsChanged), h => h.OnDisplaySettingsChanged(evt));
 
-    public void OnOpenProfilesChanged(OpenProfilesChangedEvent evt)
-        => Dispatch(_profileHandlers, nameof(OnOpenProfilesChanged), h => h.OnOpenProfilesChanged(evt));
-
     public void OnActionStateChanged(ActionStateChangedEvent evt)
         => Dispatch(_menuHandlers, nameof(OnActionStateChanged), h => h.OnActionStateChanged(evt));
 

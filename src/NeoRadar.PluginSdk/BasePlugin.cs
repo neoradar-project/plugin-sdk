@@ -298,7 +298,7 @@ public abstract class BasePlugin
 
     // Profiles events
     /// <summary>
-    /// Called when a profile opens, closes or becomes active, or the package's profiles are read again.
+    /// Called on the UI thread after a profile opens, closes, becomes active or moves among the tabs, or the package's profiles are read again.
     /// </summary>
     /// <remarks>Read the profiles again through <see cref="ICoreApi.Profiles"/>; the event says only that they may differ.</remarks>
     public virtual void OnProfilesChanged(Profiles.ProfilesChangedEvent evt) { }
@@ -337,11 +337,6 @@ public abstract class BasePlugin
     /// Called on the UI thread after the active profile's display settings may have changed, a profile switch included.
     /// </summary>
     public virtual void OnDisplaySettingsChanged(Display.DisplaySettingsChangedEvent evt) { }
-
-    /// <summary>
-    /// Called on the UI thread after a profile was opened, closed or moved among the main radar window's tabs.
-    /// </summary>
-    public virtual void OnOpenProfilesChanged(Display.OpenProfilesChangedEvent evt) { }
 
     // Action events
     /// <summary>

@@ -190,13 +190,11 @@ internal sealed class EventLogFeature :
     // Client threads.
     public void OnActiveProfileChanged(ActiveProfileChangedEvent evt) => Heard(nameof(OnActiveProfileChanged), evt.ProfileName ?? "none");
 
+    // UI thread.
     public void OnProfilesChanged(NeoRadar.PluginSdk.Profiles.ProfilesChangedEvent evt) => Heard(nameof(OnProfilesChanged), "may differ");
 
     // UI thread.
     public void OnDisplaySettingsChanged(DisplaySettingsChangedEvent evt) => Heard(nameof(OnDisplaySettingsChanged), evt.ProfileName ?? "none");
-
-    // UI thread.
-    public void OnOpenProfilesChanged(OpenProfilesChangedEvent evt) => Heard(nameof(OnOpenProfilesChanged), evt.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
     // Client threads.
     public void OnActionStateChanged(ActionStateChangedEvent evt) => Heard(nameof(OnActionStateChanged), evt.Name);
