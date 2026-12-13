@@ -88,6 +88,59 @@ public sealed class MenuWireTests
             Encoding.UTF8.GetString(pane.Record().Json.Span));
     }
 
+    [Fact]
+    public void AnEntrysOptions_AreWrittenAfterItsConditions_AndNoneWritesNothing()
+    {
+        Condition mine = Condition.Parse("[\"==\",\"callsign\",\"BAW1\"]");
+        MenuEntryOptions all = new() { When = mine, Unavailable = UnavailableRow.Disable, Detail = "&futureOwnerID", KeepOpen = true, WhenEmpty = "None" };
+        MenuBuilder menu = new MenuBuilder("callsignMenu")
+            .Action("a", all, "A", "icon:Plus", mine, mine)
+            .Action("b", new MenuEntryOptions { Unavailable = UnavailableRow.Hide })
+            .Note("Text", mine)
+            .Note("&callsign")
+            .Submenu("more", "More", mine)
+            .Generated(MenuSections.TagItemGroups, all)
+            .GeneratedInGroups(MenuSections.PackageProfiles, "profileFolder", all, "/")
+            .Value("1", "c:&entryValue", all, "One");
+
+        const string Conditions = "\"when\":[\"==\",\"callsign\",\"BAW1\"]";
+        const string Terms = Conditions + ",\"unavailable\":\"disable\",\"detail\":\"&futureOwnerID\",\"keepOpen\":true";
+        Assert.Equal(
+            "{\"menus\":{\"callsignMenu\":{\"entries\":["
+            + "{\"action\":\"a\",\"label\":\"A\",\"icon\":\"icon:Plus\"," + Conditions
+            + ",\"isOn\":[\"==\",\"callsign\",\"BAW1\"],\"isEnabled\":[\"==\",\"callsign\",\"BAW1\"],\"unavailable\":\"disable\",\"detail\":\"&futureOwnerID\",\"keepOpen\":true},"
+            + "{\"action\":\"b\",\"unavailable\":\"hide\"},"
+            + "{\"note\":\"Text\"," + Conditions + "},"
+            + "{\"note\":\"&callsign\"},"
+            + "{\"submenu\":\"more\",\"label\":\"More\"," + Conditions + "},"
+            + "{\"generated\":\"tagItemGroups\"," + Terms + ",\"whenEmpty\":\"None\"},"
+            + "{\"generated\":\"packageProfiles\",\"groupBy\":\"profileFolder\",\"groupSeparator\":\"/\"," + Terms + ",\"whenEmpty\":\"None\"},"
+            + "{\"value\":\"1\",\"action\":\"c:&entryValue\",\"label\":\"One\"," + Terms + "}]}}}",
+            Encoding.UTF8.GetString(menu.Record()));
+    }
+
+    // The client refuses the word with a finding, so it is written, never thrown.
+    [Fact]
+    public void AnUnavailableWordThatIsNone_IsWrittenAsTextTheClientRefuses()
+        => Assert.Equal(
+            "{\"menus\":{\"m\":{\"entries\":[{\"action\":\"a\",\"unavailable\":\"UnavailableRow 99\"}]}}}",
+            Encoding.UTF8.GetString(new MenuBuilder("m").Action("a", new MenuEntryOptions { Unavailable = (UnavailableRow)99 }).Record()));
+
+    // Each call compiled before an entry took options, when the null could only be a label, an action or a separator.
+    [Fact]
+    public void ANullAfterTheRequiredArguments_IsNoLabelActionOrSeparator_NotMissingOptions()
+        => Assert.Equal(
+            "{\"menus\":{\"m\":{\"entries\":[{\"action\":\"a\"},{\"value\":\"1\",\"action\":\"b\"},{\"generated\":\"lists\"},"
+            + "{\"generated\":\"lists\",\"groupBy\":\"key\"}]}}}",
+            Encoding.UTF8.GetString(
+                new MenuBuilder("m").Action("a", null).Value("1", "b", null).Generated(MenuSections.Lists, null).GeneratedInGroups(MenuSections.Lists, "key", null).Record()));
+
+    [Fact]
+    public void AMenuNoPaneCarries_IsWrittenWithNoReference_AndItsMinWidth()
+        => Assert.Equal(
+            "{\"menus\":{\"callsignMenu\":{\"minWidth\":96,\"entries\":[]}}}",
+            Encoding.UTF8.GetString(new MenuBuilder("callsignMenu").MinWidth(new Length(96)).Record()));
+
     // Nothing is checked here: a name the client refuses still crosses, so the client's finding names it.
     [Fact]
     public void ReservedMenuName_AndUnknownSection_StillCross()

@@ -50,4 +50,10 @@ public static class MenuSections
     /// and <c>chatChannelIsSelected</c>, each flag <c>1</c> or <c>0</c>. All's id is <c>*ALL</c>, its kind <c>all</c>, and its
     /// unread count that of every channel.</remarks>
     public const string ChatChannels = "chatChannels";
+
+    /// <summary>
+    /// Gets the section of the label item groups of the system shown on the view the menu acts on, each row's value the group's
+    /// name, showing or hiding it.
+    /// </summary>
+    public const string TagItemGroups = "tagItemGroups";
 }

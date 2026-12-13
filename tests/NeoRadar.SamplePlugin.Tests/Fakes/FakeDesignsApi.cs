@@ -9,6 +9,8 @@ internal sealed class FakeDesignsApi : IDesignsApi
 
     public Dictionary<(string ThemeId, PaneReference Reference), PaneBuilder> Replacements { get; } = new();
 
+    public Dictionary<(string ThemeId, string Name), MenuBuilder> Menus { get; } = new();
+
     public List<PaneContractDefinition> Contracts { get; } = new();
 
     public Dictionary<PaneReference, PaneBuilder> Panes { get; } = new();
@@ -30,6 +32,13 @@ internal sealed class FakeDesignsApi : IDesignsApi
     {
         if (!Themes.Exists(t => "plugin:Sample:THEME_" + t.Name == themeId)) return false;
         Replacements[(themeId, pane.Reference)] = pane;
+        return true;
+    }
+
+    public bool SubmitMenu(string themeId, MenuBuilder menu)
+    {
+        if (!Themes.Exists(t => "plugin:Sample:THEME_" + t.Name == themeId)) return false;
+        Menus[(themeId, menu.Name)] = menu;
         return true;
     }
 

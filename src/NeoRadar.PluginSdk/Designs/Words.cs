@@ -921,3 +921,19 @@ public enum TextWrap
     /// </summary>
     Anywhere,
 }
+
+/// <summary>
+/// Specifies what a menu does with an entry whose action is not offered now.
+/// </summary>
+public enum UnavailableRow
+{
+    /// <summary>
+    /// The entry is left out of the menu.
+    /// </summary>
+    Hide,
+
+    /// <summary>
+    /// The entry is listed and cannot run, which a look reads as an <c>entryIsEnabled</c> of <c>0</c>.
+    /// </summary>
+    Disable,
+}

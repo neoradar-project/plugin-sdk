@@ -33,6 +33,7 @@ internal static class WritePaneSubmission
     private const string ZeroAdvanceSuffix = "ch";
     private const int DefaultHatchAngle = 45;
     private const string SlotMember = "slot";
+    private const string MenusMember = "menus";
 
     // A bar part's own style name, for its findings alone; "style" names the styles it applies and "name" is its accessible name.
     private const string BarPartNameMember = "styleName";
@@ -51,6 +52,22 @@ internal static class WritePaneSubmission
         ArrayBufferWriter<byte> buffer = new();
         using (Utf8JsonWriter writer = new(buffer, s_options))
             Envelope(writer, pane);
+
+        return buffer.WrittenSpan.ToArray();
+    }
+
+    /// <summary>A menu no pane carries: the submission names no pane and holds the one menu.</summary>
+    public static byte[] WriteMenu(MenuBuilder menu)
+    {
+        ArrayBufferWriter<byte> buffer = new();
+        using (Utf8JsonWriter writer = new(buffer, s_options))
+        {
+            writer.WriteStartObject();
+            writer.WriteStartObject(MenusMember);
+            Menu(writer, menu);
+            writer.WriteEndObject();
+            writer.WriteEndObject();
+        }
 
         return buffer.WrittenSpan.ToArray();
     }
@@ -111,7 +128,7 @@ internal static class WritePaneSubmission
 
         if (pane.RecordedMenus.Count > 0)
         {
-            writer.WriteStartObject("menus");
+            writer.WriteStartObject(MenusMember);
             foreach (MenuBuilder menu in pane.RecordedMenus)
                 Menu(writer, menu);
             writer.WriteEndObject();
@@ -142,7 +159,7 @@ internal static class WritePaneSubmission
                     writer.WriteString("action", action.Reference);
                     Text(writer, "label", action.Label);
                     Text(writer, "icon", action.Icon);
-                    EntryStates(writer, null, action.IsOn, action.IsEnabled);
+                    EntryTerms(writer, action.Options, action.IsOn, action.IsEnabled);
                     break;
                 case RecordedMenuEntry.Separator:
                     writer.WriteBoolean("separator", true);
@@ -150,9 +167,14 @@ internal static class WritePaneSubmission
                 case RecordedMenuEntry.Header header:
                     writer.WriteString("header", header.Label);
                     break;
+                case RecordedMenuEntry.Note note:
+                    writer.WriteString("note", note.Label);
+                    EntryCondition(writer, "when", note.When);
+                    break;
                 case RecordedMenuEntry.Submenu submenu:
                     writer.WriteString("submenu", submenu.Menu);
                     Text(writer, "label", submenu.Label);
+                    EntryCondition(writer, "when", submenu.When);
                     break;
                 case RecordedMenuEntry.Generated generated:
                     writer.WriteString("generated", generated.Section);
@@ -160,13 +182,14 @@ internal static class WritePaneSubmission
                     Text(writer, "label", generated.Label);
                     Text(writer, "groupBy", generated.GroupBy);
                     Text(writer, "groupSeparator", generated.GroupSeparator);
-                    EntryStates(writer, generated.When, generated.IsOn, generated.IsEnabled);
+                    EntryTerms(writer, generated.Options, generated.IsOn, generated.IsEnabled);
+                    Text(writer, "whenEmpty", generated.Options.WhenEmpty);
                     break;
                 case RecordedMenuEntry.Value value:
                     writer.WriteString("value", value.Written);
                     writer.WriteString("action", value.Reference);
                     Text(writer, "label", value.Label);
-                    EntryStates(writer, null, value.IsOn, value.IsEnabled);
+                    EntryTerms(writer, value.Options, value.IsOn, value.IsEnabled);
                     break;
             }
 
@@ -177,15 +200,23 @@ internal static class WritePaneSubmission
         writer.WriteEndObject();
     }
 
-    private static void EntryStates(Utf8JsonWriter writer, Condition? when, Condition? isOn, Condition? isEnabled)
+    // What an entry asks beside its action: its conditions, then what its row does.
+    private static void EntryTerms(Utf8JsonWriter writer, MenuEntryOptions options, Condition? isOn, Condition? isEnabled)
     {
-        foreach ((string name, Condition? condition) in new[] { ("when", when), ("isOn", isOn), ("isEnabled", isEnabled) })
-        {
-            if (condition is null) continue;
+        EntryCondition(writer, "when", options.When);
+        EntryCondition(writer, "isOn", isOn);
+        EntryCondition(writer, "isEnabled", isEnabled);
+        if (options.Unavailable is UnavailableRow unavailable) FrameValue(writer, "unavailable", unavailable);
+        Text(writer, "detail", options.Detail);
+        if (options.KeepOpen) writer.WriteBoolean("keepOpen", true);
+    }
 
-            writer.WritePropertyName(name);
-            ConditionValue(writer, condition);
-        }
+    private static void EntryCondition(Utf8JsonWriter writer, string name, Condition? condition)
+    {
+        if (condition is null) return;
+
+        writer.WritePropertyName(name);
+        ConditionValue(writer, condition);
     }
 
     private static void Token(Utf8JsonWriter writer, TokenValue token)

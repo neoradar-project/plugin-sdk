@@ -24,6 +24,19 @@ public interface IDesignsApi
     bool SubmitReplacement(string themeId, PaneBuilder pane);
 
     /// <summary>
+    /// Sets a menu of a theme that no pane carries, replacing one submitted before under the same name.
+    /// </summary>
+    /// <remarks>
+    /// A menu named as one of the client's action menus, such as <c>callsignMenu</c>, is opened in its place whole while the theme
+    /// is active. A menu that ends with no entries, or whose name is refused, is not set, with a finding, and the client's own
+    /// opens. A menu set here is kept over one of its name a pane of the theme carries. Its look is a replacement of the pane
+    /// <c>menu:&lt;name&gt;</c>, else of <c>menu</c>, submitted with <see cref="SubmitReplacement"/>; an action menu with neither
+    /// wears the client's own.
+    /// </remarks>
+    /// <returns>False for a theme id the plugin did not register.</returns>
+    bool SubmitMenu(string themeId, MenuBuilder menu);
+
+    /// <summary>
     /// Registers a pane contract the plugin fills, normally once in <c>Initialize</c>.
     /// </summary>
     /// <remarks>Every pane reference, replacement and design names the contract by the full name this returns.</remarks>

@@ -140,6 +140,8 @@ internal static class WireWords
         TextWrap.None => "none",
         TextWrap.Word => "word",
         TextWrap.Anywhere => "anywhere",
+        UnavailableRow.Hide => "hide",
+        UnavailableRow.Disable => "disable",
         _ => null,
     };
 }

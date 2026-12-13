@@ -1338,6 +1338,7 @@ NeoRadar.PluginSdk.Designs.GradientKind :: Radial = 1
 NeoRadar.PluginSdk.Designs.IDesignsApi :: bool ReportFailed(string contract)
 NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SetRows(string contract, string source, System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyDictionary<string, string>> rows)
 NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SetValue(string contract, string key, string value)
+NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SubmitMenu(string themeId, NeoRadar.PluginSdk.Designs.MenuBuilder menu)
 NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SubmitPane(NeoRadar.PluginSdk.Designs.PaneBuilder pane)
 NeoRadar.PluginSdk.Designs.IDesignsApi :: bool SubmitReplacement(string themeId, NeoRadar.PluginSdk.Designs.PaneBuilder pane)
 NeoRadar.PluginSdk.Designs.IDesignsApi :: string RegisterContract(NeoRadar.PluginSdk.Designs.PaneContractDefinition contract)
@@ -1426,15 +1427,33 @@ NeoRadar.PluginSdk.Designs.LengthUnit :: DevicePixel = 1
 NeoRadar.PluginSdk.Designs.LengthUnit :: Dip = 0
 NeoRadar.PluginSdk.Designs.LengthUnit :: ZeroAdvance = 2
 NeoRadar.PluginSdk.Designs.MenuBuilder :: .ctor(string name)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Action(string reference, NeoRadar.PluginSdk.Designs.MenuEntryOptions options, string? label = null, string? icon = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Action(string reference, string? label = null, string? icon = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Generated(string section, NeoRadar.PluginSdk.Designs.MenuEntryOptions options, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Generated(string section, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder GeneratedInGroups(string section, string groupBy, NeoRadar.PluginSdk.Designs.MenuEntryOptions options, string? groupSeparator = null, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder GeneratedInGroups(string section, string groupBy, string? groupSeparator = null, string? reference = null, NeoRadar.PluginSdk.Designs.Condition? when = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null, string? label = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Header(string label)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder MinWidth(NeoRadar.PluginSdk.Designs.Length width)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Note(string label, NeoRadar.PluginSdk.Designs.Condition? when = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Separator()
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Submenu(string menu, string? label = null)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Submenu(string menu, string? label, NeoRadar.PluginSdk.Designs.Condition? when)
+NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Value(string value, string reference, NeoRadar.PluginSdk.Designs.MenuEntryOptions options, string? label = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: NeoRadar.PluginSdk.Designs.MenuBuilder Value(string value, string reference, string? label = null, NeoRadar.PluginSdk.Designs.Condition? isOn = null, NeoRadar.PluginSdk.Designs.Condition? isEnabled = null)
 NeoRadar.PluginSdk.Designs.MenuBuilder :: string Name { get; }
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: .ctor()
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: NeoRadar.PluginSdk.Designs.Condition? When { get; init; }
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: NeoRadar.PluginSdk.Designs.UnavailableRow? Unavailable { get; init; }
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: bool Equals(NeoRadar.PluginSdk.Designs.MenuEntryOptions? other)
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: bool KeepOpen { get; init; }
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: override bool Equals(object? obj)
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: override int GetHashCode()
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: override string ToString()
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: static bool op_Equality(NeoRadar.PluginSdk.Designs.MenuEntryOptions? left, NeoRadar.PluginSdk.Designs.MenuEntryOptions? right)
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.MenuEntryOptions? left, NeoRadar.PluginSdk.Designs.MenuEntryOptions? right)
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: string? Detail { get; init; }
+NeoRadar.PluginSdk.Designs.MenuEntryOptions :: string? WhenEmpty { get; init; }
 NeoRadar.PluginSdk.Designs.MenuSections :: const string ChatChannels = "chatChannels"
 NeoRadar.PluginSdk.Designs.MenuSections :: const string Insets = "insets"
 NeoRadar.PluginSdk.Designs.MenuSections :: const string Lists = "lists"
@@ -1442,6 +1461,7 @@ NeoRadar.PluginSdk.Designs.MenuSections :: const string PackageProfiles = "packa
 NeoRadar.PluginSdk.Designs.MenuSections :: const string PluginEntries = "pluginEntries"
 NeoRadar.PluginSdk.Designs.MenuSections :: const string PluginWindows = "pluginWindows"
 NeoRadar.PluginSdk.Designs.MenuSections :: const string Profiles = "profiles"
+NeoRadar.PluginSdk.Designs.MenuSections :: const string TagItemGroups = "tagItemGroups"
 NeoRadar.PluginSdk.Designs.PaintImageFit :: Contain = 1
 NeoRadar.PluginSdk.Designs.PaintImageFit :: Cover = 2
 NeoRadar.PluginSdk.Designs.PaintImageFit :: None = 0
@@ -2429,6 +2449,8 @@ NeoRadar.PluginSdk.Designs.TokenValue.Text :: static bool op_Equality(NeoRadar.P
 NeoRadar.PluginSdk.Designs.TokenValue.Text :: static bool op_Inequality(NeoRadar.PluginSdk.Designs.TokenValue.Text? left, NeoRadar.PluginSdk.Designs.TokenValue.Text? right)
 NeoRadar.PluginSdk.Designs.TokenValue.Text :: string Value { get; init; }
 NeoRadar.PluginSdk.Designs.TokenValue.Text :: void Deconstruct(out string Value)
+NeoRadar.PluginSdk.Designs.UnavailableRow :: Disable = 1
+NeoRadar.PluginSdk.Designs.UnavailableRow :: Hide = 0
 NeoRadar.PluginSdk.Designs.UseBuilder :: .ctor(string? id = null)
 NeoRadar.PluginSdk.Designs.UseBuilder :: NeoRadar.PluginSdk.Designs.UseBuilder Component(string name)
 NeoRadar.PluginSdk.Designs.UseBuilder :: NeoRadar.PluginSdk.Designs.UseBuilder Pane(NeoRadar.PluginSdk.Designs.PaneReference pane)
@@ -4183,6 +4205,7 @@ enum NeoRadar.PluginSdk.Designs.TextSnap : int
 enum NeoRadar.PluginSdk.Designs.TextTrim : int
 enum NeoRadar.PluginSdk.Designs.TextWeight : int
 enum NeoRadar.PluginSdk.Designs.TextWrap : int
+enum NeoRadar.PluginSdk.Designs.UnavailableRow : int
 enum NeoRadar.PluginSdk.Display.SpeedVectorUnit : int
 enum NeoRadar.PluginSdk.Display.TrafficFilter : int
 enum NeoRadar.PluginSdk.Expressions.ExpressionScope : int
@@ -4357,6 +4380,7 @@ sealed record NeoRadar.PluginSdk.Designs.FramePlaceAt.Saved : NeoRadar.PluginSdk
 sealed record NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderPart : NeoRadar.PluginSdk.Designs.FramePlaceAt, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt.UnderPart>, System.IEquatable<NeoRadar.PluginSdk.Designs.FramePlaceAt>
 sealed record NeoRadar.PluginSdk.Designs.ImageSource.Asset : NeoRadar.PluginSdk.Designs.ImageSource, System.IEquatable<NeoRadar.PluginSdk.Designs.ImageSource.Asset>, System.IEquatable<NeoRadar.PluginSdk.Designs.ImageSource>
 sealed record NeoRadar.PluginSdk.Designs.ImageSource.Icon : NeoRadar.PluginSdk.Designs.ImageSource, System.IEquatable<NeoRadar.PluginSdk.Designs.ImageSource.Icon>, System.IEquatable<NeoRadar.PluginSdk.Designs.ImageSource>
+sealed record NeoRadar.PluginSdk.Designs.MenuEntryOptions : System.IEquatable<NeoRadar.PluginSdk.Designs.MenuEntryOptions>
 sealed record NeoRadar.PluginSdk.Designs.PaneContractDefinition : System.IEquatable<NeoRadar.PluginSdk.Designs.PaneContractDefinition>
 sealed record NeoRadar.PluginSdk.Designs.PaneContractKey : System.IEquatable<NeoRadar.PluginSdk.Designs.PaneContractKey>
 sealed record NeoRadar.PluginSdk.Designs.PartHit.Box : NeoRadar.PluginSdk.Designs.PartHit, System.IEquatable<NeoRadar.PluginSdk.Designs.PartHit.Box>, System.IEquatable<NeoRadar.PluginSdk.Designs.PartHit>
