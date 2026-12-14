@@ -115,14 +115,16 @@ public sealed class MenuBuilder
     /// <summary>
     /// Adds an entry that opens another menu of the theme beside this one.
     /// </summary>
+    /// <remarks>An action menu lists it only while the other menu has an entry to click, a greyed one included.</remarks>
     /// <param name="label">The text shown; null shows the menu's name.</param>
     public MenuBuilder Submenu(string menu, string? label = null) => Submenu(menu, label, null);
 
     /// <summary>
     /// Adds an entry that opens another menu of the theme beside this one, listed only while a condition holds.
     /// </summary>
+    /// <remarks>An action menu lists it only while the other menu also has an entry to click, a greyed one included.</remarks>
     /// <param name="label">The text shown; null shows the menu's name.</param>
-    /// <param name="when">Lists the entry only while it holds; null always lists it.</param>
+    /// <param name="when">Lists the entry only while it holds; null adds no condition.</param>
     public MenuBuilder Submenu(string menu, string? label, Condition? when) => Add(new RecordedMenuEntry.Submenu(menu, label, when));
 
     /// <summary>
