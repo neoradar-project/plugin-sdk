@@ -9,9 +9,11 @@ namespace NeoRadar.PluginSdk.Designs;
 /// <remarks>
 /// <para>
 /// A menu goes into the theme's set with the replacement that carries it (<see cref="PaneBuilder.Menus"/>) or on its own
-/// (<see cref="IDesignsApi.SubmitMenu"/>), so any pane of the theme may open it; a second menu of the same name in the set is
-/// refused with a finding. The theme draws it with a replacement of the pane <c>menu:&lt;name&gt;</c>, else of <c>menu</c>; with
-/// neither, the menu does not open. A condition reads the entry's row keys, then the session's, then the keys of the pane
+/// (<see cref="IDesignsApi.SubmitMenu"/>), so any pane of the theme may open it. <see cref="IDesignsApi.SubmitMenu"/> replaces
+/// the menu it was given before under the same name. A name two panes carry is kept from one of them, with a finding, and a menu
+/// submitted on its own is kept over one a pane carries. The theme draws it with a replacement of the pane
+/// <c>menu:&lt;name&gt;</c>, else of <c>menu</c>; with neither, a submenu of an action menu is drawn as the menu it is opened
+/// from, and any other menu does not open. A condition reads the entry's row keys, then the session's, then the keys of the pane
 /// that opened the menu.
 /// </para>
 /// <para>
@@ -19,7 +21,9 @@ namespace NeoRadar.PluginSdk.Designs;
 /// opened on a clicked flight, and <c>mapContextMenu</c>, opened on a radar view. A menu of one of these names takes the
 /// place of the client's whole while the theme is active, and is drawn by the client's own look where the theme has none. Its
 /// entries run the click actions a label binds, on the flight clicked, as well as catalogue actions, and its conditions read
-/// that flight's keys first. An entry whose action is a click action needs a label, as a click action has no title.
+/// that flight's keys first. An entry whose action is one of the client's click actions needs a label, as such an action has
+/// no title; a plugin's own tag action shows its <see cref="Tag.TagActionDefinition.Title"/>. A menu with no entry the flight
+/// could click gives way to the client's own.
 /// </para>
 /// <para>
 /// A look reads an action menu's title as <c>menuTitle</c>, why the last entry run was refused as <c>menuRefusal</c>, and an
@@ -79,14 +83,16 @@ public sealed class MenuBuilder
     /// </summary>
     /// <param name="reference">The action, as the other overload takes it.</param>
     /// <param name="options">When the entry is listed, what is done while its action is not offered, the text at its end and
-    /// whether the menu stays open.</param>
+    /// whether the menu stays open.
+    /// Null is no options. Options made in the call name their type, <c>new MenuEntryOptions { ... }</c>, or the argument,
+    /// <c>options: new() { ... }</c>: a bare <c>new() { ... }</c> is taken for the label and does not compile.</param>
     /// <param name="label">The text shown, or a whole <c>&amp;key</c>; null shows the action's title.</param>
     /// <param name="icon">The icon, as <c>icon:&lt;name&gt;</c> or a whole <c>&amp;key</c>; null shows the action's.</param>
     /// <param name="isOn">When the entry reads as on; null takes the action's own on state.</param>
     /// <param name="isEnabled">When the entry may run, beside the action being available; null leaves it to the action.</param>
     public MenuBuilder Action(
         string reference, MenuEntryOptions options, string? label = null, string? icon = null, Condition? isOn = null, Condition? isEnabled = null)
-        => Add(new RecordedMenuEntry.Action(reference, label, icon, isOn, isEnabled, options));
+        => Add(new RecordedMenuEntry.Action(reference, label, icon, isOn, isEnabled, options ?? s_noOptions));
 
     /// <summary>
     /// Adds a line between entries.
@@ -140,14 +146,16 @@ public sealed class MenuBuilder
     /// </summary>
     /// <param name="section">A section the client makes, named in <see cref="MenuSections"/>, or a value set of the opening pane.</param>
     /// <param name="options">Which rows are listed, what is done with one whose action is not offered, the text at its end,
-    /// whether the menu stays open, and the note shown for no row.</param>
+    /// whether the menu stays open, and the note shown for no row.
+    /// Null is no options. Options made in the call name their type, <c>new MenuEntryOptions { ... }</c>, or the argument,
+    /// <c>options: new() { ... }</c>: a bare <c>new() { ... }</c> is taken for the action and does not compile.</param>
     /// <param name="reference">The action each row runs, read in the row's scope; null runs the row's own.</param>
     /// <param name="isOn">When a row reads as on; null takes the row's own on state.</param>
     /// <param name="isEnabled">When a row may run, beside its action being available; null leaves it to the action.</param>
     /// <param name="label">The text each row shows, or a whole <c>&amp;key</c> read over the row; null shows the row's own.</param>
     public MenuBuilder Generated(
         string section, MenuEntryOptions options, string? reference = null, Condition? isOn = null, Condition? isEnabled = null, string? label = null)
-        => Add(new RecordedMenuEntry.Generated(section, reference, isOn, isEnabled, label, null, null, options));
+        => Add(new RecordedMenuEntry.Generated(section, reference, isOn, isEnabled, label, null, null, options ?? s_noOptions));
 
     /// <summary>
     /// Adds the rows of a section as <see cref="Generated(string, string?, Condition?, Condition?, Condition?, string?)"/> does, each put in a submenu titled with its value of a row key.
@@ -183,7 +191,9 @@ public sealed class MenuBuilder
     /// <param name="section">A section the client makes, named in <see cref="MenuSections"/>, or a value set of the opening pane.</param>
     /// <param name="groupBy">The row key whose value names each row's submenu, such as <c>profileFolder</c>.</param>
     /// <param name="options">Which rows are listed, what is done with one whose action is not offered, the text at its end,
-    /// whether the menu stays open, and the note shown for no row.</param>
+    /// whether the menu stays open, and the note shown for no row.
+    /// Null is no options. Options made in the call name their type, <c>new MenuEntryOptions { ... }</c>, or the argument,
+    /// <c>options: new() { ... }</c>: a bare <c>new() { ... }</c> is taken for the group separator and does not compile.</param>
     /// <param name="groupSeparator">Splits the value into nested submenus, such as <c>/</c> for a folder path; null keeps one level.</param>
     /// <param name="reference">The action each row runs, read in the row's scope; null runs the row's own.</param>
     /// <param name="isOn">When a row reads as on; null takes the row's own on state.</param>
@@ -198,7 +208,7 @@ public sealed class MenuBuilder
         Condition? isOn = null,
         Condition? isEnabled = null,
         string? label = null)
-        => Add(new RecordedMenuEntry.Generated(section, reference, isOn, isEnabled, label, groupBy, groupSeparator, options));
+        => Add(new RecordedMenuEntry.Generated(section, reference, isOn, isEnabled, label, groupBy, groupSeparator, options ?? s_noOptions));
 
     /// <summary>
     /// Adds an entry for one value, which runs an action with the value as its row's <c>entryValue</c>.
@@ -216,13 +226,15 @@ public sealed class MenuBuilder
     /// </summary>
     /// <param name="reference">The action, such as <c>setRange:&amp;entryValue</c>.</param>
     /// <param name="options">When the entry is listed, what is done while its action is not offered, the text at its end and
-    /// whether the menu stays open.</param>
+    /// whether the menu stays open.
+    /// Null is no options. Options made in the call name their type, <c>new MenuEntryOptions { ... }</c>, or the argument,
+    /// <c>options: new() { ... }</c>: a bare <c>new() { ... }</c> is taken for the label and does not compile.</param>
     /// <param name="label">The text shown; null shows the value.</param>
     /// <param name="isOn">When the entry reads as on; null takes the action's own on state.</param>
     /// <param name="isEnabled">When the entry may run, beside the action being available; null leaves it to the action.</param>
     public MenuBuilder Value(
         string value, string reference, MenuEntryOptions options, string? label = null, Condition? isOn = null, Condition? isEnabled = null)
-        => Add(new RecordedMenuEntry.Value(value, reference, label, isOn, isEnabled, options));
+        => Add(new RecordedMenuEntry.Value(value, reference, label, isOn, isEnabled, options ?? s_noOptions));
 
     // The menu alone, as the client's reader takes one no pane carries.
     internal byte[] Record() => WritePaneSubmission.WriteMenu(this);

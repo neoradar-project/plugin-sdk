@@ -135,6 +135,20 @@ public sealed class MenuWireTests
             Encoding.UTF8.GetString(
                 new MenuBuilder("m").Action("a", null).Value("1", "b", null).Generated(MenuSections.Lists, null).GeneratedInGroups(MenuSections.Lists, "key", null).Record()));
 
+    // A null threw as the menu was written, and the plugin lost the whole submission.
+    [Fact]
+    public void NullOptions_AreNoOptions()
+        => Assert.Equal(
+            "{\"menus\":{\"m\":{\"entries\":[{\"action\":\"a\",\"label\":\"A\"},{\"value\":\"1\",\"action\":\"b\"},{\"generated\":\"lists\"},"
+            + "{\"generated\":\"lists\",\"groupBy\":\"key\"}]}}}",
+            Encoding.UTF8.GetString(
+                new MenuBuilder("m")
+                    .Action("a", options: null!, "A")
+                    .Value("1", "b", options: null!)
+                    .Generated(MenuSections.Lists, options: null!)
+                    .GeneratedInGroups(MenuSections.Lists, "key", options: null!)
+                    .Record()));
+
     [Fact]
     public void AMenuNoPaneCarries_IsWrittenWithNoReference_AndItsMinWidth()
         => Assert.Equal(
