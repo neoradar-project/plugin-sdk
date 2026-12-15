@@ -220,7 +220,7 @@ public abstract record FramePlaceAt
     public sealed record UnderPart(string PartId) : FramePlaceAt;
 
     /// <summary>
-    /// Represents a corner of the working area of the screen the pane's radar window is on.
+    /// Represents a corner of the pane's radar window, within the screen's working area.
     /// </summary>
     public sealed record Corner(ScreenCorner Of) : FramePlaceAt;
 }
